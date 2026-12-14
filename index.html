@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서태오의 바이브코딩 습작서</title>
+<meta name="description" content="바이브코딩을 하며 만난 화면 이름과 AI 코딩 용어를 직접 만들어 보며 적어 둔 공책. 예시를 눌러 보고, AI에게 붙여 넣을 문장을 가져가세요.">
+<meta property="og:title" content="서태오의 바이브코딩 습작서"><meta property="og:description" content="만들어 보며 익힌 화면 이름과 AI 코딩 용어 73편">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23ffe27a' font-family='sans-serif' font-weight='800'%3E%EC%8A%B5%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f2;--surface:#fff;--ink:#17171a;--muted:#6b6b72;--line:#e5e3de;--soft:#eeece7;--canvas:#e9e7e1;--scr:#fff;--g1:#e2e0da;--g2:#cdcac3;--line2:#dcdad4;--pri:#17171a;--pri-ink:#fff;--red:#d1453b;--ok:#2f8a57;--warn:#f6ebbd;--mark:#ffe27a}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--surface:#1b1b1e;--ink:#ececef;--muted:#9b9ba3;--line:#2c2c31;--soft:#25252a;--canvas:#222226;--scr:#1b1b1e;--g1:#323238;--g2:#46464d;--line2:#3a3a40;--pri:#ececef;--pri-ink:#121214;--red:#ef6a5f;--ok:#57b67f;--warn:#4a4020;--mark:#7a6412}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:16px}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--mark);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}
+.brand small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;line-height:1.1}
+.brand span{line-height:1.2}
+.eyebrow{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--muted);margin:10px 0 14px;text-transform:uppercase}
+.hero h1 .mk{background:linear-gradient(transparent 58%,var(--mark) 58% 92%,transparent 92%);padding:0 2px}
+.hero .lede{font-size:17px;color:var(--ink);max-width:640px;margin:0 0 10px}
+.tile .no{margin-left:auto;font:600 11px ui-monospace,Consolas,monospace;color:var(--muted);font-style:normal}
+.ft2 .sign{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);font-weight:700}
+.ft2 .sign span{font-weight:500;color:var(--muted)}
+.search{margin-left:auto;position:relative;width:min(420px,100%)}
+.search input{width:100%;font:inherit;font-size:14px;padding:8px 40px 8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:12px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:200px 1fr;gap:36px}
+aside.side{position:sticky;top:58px;align-self:start;max-height:calc(100vh - 58px);overflow:auto;padding:22px 0 40px;font-size:14px}
+.side .g{font-size:12px;font-weight:800;color:var(--muted);margin:16px 0 6px;padding:0 10px}
+.side .g:first-child{margin-top:0}
+.side a{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-radius:8px;text-decoration:none;color:var(--muted);cursor:pointer}
+.side a:hover{background:var(--soft);color:var(--ink)}
+.side a.cur{background:var(--soft);color:var(--ink);font-weight:700}
+.side a small{font:12px ui-monospace,monospace;opacity:.8}
+.side a.top1{font-weight:700;color:var(--ink)}
+.side hr{border:0;border-top:1px solid var(--line);margin:8px 10px}
+.side .gp{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);padding:6px 10px;border-radius:8px;cursor:pointer;text-align:left;margin-top:2px}
+.side .gp:hover{background:var(--soft)}
+.side .gp i{display:grid;transition:transform .15s;color:var(--muted)}
+.side .gp.open i{transform:rotate(90deg)}
+.side .gp small{margin-left:auto;font:12px ui-monospace,monospace;color:var(--muted)}
+.side .sub.closed{display:none}
+.side a.c1{padding-left:28px}
+.side .terms{margin:2px 0 6px}
+.side a.t1{padding:3px 10px 3px 40px;font-size:13px;border-radius:0 8px 8px 0}
+.side a.t1.cur{background:none;color:var(--ink);font-weight:700;box-shadow:inset 2px 0 0 var(--ink)}
+.h1en{font-size:18px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:0}
+h2.gh em{font-style:normal;margin-left:8px;font-weight:600;letter-spacing:0;opacity:.75}
+.ch h3 a{text-decoration:none}.ch h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.sh{font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:800}
+
+main{min-width:0;padding:28px 0 80px}
+.hero h1{font-size:46px;line-height:1.15;letter-spacing:-.035em;margin:0 0 14px}
+.hero p{color:var(--muted);max-width:660px;margin:0 0 8px}
+.meta{font:13px ui-monospace,Consolas,monospace;color:var(--muted)}
+.formula{margin:22px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.formula b{margin-right:4px;font-size:14px}
+.formula span{background:var(--soft);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.formula em{font-style:normal;color:var(--muted)}
+.formula a{margin-left:auto;font-size:13px;color:var(--muted)}
+h2.gh{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+section.cat{margin:20px 0 32px;scroll-margin-top:80px}
+.ch{display:flex;align-items:baseline;gap:8px}
+.ch h3{font-size:22px;letter-spacing:-.02em;margin:0}
+.ch em{font-style:normal;font-size:14px;color:var(--muted);font-weight:500}
+.ch span{font:13px ui-monospace,monospace;color:var(--muted)}
+.cd2{color:var(--muted);margin:2px 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tile .pv{height:168px;display:grid;place-items:center;background:var(--canvas) radial-gradient(circle,var(--g2) 1px,transparent 1.3px) 0 0/14px 14px;border-bottom:1px solid var(--line);overflow:hidden}
+.tile .pv .st{zoom:.8;pointer-events:none;background:transparent}
+.tile .tt{display:flex;align-items:baseline;gap:6px;padding:12px 14px 0;flex-wrap:wrap}
+.tile .tt b{font-size:16px;letter-spacing:-.01em}
+.tile .tt span{font-size:12px;color:var(--muted)}
+.tile p{margin:2px 14px 14px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.det{max-width:920px}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none;cursor:pointer}
+.crumb a:hover{color:var(--ink)}
+.det h1{font-size:38px;letter-spacing:-.03em;margin:6px 0 4px;line-height:1.2}
+.det h1 span{font-size:18px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:0}
+.lead{font-size:17px;margin:0 0 20px;max-width:700px}
+.big{position:relative;background:var(--canvas);border-radius:20px;padding:48px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.big .st{zoom:1.9;background:transparent}
+.replay{position:absolute;top:12px;right:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;cursor:pointer}
+.replay:hover{border-color:var(--ink)}
+.hint{font-size:13px;color:var(--muted)}
+.info{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;margin-top:28px}
+.info h4{font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:800}
+.info ul{margin:0 0 24px;padding-left:18px}
+.info li{margin:5px 0}
+.vs{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+a.vs:hover{border-color:var(--ink)}
+.vs b{display:block;font-size:14px}
+.vs b small{color:var(--muted);font-weight:500;margin-left:4px}
+.vs span{font-size:13.5px;color:var(--muted)}
+.vgap{height:16px}
+.ask{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ask .bar2{display:flex;justify-content:space-between;align-items:center;padding:7px 8px 7px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:800}
+.ask button{border:0;background:var(--ink);color:var(--bg);font:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:4px 12px;cursor:pointer}
+.ask pre{margin:0;padding:12px 14px;white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.7}
+.pn2{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.pn2 a{text-decoration:none;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.pn2 a:hover{border-color:var(--ink)}
+.pn2 small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.hide{display:none!important}
+footer.ft2{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-weight:700;transition:.18s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1150px){.big .st{zoom:1.55}}
+@media (max-width:900px){.brand small{display:none}.hero h1{font-size:34px}header.top{position:static}.top .in{flex-wrap:wrap}.search{width:100%}.wrap{grid-template-columns:1fr;gap:0}aside.side{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:6px;overflow-x:auto;max-height:none;padding:8px 0;border-bottom:1px solid var(--line)}.side .gp,.side .terms,.side hr{display:none}.side .sub,.side .sub.closed{display:contents}.side a.c1{padding-left:10px}.side a{white-space:nowrap;border:1px solid var(--line);flex:none}.info{grid-template-columns:1fr}.big .st{zoom:1.05}.hero h1,.det h1{font-size:30px}section.cat{scroll-margin-top:60px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== 예시 화면 공통 부품 ===== */
+.st{position:relative;width:300px;height:190px;overflow:hidden;background:var(--canvas);border-radius:12px;font-size:11px;line-height:1.4;color:var(--ink);user-select:none;text-align:left}
+.st b{font-weight:700}
+.st p{margin:0}
+.scr{position:absolute;inset:14px;background:var(--scr);border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;padding:12px}
+.ph{position:absolute;top:10px;bottom:-10px;left:84px;width:132px;background:var(--scr);border-radius:16px 16px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.1);overflow:hidden;padding:12px 10px}
+.ln{display:block;height:6px;border-radius:3px;background:var(--g1);margin:0 0 7px}
+.ln.h{height:8px;background:var(--g2);margin-bottom:9px}
+.row{display:flex;gap:6px;align-items:center}
+.row.end{justify-content:flex-end}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);background:var(--scr);font-family:inherit;font-size:10.5px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.bt:hover{border-color:var(--g2)}
+.bt.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.bt.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .2s}
+.on .scrim{opacity:1;pointer-events:auto}
+.pop{opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.on .pop{opacity:1;pointer-events:auto}
+.bar{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-bottom:1px solid var(--line)}
+.ib{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;cursor:pointer;color:var(--ink)}
+.ib:hover{background:var(--soft)}
+.ic{position:relative;display:inline-grid;place-items:center}
+.av{width:20px;height:20px;border-radius:50%;background:var(--g2);flex:none;display:inline-block}
+.opt{display:flex;gap:6px;align-items:center;padding:6px 2px;border-top:1px solid var(--line);cursor:pointer}
+.opt0{display:flex;gap:6px;align-items:center;padding:4px 0;cursor:pointer}
+.opt0 em{margin-left:auto;font-style:normal;color:var(--muted)}
+.cb{width:11px;height:11px;border:1.5px solid var(--g2);border-radius:3px;display:inline-block;flex:none;position:relative}
+.sel>.cb,.cb.sel{background:var(--pri);border-color:var(--pri)}
+.sel>.cb:after,.cb.sel:after{content:"";position:absolute;left:2.5px;top:0;width:3px;height:6px;border:solid var(--pri-ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.rd{width:11px;height:11px;border:1.5px solid var(--g2);border-radius:50%;flex:none;position:relative;display:inline-block}
+.sel>.rd{border-color:var(--pri)}
+.sel>.rd:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--pri)}
+.sw{margin-left:auto;width:28px;height:16px;border-radius:999px;background:var(--g2);position:relative;cursor:pointer;transition:.2s;flex:none}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw.sel{background:var(--ok)}
+.sw.sel:after{left:14px}
+.seg0{display:inline-flex;background:var(--soft);border-radius:7px;padding:2px}
+.seg0>span{padding:3px 8px;border-radius:5px;cursor:pointer;color:var(--muted);font-weight:700;white-space:nowrap}
+.seg0>span.sel{background:var(--scr);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.field{height:22px;border:1px solid var(--line2);border-radius:6px;margin:6px 0;padding:4px 8px;color:var(--muted)}
+.field.tall{height:38px}
+.menu{position:absolute;top:40px;right:12px;width:110px;background:var(--scr);border:1px solid var(--line2);border-radius:8px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.16);transform:translateY(-4px);z-index:2}
+.on .menu{transform:none}
+.mi{padding:5px 8px;border-radius:5px;cursor:pointer}
+.mi:hover{background:var(--soft)}
+.mi.red{color:var(--red)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:3px 0}
+.pill{font-style:normal;font-size:9px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--muted);font-weight:700}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.no{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.cap{font-size:9.5px;color:var(--muted);text-align:center}
+.lab{font-size:9.5px;color:var(--muted);margin-top:6px}
+.mrow{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.img1{width:44px;height:44px;border-radius:6px;background:var(--g1);flex:none}
+.big-ic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:calc(100% - 31px)}
+.big-ic span{color:var(--muted)}
+.hl{background:var(--soft);outline:2px solid var(--pri);outline-offset:1px}
+.big-t{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.tx0{display:flex;align-items:center;justify-content:center}
+.caret{display:inline-block;width:2px;height:18px;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.trk2{position:relative;height:28px;margin:4px 0 2px;border-radius:14px;background:var(--soft)}
+.ball{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--pri)}
+.play .ball{animation:mv 1.4s both}
+.ball.lin{background:var(--g2);animation-timing-function:linear!important}
+.m{display:block;font-style:normal;font-size:9px;padding:3px 6px;border-radius:6px;background:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m.a{background:var(--g1);margin-left:14px}
+.arr{font-size:16px;color:var(--muted)}
+.term{background:#16161a!important;color:#e8e8ea;font-family:ui-monospace,Consolas,monospace}
+.term .caret{background:#e8e8ea;height:13px}
+.fl{width:130px;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--scr)}
+.fh{display:flex;gap:4px;align-items:center;padding:5px 7px;background:var(--soft);font-weight:700;font-size:9.5px}
+.fb2{padding:6px 8px;font:9px/1.6 ui-monospace,Consolas,monospace;color:var(--muted)}
+.lg{display:flex;flex-wrap:wrap;gap:8px;font-size:9.5px;color:var(--muted)}
+.lg i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:3px}
+.tb{width:100%;border-collapse:collapse;font-size:10px}
+.tb th{text-align:left;color:var(--muted);font-weight:700;padding:5px 4px;border-bottom:1px solid var(--line2)}
+.tb td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.tb .n{text-align:right;font-variant-numeric:tabular-nums}
+.slot{display:flex;gap:8px;align-items:center;border:1px solid var(--line2);border-radius:7px;padding:5px 8px;font-weight:700;background:var(--scr)}
+.slot em{font-style:normal;font-size:9px;color:var(--pri-ink);background:var(--pri);border-radius:4px;padding:1px 0;width:40px;text-align:center;flex:none}
+.cht{width:100%;height:auto;display:block}
+.cht line{stroke:var(--line2)}
+.cht text{fill:var(--muted);font-size:9px;font-family:inherit}
+.cht .v{fill:var(--ink);font-weight:700}
+.cht .a{fill:var(--g2)}.cht .b{fill:var(--pri)}.cht .c{fill:var(--g1)}.cht .up{fill:var(--ok)}.cht .dn{fill:var(--red)}
+.cht .dash{stroke:var(--g2);stroke-dasharray:3 2}
+.play .cht rect{transform-box:fill-box;transform-origin:50% 100%;animation:gy .6s cubic-bezier(0,0,.2,1) both}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}}
+@keyframes fd{from{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mv{to{left:calc(100% - 24px)}}
+@keyframes gy{from{transform:scaleY(0)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes shim{to{background-position:-200% 0}}
+</style></head><body>
+<header class="top"><div class="in"><a class="brand" href="#"><i>습</i><span>서태오의 바이브코딩 습작서<small>VIBE CODING SKETCHBOOK</small></span></a><label class="search"><input id="q" type="search" placeholder="용어 찾기 (예: 모달, 토스트, 압축)" autocomplete="off" aria-label="용어 찾기"><kbd>/</kbd></label></div></header>
+<div class="wrap"><aside class="side" id="side" aria-label="분류"></aside><main id="main"></main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// ===== 데이터 =====
+// 이 파일이 원본이다. 생성기 없이 직접 고친다.
+// 언제: AI_이름사전.md 나 바이브코딩_요령.md 에 새 용어를 더하거나 뜻·구분을 고칠 때 여기도 같이 고친다.
+// 용어 더하는 법
+// 1. 같은 분류의 add(...) 한 덩어리를 복사해 그 분류 끝에 붙인다. 분류 id 는 아래 CATS 의 id(분류 이름은 UI·UX Dex·AI Creator Lab 기준).
+// 2. 칸: id(영문, 안 겹치게) · ko · en · one(한 줄 뜻) · demo(예시 화면 HTML, 300×190) · css(.d-<id> 로 시작)
+//    · hint(무엇을 눌러 보라는 한 줄) · when[] · tip[] · vs[[다른 용어 id 또는 '이름 (English)', 가르는 법]] · ask(AI에게 붙여 넣는 문장)
+// 3. demo 조작: data-on/off/tg(열고 닫기) · data-tog(켜고 끄기) · data-pick(하나 고르기, data-v 로 화면 바꿈) · data-set
+//    · data-step · data-cyc · data-flash(잠깐 보였다 사라짐). 움직임은 .d-<id>.play 에 건다. 버튼(다시 보기/처음 상태로)은 자동으로 골라진다.
+//    demo 안에 <a> 태그를 쓰지 않는다(카드 링크가 깨진다). 링크처럼 보여야 하면 <span>.
+// 4. 외부 주장은 검증하지 않았으면 그렇다고 적고, 출처끼리 엇갈리면 vs 나 tip 에 적는다. 예시 화면의 이름·숫자는 지어낸 보기로만.
+// 5. 고친 뒤 브라우저로 열어 오류 없이 카드 수가 늘었는지, 그 용어 상세 화면이 도는지 본다.
+const L = (w, c = '') => `<i class="ln ${c}" style="width:${w}%"></i>`;
+const I = {
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  kebab:'<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
+  meat:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  waffle:'<circle cx="5" cy="5" r="1.2"/><circle cx="12" cy="5" r="1.2"/><circle cx="19" cy="5" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/><circle cx="5" cy="19" r="1.2"/><circle cx="12" cy="19" r="1.2"/><circle cx="19" cy="19" r="1.2"/>',
+  home:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>',
+  filter:'<path d="M3 5h18l-7 9v5l-4 2v-7z"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  cpu:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>'
+};
+const SV = (p, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const H = (pre, arr) => arr.map((h, i) => `${pre} i:nth-child(${i + 1}){height:${h}%}`).join('');
+
+const GROUPS = [
+  {id:'comp', name:'컴포넌트', en:'Components', desc:'버튼·입력칸·메뉴·겹침 창처럼 화면을 이루는 부품'},
+  {id:'layout', name:'레이아웃·패턴', en:'Layout & Patterns', desc:'구역 나누기와 배치, 화면 흐름과 화면 유형'},
+  {id:'motion', name:'모션', en:'Motion', desc:'나타나고 바뀌는 움직임, 그 시간과 곡선'},
+  {id:'vibe', name:'바이브 코딩', en:'Vibe coding', desc:'AI에게 코드를 시킬 때 나오는 말'}
+];
+const CATS = [
+  {id:'input', g:'comp', name:'입력', en:'Input', desc:'값을 고르고 켜고 끄는 부품. 바로 반영되는지, 몇 개를 고르는지로 가른다.'},
+  {id:'action', g:'comp', name:'버튼·실행', en:'Action', desc:'누르면 무언가 실행되거나 동작 메뉴가 열리는 버튼.'},
+  {id:'nav', g:'comp', name:'탐색', en:'Navigation', desc:'화면과 화면, 묶음과 묶음 사이를 오가게 하는 길잡이.'},
+  {id:'feedback', g:'comp', name:'피드백', en:'Feedback', desc:'끝났다, 기다리는 중, 새 소식 있음처럼 지금 상태를 알려 주는 것.'},
+  {id:'overlay', g:'comp', name:'겹침 창', en:'Overlay', desc:'지금 화면 위에 겹쳐 뜨는 창. 뒤를 막는지, 어디서 나오는지로 가른다.'},
+  {id:'content', g:'comp', name:'콘텐츠', en:'Content', desc:'여러 정보를 한 덩어리로 정리해 보여 주는 틀.'},
+  {id:'chart', g:'comp', name:'차트 종류', en:'Charts', desc:'숫자를 그림으로 보여 주는 형식. 무엇을 비교하느냐로 고른다.'},
+  {id:'section', g:'layout', name:'페이지 구역', en:'Section', desc:'랜딩 페이지를 이루는 구역.'},
+  {id:'arrange', g:'layout', name:'배치', en:'Arrangement', desc:'페이지를 어떤 틀로 나누는지.'},
+  {id:'flow', g:'layout', name:'흐름', en:'Flow', desc:'긴 목록이나 여러 단계를 넘겨 가는 방식.'},
+  {id:'screen', g:'layout', name:'화면 유형', en:'Screen type', desc:'특정 상황에 보여 주는 화면 한 장.'},
+  {id:'enter', g:'motion', name:'등장·퇴장', en:'Enter · Exit', desc:'요소가 화면에 나타나고 사라지는 방식. 「다시 보기」로 비교해 본다.'},
+  {id:'easing', g:'motion', name:'이징', en:'Easing', desc:'움직임의 속도 곡선. 출발과 멈춤이 어떤지로 가른다.'},
+  {id:'texteff', g:'motion', name:'텍스트 효과', en:'Text effect', desc:'글자와 숫자가 나타나는 방식.'},
+  {id:'prompt', g:'vibe', name:'프롬프트', en:'Prompt', desc:'AI에게 일을 시키는 틀.'},
+  {id:'aitool', g:'vibe', name:'AI 도구', en:'AI tools', desc:'Claude Code·Codex 같은 AI 코딩 도구를 쓸 때 나오는 말.'},
+  {id:'dev', g:'vibe', name:'개발', en:'Development', desc:'AI가 만든 코드를 저장하고 돌리고 지키는 기본.'},
+  {id:'err', g:'vibe', name:'에러', en:'Error', desc:'문법이 아니라 개념을 몰라 막히는 곳.'}
+];
+const TERMS = [];
+const add = (cat, o) => TERMS.push({cat, ...o});
+
+/* ---------- 떠서 나오는 것 ---------- */
+add('overlay', {id:'modal', ko:'모달', en:'Modal',
+  one:'화면 가운데 뜨고 뒤를 막아, 답을 해야 닫히는 창',
+  demo:`<div class="scr">${L(40,'h')}${L(90)}${L(75)}${L(82)}<div class="row" style="margin-top:10px"><span class="bt" data-on>글 삭제</span></div></div>
+<div class="scrim" data-off></div>
+<div class="box pop"><b>이 글을 삭제할까요?</b><p>삭제하면 되돌릴 수 없어요.</p><div class="row end"><span class="bt" data-off>취소</span><span class="bt danger" data-off>삭제</span></div></div>`,
+  css:`.d-modal .box{position:absolute;left:50%;top:50%;width:176px;transform:translate(-50%,-44%) scale(.96);background:var(--scr);border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.28)}.d-modal.on .box{transform:translate(-50%,-50%)}.d-modal .box p{margin:4px 0 10px;color:var(--muted)}`,
+  hint:'「글 삭제」를 눌러 보세요. 바깥(어두운 곳)을 눌러도 닫혀요.',
+  when:['삭제·결제·나가기처럼 되돌리기 어려운 동작 전에 한 번 더 물을 때','지금 화면을 떠나지 않고 짧은 입력(이름 바꾸기 등)을 받을 때'],
+  tip:['뒤 화면을 막으니 자주 띄우면 짜증 난다. 단순 알림은 토스트로.','닫는 길은 셋 다 둔다: 취소 버튼, 바깥 누르기, Esc.','위험한 버튼은 빨간색·오른쪽, 글자는 「삭제」처럼 동사로.'],
+  vs:[['팝업 (Pop-up)','모달은 뒤를 막고 답을 받아야 닫힌다. 팝업은 따로 뜨는 창이나 안내로, 뒤를 막지 않을 수 있다.'],['bottom-sheet','휴대폰에서 아래서 올라오면 바텀시트. 뒤를 막는 것은 「모달 바텀시트」라고 부른다.'],['popover','누른 버튼 옆에 붙어 뜨고 뒤를 막지 않으면 팝오버.']],
+  ask:'글 삭제 버튼을 누르면 모달로 "이 글을 삭제할까요?"를 물어 줘. 뒤는 어둡게 막고, 취소·삭제 버튼 두 개(삭제는 빨간색, 오른쪽). 바깥을 누르거나 Esc를 누르면 닫혀.'});
+
+add('overlay', {id:'bottom-sheet', ko:'바텀시트', en:'Bottom sheet',
+  one:'화면 아래에서 올라오는 판. 휴대폰에서 이어서 고를 것을 보여 준다',
+  demo:`<div class="ph">${L(50,'h')}${L(90)}${L(80)}<div class="img"></div>${L(70)}<span class="bt pri" data-on style="width:100%">공유하기</span>
+<div class="scrim" data-off></div>
+<div class="sheet"><i class="hd"></i><b>공유하기</b><div class="opt" data-off>${SV(I.chat,12)} 메신저로</div><div class="opt" data-off>${SV(I.share,12)} 링크 복사</div><div class="opt" data-off>${SV(I.x,12)} 닫기</div></div></div>`,
+  css:`.d-bottom-sheet .img{height:40px;border-radius:6px;background:var(--g1);margin:6px 0 8px}.d-bottom-sheet .sheet{position:absolute;left:0;right:0;bottom:10px;background:var(--scr);border-radius:12px 12px 0 0;padding:6px 10px 10px;transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -6px 20px rgba(0,0,0,.18)}.d-bottom-sheet.on .sheet{transform:none}.d-bottom-sheet .hd{display:block;width:26px;height:3px;border-radius:2px;background:var(--g2);margin:0 auto 8px}`,
+  hint:'「공유하기」를 눌러 보세요',
+  when:['휴대폰에서 지금 화면에 이어서 고를 것(공유, 정렬, 옵션)을 보여 줄 때','지도·음악처럼 뒤 화면을 보면서 정보를 더 펼칠 때(반쯤 열린 상태)'],
+  tip:['위쪽 짧은 막대(손잡이)를 두면 끌어내려 닫을 수 있다는 걸 안다.','데스크톱에서는 어색하다. 큰 화면에선 모달이나 팝오버로 바꾼다.','열린 높이를 정해 준다: 내용만큼, 반, 거의 전체.'],
+  vs:[['drawer','아래서 올라오면 바텀시트, 옆에서 밀려 나오면 드로어.'],['modal','화면 가운데 뜨면 모달.']],
+  ask:'공유하기 버튼을 누르면 바텀시트로 공유 방법 3개를 보여 줘. 위에 손잡이를 두고, 아래로 끌거나 바깥을 누르면 닫혀. 높이는 내용만큼.'});
+
+add('overlay', {id:'drawer', ko:'드로어', en:'Drawer',
+  one:'화면 옆에서 밀려 나오는 패널. 숨겨 둔 메뉴나 상세를 보여 준다',
+  demo:`<div class="scr" style="padding:0"><div class="bar"><span class="ib" data-on>${SV(I.menu)}</span><b>내 서재</b></div><div style="padding:10px 12px">${L(85)}${L(70)}${L(90)}${L(60)}${L(75)}</div>
+<div class="scrim" data-off></div>
+<div class="panel"><b>메뉴</b><div class="opt" data-off style="margin-top:6px">${SV(I.home,12)} 홈</div><div class="opt" data-off>${SV(I.heart,12)} 저장한 글</div><div class="opt" data-off>${SV(I.user,12)} 내 정보</div></div></div>`,
+  css:`.d-drawer .panel{position:absolute;top:0;bottom:0;left:0;width:120px;background:var(--scr);padding:10px;transform:translateX(-104%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:6px 0 20px rgba(0,0,0,.18)}.d-drawer.on .panel{transform:none}`,
+  hint:'왼쪽 위 줄 세 개(햄버거)를 눌러 보세요',
+  when:['메뉴가 많아 화면에 다 못 둘 때 옆에 숨겨 두기(왼쪽)','목록은 그대로 두고 항목 하나의 상세·필터를 옆에서 펼칠 때(오른쪽)'],
+  tip:['숨긴 메뉴는 덜 쓰인다. 자주 쓰는 3~5개는 탭 바로 꺼낸다.','왼쪽은 메뉴, 오른쪽은 상세·필터에 흔히 쓴다.'],
+  vs:[['bottom-sheet','옆에서 나오면 드로어, 아래서 올라오면 바텀시트.'],['sidebar','늘 펼쳐져 있으면 사이드바, 눌러야 나오면 드로어.'],['hamburger','햄버거는 드로어를 여는 버튼의 이름.']],
+  ask:'왼쪽 위 햄버거 버튼을 누르면 왼쪽에서 드로어가 밀려 나오게 해 줘. 너비 280px, 뒤는 어둡게, 바깥을 누르면 닫혀. 메뉴는 홈·저장한 글·내 정보.'});
+
+add('feedback', {id:'toast', ko:'토스트', en:'Toast',
+  one:'잠깐 떴다가 저절로 사라지는 짧은 알림',
+  demo:`<div class="scr">${L(40,'h')}<div class="field">제목</div><div class="field tall"></div><div class="row end"><span class="bt pri" data-flash="2200">저장</span></div><div class="tst pop">${SV(I.check,12)} 저장했어요</div></div>`,
+  css:`.d-toast .tst{position:absolute;left:50%;bottom:10px;transform:translate(-50%,10px);background:var(--pri);color:var(--pri-ink);padding:6px 12px;border-radius:999px;display:flex;gap:5px;align-items:center;font-weight:700;white-space:nowrap}.d-toast.on .tst{transform:translate(-50%,0)}`,
+  hint:'「저장」을 눌러 보세요. 2초 뒤 저절로 사라져요.',
+  when:['저장·복사·전송처럼 끝난 일을 가볍게 알릴 때','사용자가 따로 할 일이 없는 알림'],
+  tip:['2~4초 뒤 사라진다. 중요한 오류는 토스트로 띄우지 않는다(놓친다).','한 줄, 「저장했어요」처럼 끝난 일을 말한다.','되돌리기 버튼이 필요하면 스낵바.'],
+  vs:[['snackbar','버튼 없이 떴다 사라지면 토스트, 「실행 취소」 같은 버튼이 붙으면 스낵바. 둘을 같은 것으로 보는 곳도 있다(스낵바는 구글 Material 쪽 이름).'],['banner','계속되는 상태(오프라인 등)를 위에 고정하면 배너.']],
+  ask:'저장 버튼을 누르면 아래 가운데에 토스트로 "저장했어요"를 2초 띄웠다 사라지게 해 줘. 다른 걸 누르는 데 방해되지 않게.'});
+
+add('feedback', {id:'snackbar', ko:'스낵바', en:'Snackbar',
+  one:'잠깐 뜨는 알림에 「실행 취소」 같은 버튼 하나가 붙은 것',
+  demo:`<div class="scr" style="padding:0"><div class="bar"><b>받은 메일</b></div><div class="mrow del"><i class="av"></i><div style="flex:1">${L(60,'h')}${L(90)}</div><span class="ib" data-flash="5000">${SV(I.x,12)}</span></div><div class="mrow"><i class="av"></i><div style="flex:1">${L(50,'h')}${L(80)}</div></div><div class="mrow"><i class="av"></i><div style="flex:1">${L(55,'h')}${L(70)}</div></div><div class="snk pop">메일 1개를 삭제했어요 <span class="und" data-off>실행 취소</span></div></div>`,
+  css:`.d-snackbar .mrow{transition:.25s;max-height:50px;overflow:hidden}.d-snackbar.did .del{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border:0}.d-snackbar .snk{position:absolute;left:10px;right:10px;bottom:10px;background:var(--pri);color:var(--pri-ink);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;transform:translateY(8px)}.d-snackbar.on .snk{transform:none}.d-snackbar .und{font-weight:800;text-decoration:underline;cursor:pointer}`,
+  hint:'첫 메일의 × 를 누른 뒤 「실행 취소」도 눌러 보세요',
+  when:['지운 것·옮긴 것을 바로 되돌릴 기회를 줄 때','끝난 일을 알리면서 이어서 할 동작 하나(보기, 다시 시도)를 붙일 때'],
+  tip:['버튼은 하나만. 둘 이상이면 모달이나 화면 안 메시지로.','되돌리기가 있으면 「정말 삭제할까요?」 모달을 생략할 수 있다.','토스트보다 오래(4~10초) 둔다.'],
+  vs:[['toast','버튼이 없으면 토스트, 있으면 스낵바.'],['modal','지우기 전에 묻는 게 모달, 지운 뒤 되돌리게 하는 게 스낵바.']],
+  ask:'메일을 삭제하면 아래에 스낵바로 "메일 1개를 삭제했어요"와 「실행 취소」 버튼을 5초 보여 줘. 실행 취소를 누르면 메일이 제자리로 돌아와.'});
+
+add('feedback', {id:'banner', ko:'배너', en:'Banner', t0:'play',
+  one:'화면 맨 위에 고정돼, 상태가 풀릴 때까지 남아 있는 안내 띠',
+  demo:`<div class="scr" style="padding:0"><div class="bn">${SV(I.info,12)}<span>오프라인이에요. 연결되면 다시 보낼게요.</span><span class="ib" data-on>${SV(I.x,11)}</span></div><div style="padding:10px 12px">${L(40,'h')}${L(90)}${L(80)}${L(70)}<span class="bt again" data-off>배너 다시 보기</span></div></div>`,
+  css:`.d-banner .bn{display:flex;gap:6px;align-items:center;background:var(--warn);padding:7px 10px;font-weight:700;transition:.25s;max-height:40px;overflow:hidden}.d-banner .bn span:nth-child(2){flex:1}.d-banner.on .bn{max-height:0;padding-top:0;padding-bottom:0}.d-banner .again{display:none;margin-top:6px}.d-banner.on .again{display:inline-flex}`,
+  hint:'× 를 누르면 닫혀요',
+  when:['오프라인, 결제 실패, 점검 예정처럼 해결될 때까지 계속되는 상태','화면 전체에 걸린 안내를 놓치지 않게 할 때'],
+  tip:['저절로 사라지지 않는다. 닫기(×)를 두거나 상태가 풀리면 내린다.','한 번에 하나만. 여러 개 쌓이면 아무것도 안 읽힌다.'],
+  vs:[['toast','잠깐 떴다 사라지면 토스트, 계속되는 상태를 위에 고정하면 배너.']],
+  ask:'네트워크가 끊기면 화면 맨 위에 배너로 "오프라인이에요. 연결되면 다시 보낼게요."를 고정해 줘. 연결되면 자동으로 내려가고, × 로 닫을 수도 있게.'});
+
+add('overlay', {id:'tooltip', ko:'툴팁', en:'Tooltip',
+  one:'마우스를 올리면 뜨는 아주 짧은 글자 설명',
+  demo:`<div class="scr">${L(30,'h')}${L(85)}${L(70)}<div class="row" style="gap:4px;margin-top:22px"><span class="ib">${SV(I.heart)}</span><span class="ib share">${SV(I.share)}<em class="tip">공유하기</em></span><span class="ib">${SV(I.kebab)}</span></div></div>`,
+  css:`.d-tooltip .share{position:relative}.d-tooltip .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--pri);color:var(--pri-ink);font-style:normal;font-weight:700;padding:3px 7px;border-radius:5px;white-space:nowrap;opacity:0;transition:.15s;pointer-events:none}.d-tooltip .tip:after{content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--pri)}.d-tooltip .share:hover .tip,.d-tooltip.on .tip{opacity:1}`,
+  hint:'가운데 공유 아이콘에 마우스를 올려 보세요',
+  when:['아이콘만 있는 버튼이 무엇인지 알려 줄 때','줄여 쓴 글자(…)의 전체 내용, 짧은 용어 설명'],
+  tip:['마우스를 올려야 뜨니 휴대폰에선 안 보인다. 꼭 필요한 정보는 넣지 않는다.','글자만, 한 줄. 버튼·링크를 넣고 싶으면 팝오버.'],
+  vs:[['popover','올리면 뜨는 짧은 글자는 툴팁, 눌러서 여는 작은 창(버튼·입력 포함)은 팝오버.']],
+  ask:'아이콘 버튼마다 마우스를 올리면 0.3초 뒤 위쪽에 툴팁으로 이름을 보여 줘(예: 공유하기). 키보드로 초점이 가도 뜨게.'});
+
+add('overlay', {id:'popover', ko:'팝오버', en:'Popover',
+  one:'누른 버튼 옆에 붙어 뜨는 작은 창. 안에서 고르고 누를 수 있다',
+  demo:`<div class="scr"><div class="row"><span class="bt" data-tg>${SV(I.filter,11)} 필터</span></div><div style="margin-top:10px">${L(90)}${L(80)}${L(85)}${L(60)}</div><div class="pvb pop"><b>상태</b><label class="opt0 sel" data-tog><i class="cb"></i>진행 중</label><label class="opt0" data-tog><i class="cb"></i>완료</label><div class="row end"><span class="bt pri" data-off>적용</span></div></div></div>`,
+  css:`.d-popover .pvb{position:absolute;top:44px;left:12px;width:130px;background:var(--scr);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.16);transform:translateY(-4px)}.d-popover.on .pvb{transform:none}.d-popover .pvb:before{content:"";position:absolute;top:-5px;left:18px;width:8px;height:8px;background:var(--scr);border-left:1px solid var(--line2);border-top:1px solid var(--line2);transform:rotate(45deg)}`,
+  hint:'「필터」를 눌러 보세요. 안의 체크도 눌러져요.',
+  when:['버튼 옆에서 간단한 설정·필터·추가 정보를 보여 줄 때','색·날짜 같은 작은 입력을 화면 이동 없이 받을 때'],
+  tip:['뒤를 막지 않는다. 바깥을 누르면 닫힌다.','내용이 길어지면 모달이나 드로어로.'],
+  vs:[['tooltip','팝오버는 눌러서 열고 안에서 무언가를 누를 수 있다. 툴팁은 보기만.'],['dropdown-menu','항목을 고르면 바로 닫히는 동작 목록이면 드롭다운 메뉴.']],
+  ask:'필터 버튼을 누르면 버튼 바로 아래에 팝오버로 상태 체크박스 두 개와 적용 버튼을 보여 줘. 바깥을 누르면 닫혀.'});
+
+/* ---------- 고르는 것 ---------- */
+add('overlay', {id:'dropdown-menu', ko:'드롭다운 메뉴', en:'Dropdown menu',
+  one:'버튼을 누르면 아래로 펼쳐지는 동작 목록. 하나를 누르면 실행하고 닫힌다',
+  demo:`<div class="scr"><div class="row" style="justify-content:space-between"><b>3분기 보고서.pdf</b><span class="bt" data-tg>작업 ${SV(I.chev,10)}</span></div><div style="margin-top:10px">${L(90)}${L(70)}${L(80)}</div><div class="menu pop"><div class="mi" data-off>이름 바꾸기</div><div class="mi" data-off>복제</div><div class="mi" data-off>다운로드</div><hr><div class="mi red" data-off>삭제</div></div></div>`,
+  hint:'「작업」을 눌러 보세요',
+  when:['한 대상에 할 수 있는 동작 여러 개를 버튼 하나에 모을 때','자주 안 쓰는 동작을 숨길 때'],
+  tip:['위험한 동작(삭제)은 맨 아래, 구분선 아래, 빨간색.','항목은 동사로. 7개를 넘으면 묶는다.'],
+  vs:[['select','동작을 실행하고 닫히면 드롭다운 메뉴, 고른 값이 버튼에 남으면 셀렉트.'],['kebab','⋮ 버튼은 드롭다운 메뉴를 여는 「버튼」의 이름.']],
+  ask:'파일 이름 오른쪽에 「작업」 버튼을 두고, 누르면 드롭다운 메뉴로 이름 바꾸기·복제·다운로드·삭제를 보여 줘. 삭제는 구분선 아래 빨간 글씨.'});
+
+add('input', {id:'select', ko:'셀렉트', en:'Select',
+  one:'여러 보기 중 하나를 고르면 그 값이 상자에 남는 입력',
+  demo:`<div class="scr"><b>상품 목록</b><div class="row" style="margin:8px 0"><span style="color:var(--muted)">정렬</span><span class="self" data-tg><span class="val">최신순</span>${SV(I.chev,10)}</span></div>${L(90)}${L(80)}${L(70)}<div class="menu pop" style="left:44px;right:auto;top:56px"><div class="mi" data-set>최신순</div><div class="mi" data-set>낮은 가격순</div><div class="mi" data-set>높은 가격순</div><div class="mi" data-set>리뷰 많은순</div></div></div>`,
+  css:`.d-select .self{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;min-width:100px;height:24px;padding:0 8px;border:1px solid var(--line2);border-radius:6px;cursor:pointer;background:var(--scr)}`,
+  hint:'「최신순」을 눌러 다른 값을 골라 보세요. 고른 값이 남아요.',
+  when:['정해진 보기 중 하나를 골라 값으로 남길 때(정렬, 지역, 분류)','보기가 5개 넘게 많아 다 펼치기 부담될 때'],
+  tip:['보기가 2~4개면 라디오나 세그먼티드로 다 보여 주는 게 빠르다.','보기가 수십 개면 글자로 찾을 수 있는 콤보박스(Combobox)로.'],
+  vs:[['dropdown-menu','셀렉트는 고른 값이 남는다. 드롭다운 메뉴는 동작을 실행하고 닫힌다.'],['radio','보기를 다 펼쳐 두면 라디오, 접어 두면 셀렉트.']],
+  ask:'목록 위에 정렬 셀렉트를 두고 최신순·낮은 가격순·높은 가격순·리뷰 많은순 중 고르게 해 줘. 고른 값이 셀렉트에 남고 목록이 바로 바뀌어.'});
+
+add('input', {id:'toggle', ko:'토글', en:'Toggle switch',
+  one:'누르는 즉시 켜지고 꺼지는 스위치',
+  demo:`<div class="scr"><b>알림 설정</b><div class="opt" style="margin-top:8px">푸시 알림<span class="sw sel" data-tog></span></div><div class="opt">이메일 소식<span class="sw" data-tog></span></div><div class="opt">밤에는 끄기<span class="sw sel" data-tog></span></div></div>`,
+  hint:'스위치를 눌러 보세요. 저장 버튼 없이 바로 바뀌어요.',
+  when:['누르는 즉시 반영되는 설정(알림, 다크 모드, 와이파이)'],
+  tip:['저장 버튼과 같이 쓰지 않는다. 저장을 눌러야 반영되면 체크박스가 맞다.','이름은 켜진 상태 기준으로: 「알림 받기」.'],
+  vs:[['checkbox','누르자마자 반영되면 토글, 저장을 눌러야 반영되면 체크박스.']],
+  ask:'설정 화면에 토글 세 개(푸시 알림, 이메일 소식, 밤에는 끄기)를 줄마다 오른쪽에 둬. 누르는 즉시 저장되고, 켜지면 초록.'});
+
+add('input', {id:'checkbox', ko:'체크박스', en:'Checkbox',
+  one:'여러 개를 골라 두었다가 「다음」「저장」으로 한 번에 반영하는 네모 칸',
+  demo:`<div class="scr"><b>약관 동의</b><label class="opt0" data-all style="margin:6px 0 4px;font-weight:700"><i class="cb"></i>전체 동의</label><label class="opt0 sel" data-tog><i class="cb"></i>[필수] 이용약관</label><label class="opt0" data-tog><i class="cb"></i>[필수] 개인정보 수집</label><label class="opt0" data-tog><i class="cb"></i>[선택] 마케팅 수신</label><div class="row end"><span class="bt pri">다음</span></div></div>`,
+  hint:'「전체 동의」를 눌러 보세요',
+  when:['여러 개를 동시에 고를 때(약관, 목록에서 여러 개 선택)','고른 뒤 「다음」「저장」을 눌러 한 번에 반영할 때'],
+  tip:['보기 중 하나만 고르는 거면 라디오.','「전체 선택」은 하나라도 빠지면 반쯤 찬 표시(−)를 쓴다.'],
+  vs:[['toggle','저장을 눌러야 반영되면 체크박스, 바로 반영되면 토글.'],['radio','여러 개 고르면 체크박스, 하나만 고르면 라디오.']],
+  ask:'약관 동의 화면에 「전체 동의」 체크박스와 아래 약관 세 개(필수 2, 선택 1)를 둬. 전체 동의를 누르면 모두 체크되고, 필수 둘이 체크돼야 「다음」 버튼이 켜져.'});
+
+add('input', {id:'radio', ko:'라디오 버튼', en:'Radio button',
+  one:'보기를 모두 펼쳐 두고 그중 딱 하나만 고르는 동그라미',
+  demo:`<div class="scr"><b>배송 방법</b><div class="opt0 sel" data-pick><i class="rd"></i>일반 배송 <em>무료</em></div><div class="opt0" data-pick><i class="rd"></i>새벽 배송 <em>+3,000원</em></div><div class="opt0" data-pick><i class="rd"></i>매장 픽업 <em>무료</em></div></div>`,
+  css:`.d-radio .opt0{border:1px solid var(--line2);border-radius:7px;padding:7px 9px;margin-top:6px}.d-radio .opt0.sel{border-color:var(--pri)}`,
+  hint:'다른 배송 방법을 눌러 보세요. 하나만 골라져요.',
+  when:['보기 2~5개 중 딱 하나를 고를 때, 보기를 모두 보여 주고 싶을 때'],
+  tip:['기본값 하나를 미리 골라 둔다.','보기가 많으면 셀렉트, 화면 보기를 바로 바꾸면 세그먼티드.'],
+  vs:[['checkbox','하나만 고르면 라디오, 여러 개면 체크박스.'],['select','다 펼치면 라디오, 접어 두면 셀렉트.']],
+  ask:'배송 방법을 라디오 버튼 세 개(일반·새벽·매장 픽업)로 고르게 해 줘. 줄마다 테두리 상자, 오른쪽에 추가 금액, 기본값은 일반 배송.'});
+
+add('input', {id:'segmented', ko:'세그먼티드 컨트롤', en:'Segmented control',
+  one:'붙어 있는 버튼 몇 개 중 하나를 골라, 같은 내용을 다른 방식으로 보는 스위치',
+  demo:`<div class="scr"><div class="row" style="justify-content:space-between"><b>걸음 수</b><div class="seg0"><span class="sel" data-pick data-v="w">주간</span><span data-pick data-v="m">월간</span><span data-pick data-v="y">연간</span></div></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">같은 데이터, 보는 단위만 바뀐다</div></div>`,
+  css:`.d-segmented .bars{display:flex;align-items:flex-end;gap:7px;height:84px;margin:14px 4px 6px;border-bottom:1px solid var(--line2)}.d-segmented .bars i{flex:1;background:var(--pri);border-radius:3px 3px 0 0;transition:height .35s}`+H('.d-segmented .bars',[40,65,50,80,55,90,35])+H('.d-segmented[data-v=m] .bars',[55,70,60,85,75,65,80])+H('.d-segmented[data-v=y] .bars',[30,45,60,50,70,85,95]),
+  hint:'주간·월간·연간을 바꿔 보세요',
+  when:['같은 내용을 다른 단위·방식으로 볼 때(주간/월간, 목록/지도)','보기가 2~5개로 짧을 때'],
+  tip:['보기 글자는 짧게, 칸 너비는 같게.','내용 묶음 자체가 바뀌면 탭이 맞다.'],
+  vs:[['tabs','같은 데이터를 다르게 보면 세그먼티드, 내용 묶음 자체가 바뀌면 탭.'],['radio','폼 안에서 설정값을 고르면 라디오, 화면 보기를 바로 바꾸면 세그먼티드.']],
+  ask:'차트 오른쪽 위에 세그먼티드 컨트롤(주간·월간·연간)을 둬. 누르면 같은 데이터를 그 단위로 다시 그려 줘. 기본은 주간.'});
+
+add('input', {id:'chip', ko:'칩', en:'Chip',
+  one:'작은 알약 모양 버튼. 조건을 켜고 끄거나 고른 항목을 보여 준다',
+  demo:`<div class="scr"><b>맛집 찾기</b><div class="chips0"><span class="sel" data-tog>주차 가능</span><span data-tog>단체석</span><span class="sel" data-tog>예약 가능</span><span data-tog>반려동물</span><span data-tog>24시간</span></div>${L(90)}${L(75)}${L(85)}</div>`,
+  css:`.d-chip .chips0{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}.d-chip .chips0>span{border:1px solid var(--line2);border-radius:999px;padding:3px 9px;cursor:pointer}.d-chip .chips0>span.sel{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}`,
+  hint:'칩을 눌러 켜고 꺼 보세요. 여러 개 켤 수 있어요.',
+  when:['목록을 거르는 조건 여러 개를 가볍게 켜고 끌 때(필터 칩)','고른 항목·입력한 태그를 알약 모양으로 보여 줄 때(입력 칩)'],
+  tip:['켜진 칩은 색을 채워 확실히 구분.','고른 칩에 ×를 붙이면 지우기도 쉽다.'],
+  vs:[['태그 (Tag)','누르거나 지울 수 있으면 칩, 보여 주기만 하는 분류 이름표면 태그.'],['checkbox','한눈에 펼쳐 빠르게 켜고 끄면 칩, 폼 안에서 고르면 체크박스.']],
+  ask:'검색 결과 위에 필터 칩을 가로로 늘어놔 줘(주차 가능·단체석·예약 가능·반려동물·24시간). 여러 개 켤 수 있고, 켜진 칩은 검은 배경. 넘치면 가로 스크롤.'});
+
+add('input', {id:'stepper', ko:'스텝퍼', en:'Stepper',
+  one:'− 숫자 + 로 작은 범위의 수를 한 칸씩 바꾸는 부품',
+  demo:`<div class="scr"><div class="row"><div class="img1"></div><div style="flex:1">${L(70,'h')}${L(40)}</div></div><div class="row" style="justify-content:space-between;margin-top:16px"><span>수량</span><div class="stp"><span data-step="-1">−</span><b class="num">1</b><span data-step="1">+</span></div></div></div>`,
+  css:`.d-stepper .stp{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:7px;overflow:hidden}.d-stepper .stp span{width:26px;height:26px;display:grid;place-items:center;cursor:pointer;font-size:14px}.d-stepper .stp span:hover{background:var(--soft)}.d-stepper .stp b{min-width:22px;text-align:center}`,
+  hint:'− 와 + 를 눌러 보세요 (1~10)',
+  when:['작은 범위의 숫자를 한 칸씩 바꿀 때(수량, 인원, 박 수)'],
+  tip:['최소·최대에 닿으면 그쪽 버튼을 흐리게.','범위가 크면(1~1000) 숫자 입력칸이나 슬라이더.','「스텝퍼」를 단계 표시(1→2→3)로 쓰는 곳도 있다. 헷갈리면 「± 수량 조절」이라고 같이 적는다.'],
+  vs:[['slider','한 칸씩 정확히면 스텝퍼, 넓은 범위를 끌어서 대충 고르면 슬라이더.']],
+  ask:'장바구니 상품마다 수량 스텝퍼(− 숫자 +)를 둬. 1~10까지, 끝에 닿으면 그쪽 버튼은 흐리게. 바꾸면 합계 금액이 바로 바뀌어.'});
+
+add('input', {id:'slider', ko:'슬라이더', en:'Slider',
+  one:'손잡이를 끌어 넓은 범위에서 값을 고르는 막대',
+  demo:`<div class="scr"><b>가격대</b><div class="row" style="justify-content:space-between;margin-top:12px"><span style="color:var(--muted)">최대 가격</span><b><span class="num">30</span>만 원</b></div><input type="range" min="5" max="100" value="30" class="rng" aria-label="최대 가격"><div class="row" style="justify-content:space-between;color:var(--muted);font-size:9.5px"><span>5만</span><span>100만</span></div></div>`,
+  css:`.d-slider .rng{width:100%;margin:14px 0 4px;accent-color:var(--pri)}`,
+  hint:'손잡이를 끌어 보세요',
+  when:['넓은 범위에서 대략의 값을 고를 때(가격대, 음량, 밝기)','바꾸면서 결과를 바로 보고 싶을 때'],
+  tip:['정확한 값이 중요하면 숫자 입력칸을 옆에 같이 둔다.','최솟값·최댓값을 양 끝에 적는다.','손잡이 두 개로 범위를 고르면 「범위 슬라이더(Range slider)」.'],
+  vs:[['stepper','넓은 범위를 끌면 슬라이더, 한 칸씩 정확히면 스텝퍼.'],['progress-bar','슬라이더는 사용자가 끄는 입력, 프로그레스 바는 보기만 하는 진행 표시.']],
+  ask:'필터에 가격 슬라이더를 넣어 줘. 5만~100만 원, 끌면 위에 현재 값이 바로 보이고, 손을 떼면 목록이 바뀌어.'});
+
+/* ---------- 묶어 보여 주는 것 ---------- */
+add('content', {id:'card', ko:'카드', en:'Card',
+  one:'사진·제목·가격처럼 다른 정보를 네모 하나에 묶은 것',
+  demo:`<div class="scr" style="background:transparent;box-shadow:none;padding:0;display:flex;gap:10px;inset:12px 26px"><div class="cd"><div class="ci"></div><div class="cb2">${L(80,'h')}${L(55)}<div class="row" style="justify-content:space-between"><b>29,000원</b><span class="ib">${SV(I.heart,12)}</span></div></div></div><div class="cd"><div class="ci"></div><div class="cb2">${L(70,'h')}${L(60)}<div class="row" style="justify-content:space-between"><b>41,000원</b><span class="ib">${SV(I.heart,12)}</span></div></div></div></div>`,
+  css:`.d-card .cd{flex:1;background:var(--scr);border:1px solid var(--line2);border-radius:10px;overflow:hidden;transition:.2s;cursor:pointer}.d-card .cd:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.14)}.d-card .ci{height:76px;background:var(--g1)}.d-card .cb2{padding:8px 9px}`,
+  hint:'카드에 마우스를 올려 보세요',
+  when:['사진·제목·가격처럼 성격이 다른 정보를 한 묶음으로 보여 줄 때','여러 개를 격자로 늘어놓고 훑어보게 할 때'],
+  tip:['카드 전체를 누를 수 있게 하고, 안의 작은 버튼(하트)은 따로 눌리게.','사진 비율을 맞춰야 줄이 정리돼 보인다.'],
+  vs:[['리스트 (List)','훑어보고 고르면 카드 격자, 많은 항목을 빠르게 읽으면 한 줄씩 쌓는 리스트.'],['bento-grid','같은 크기 카드가 줄지으면 카드 그리드, 크기가 제각각인 칸을 짜 맞추면 벤토 그리드.']],
+  ask:'상품을 카드로 2열 격자에 보여 줘. 카드마다 위에 정사각 사진, 아래 이름·가격, 오른쪽 아래 하트. 마우스를 올리면 살짝 떠오르게.'});
+
+add('nav', {id:'tabs', ko:'탭', en:'Tabs',
+  one:'한 화면의 내용을 묶음으로 나눠, 이름표를 눌러 바꿔 보는 것',
+  demo:`<div class="scr" style="padding:0"><div class="img0"></div><div class="tabs0"><span class="sel" data-pick data-v="a">상품 정보</span><span data-pick data-v="b">리뷰</span><span data-pick data-v="c">문의</span></div><div class="pn pa">${L(90)}${L(80)}${L(85)}</div><div class="pn pb"><div style="margin-bottom:6px">★★★★☆</div>${L(70)}${L(90)}</div><div class="pn pc">${L(60)}<span class="bt">문의하기</span></div></div>`,
+  css:`.d-tabs .img0{height:54px;background:var(--g1)}.d-tabs .tabs0{display:flex;border-bottom:1px solid var(--line2);padding:0 10px}.d-tabs .tabs0>span{padding:7px 8px;cursor:pointer;color:var(--muted);font-weight:700;border-bottom:2px solid transparent;margin-bottom:-1px}.d-tabs .tabs0>span.sel{color:var(--ink);border-color:var(--pri)}.d-tabs .pn{display:none;padding:10px 12px}.d-tabs:not([data-v]) .pa,.d-tabs[data-v=a] .pa,.d-tabs[data-v=b] .pb,.d-tabs[data-v=c] .pc{display:block}`,
+  hint:'탭 이름을 눌러 보세요',
+  when:['한 화면 안의 내용을 성격이 다른 묶음으로 나눌 때(정보·리뷰·문의)','묶음끼리 오가지만 한 번에 하나만 보면 될 때'],
+  tip:['탭은 2~6개. 넘치면 가로 스크롤이나 다른 구조로.','지금 탭을 밑줄·굵기로 분명히.','앱 하단의 큰 이동 메뉴는 「탭 바」라고 따로 부른다.'],
+  vs:[['segmented','내용 묶음이 바뀌면 탭, 같은 데이터의 보기만 바뀌면 세그먼티드.'],['tab-bar','화면 안 묶음 전환은 탭, 앱 하단에서 큰 메뉴를 오가면 탭 바.'],['accordion','가로로 하나씩 바꿔 보면 탭, 세로로 접었다 펴면 아코디언.']],
+  ask:'상품 사진 아래에 탭 3개(상품 정보·리뷰·문의)를 두고, 지금 탭은 굵은 글씨와 밑줄로 표시해 줘. 탭을 바꿔도 페이지는 이동하지 않아.'});
+
+add('content', {id:'accordion', ko:'아코디언', en:'Accordion',
+  one:'제목만 보이게 접어 두고, 누르면 아래로 내용이 펼쳐지는 목록',
+  demo:`<div class="scr"><b>자주 묻는 질문</b><div class="ac sel" data-tog><div class="aq">배송은 얼마나 걸려요?<i>${SV(I.chev,10)}</i></div><div class="aa">${L(90)}${L(60)}</div></div><div class="ac" data-tog><div class="aq">교환할 수 있나요?<i>${SV(I.chev,10)}</i></div><div class="aa">${L(85)}${L(50)}</div></div><div class="ac" data-tog><div class="aq">영수증은 어디서 받나요?<i>${SV(I.chev,10)}</i></div><div class="aa">${L(80)}</div></div></div>`,
+  css:`.d-accordion .ac{border-bottom:1px solid var(--line);cursor:pointer}.d-accordion .aq{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-weight:700}.d-accordion .aq i{display:grid;transition:.2s}.d-accordion .ac.sel .aq i{transform:rotate(180deg)}.d-accordion .aa{max-height:0;overflow:hidden;transition:max-height .25s}.d-accordion .ac.sel .aa{max-height:40px}`,
+  hint:'질문을 눌러 펼치고 접어 보세요',
+  when:['질문·설정처럼 제목만 훑고 필요한 것만 펼쳐 볼 때(FAQ)','긴 페이지를 짧게 접어 두고 싶을 때'],
+  tip:['하나를 열면 나머지가 닫힐지, 여러 개 열릴지 정해 준다.','화살표(▾)가 뒤집히면 열린 상태가 보인다.','꼭 읽어야 할 내용은 접어 두지 않는다.'],
+  vs:[['tabs','세로로 접었다 펴면 아코디언, 가로로 바꿔 보면 탭.']],
+  ask:'FAQ를 아코디언으로 만들어 줘. 질문을 누르면 아래로 답이 펼쳐지고 오른쪽 화살표가 뒤집혀. 한 번에 하나만 열리게.'});
+
+add('content', {id:'carousel', ko:'캐러셀', en:'Carousel',
+  one:'한 자리에서 여러 장을 옆으로 넘겨 보는 띠',
+  demo:`<div class="scr" style="padding:0"><div class="trk"><div class="sl">1</div><div class="sl">2</div><div class="sl">3</div></div><span class="ar l" data-cyc="-1">‹</span><span class="ar r" data-cyc="1">›</span><div class="dots"><i></i><i></i><i></i></div></div>`,
+  css:`.d-carousel .trk{display:flex;height:100%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.d-carousel .sl{flex:0 0 100%;display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--muted)}.d-carousel .sl:nth-child(1){background:var(--g1)}.d-carousel .sl:nth-child(2){background:var(--soft)}.d-carousel .sl:nth-child(3){background:var(--g2)}.d-carousel[data-i="1"] .trk{transform:translateX(-100%)}.d-carousel[data-i="2"] .trk{transform:translateX(-200%)}.d-carousel .ar{position:absolute;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--scr);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:15px;line-height:1}.d-carousel .ar.l{left:8px}.d-carousel .ar.r{right:8px}.d-carousel .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:4px}.d-carousel .dots i{width:5px;height:5px;border-radius:3px;background:rgba(0,0,0,.25);transition:.2s}.d-carousel:not([data-i]) .dots i:nth-child(1),.d-carousel[data-i="0"] .dots i:nth-child(1),.d-carousel[data-i="1"] .dots i:nth-child(2),.d-carousel[data-i="2"] .dots i:nth-child(3){background:var(--ink);width:12px}`,
+  hint:'좌우 화살표를 눌러 넘겨 보세요',
+  when:['한 자리에서 여러 장(배너, 사진)을 넘겨 볼 때','공간은 좁고 보여 줄 것이 여러 개일 때'],
+  tip:['뒤쪽 장은 거의 안 본다. 중요한 건 첫 장에.','저절로 넘어가면 멈춤 버튼을 둔다.','몇 번째인지 아래 점(인디케이터)으로 보여 준다.'],
+  vs:[['tabs','캐러셀은 같은 종류를 넘겨 보고, 탭은 다른 묶음으로 바꾼다.']],
+  ask:'맨 위에 배너 캐러셀을 넣어 줘. 3장, 좌우 화살표와 손가락 넘기기, 아래 점으로 위치 표시. 5초마다 넘어가고 마우스를 올리면 멈춰.'});
+
+add('content', {id:'data-table', ko:'데이터 테이블', en:'Data table',
+  one:'같은 항목이 많을 때 줄과 칸으로 늘어놓고 정렬·선택하는 표',
+  demo:`<div class="scr" style="padding:8px"><table class="tb"><thead><tr><th></th><th>이름 ▾</th><th>부서</th><th class="n">금액</th><th>상태</th></tr></thead><tbody><tr data-tog><td><i class="cb"></i></td><td>김하나</td><td>영업</td><td class="n">1,200</td><td><em class="pill ok">승인</em></td></tr><tr class="sel" data-tog><td><i class="cb"></i></td><td>이두리</td><td>개발</td><td class="n">860</td><td><em class="pill">대기</em></td></tr><tr data-tog><td><i class="cb"></i></td><td>박세찬</td><td>디자인</td><td class="n">2,450</td><td><em class="pill ok">승인</em></td></tr><tr data-tog><td><i class="cb"></i></td><td>최네오</td><td>영업</td><td class="n">310</td><td><em class="pill no">반려</em></td></tr></tbody></table></div>`,
+  css:`.d-data-table tbody tr{cursor:pointer}.d-data-table tbody tr:hover{background:var(--soft)}.d-data-table tr.sel{background:var(--soft)}.d-data-table tr.sel .cb{background:var(--pri);border-color:var(--pri)}`,
+  hint:'줄을 눌러 골라 보세요',
+  when:['같은 항목이 많고 여러 기준으로 비교·정렬해야 할 때(주문, 결재, 재고)','여러 줄을 골라 한꺼번에 처리할 때'],
+  tip:['숫자는 오른쪽 정렬, 자릿수 맞춤.','머리줄을 눌러 정렬, 방향은 화살표로.','상태는 글자 + 색 배지.','휴대폰에선 줄을 카드로 바꾸거나 핵심 열만 남긴다.'],
+  vs:[['card','비교·정렬이 목적이면 데이터 테이블, 훑어보기면 카드.']],
+  ask:'결재 목록을 데이터 테이블로 만들어 줘. 열은 체크박스·이름·부서·금액·상태. 금액은 오른쪽 정렬, 이름 머리줄을 누르면 정렬, 상태는 색 배지(승인 초록·대기 회색·반려 빨강).'});
+
+add('content', {id:'kpi-card', ko:'KPI 카드', en:'KPI card',
+  one:'가장 중요한 숫자 하나를 크게, 비교 기준과 함께 보여 주는 카드',
+  demo:`<div class="scr" style="background:transparent;box-shadow:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="kp"><span>이번 달 매출(만 원)</span><b data-count="1240">1,240</b><em class="up">▲ 8.2% 지난달보다</em><svg viewBox="0 0 100 24" class="spk"><polyline points="0,18 15,15 30,17 45,10 60,12 75,6 100,4"/></svg></div><div class="kp"><span>반품률</span><b>2.1%</b><em class="up">▼ 0.4%p 좋아짐</em><svg viewBox="0 0 100 24" class="spk"><polyline points="0,6 15,9 30,7 45,12 60,11 75,15 100,16"/></svg></div></div>`,
+  css:`.d-kpi-card .kp{background:var(--scr);border:1px solid var(--line2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px}.d-kpi-card .kp span{color:var(--muted)}.d-kpi-card .kp b{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.d-kpi-card .kp em{font-style:normal;font-size:9.5px;font-weight:700}.d-kpi-card .up{color:var(--ok)}.d-kpi-card .spk{margin-top:auto;height:24px;width:100%}.d-kpi-card .spk polyline{fill:none;stroke:var(--ink);stroke-width:1.5}`,
+  when:['대시보드 맨 위에 가장 중요한 숫자 몇 개를 크게 보여 줄 때'],
+  tip:['숫자 하나 + 비교 기준(지난달 대비) + 작은 추세선(스파크라인)이 기본.','줄어드는 게 좋은 지표(반품률, 비용)는 ▼도 초록.','4~6개를 넘기면 다 같이 안 읽힌다.','실제가 아닌 숫자로 채우지 않는다. 데이터가 없으면 「—」.'],
+  vs:[['sparkline','KPI 카드 아래 붙는 작은 추세선이 스파크라인.'],['card','KPI 카드는 숫자 하나가 주인공인 카드.']],
+  ask:'대시보드 맨 위에 KPI 카드 4개를 한 줄로 둬. 카드마다 이름, 큰 숫자, 지난달 대비 증감(좋아지면 초록), 아래 작은 스파크라인. 데이터가 없으면 숫자 자리에 "—".'});
+
+/* ---------- 상태 표시 ---------- */
+add('feedback', {id:'badge', ko:'배지', en:'Badge',
+  one:'아이콘 귀퉁이에 붙는 작은 숫자 표시',
+  demo:`<div class="scr" style="padding:0"><div class="bar" style="justify-content:space-between"><b>내 쇼핑</b><div class="row" style="gap:12px"><span class="ic">${SV(I.bell,16)}<em class="bd">3</em></span><span class="ic">${SV(I.inbox,16)}<em class="bd">12</em></span></div></div><div style="padding:12px">${L(80)}${L(65)}<div class="row" style="margin-top:8px"><span>배송 중</span><em class="pill">2</em></div></div></div>`,
+  css:`.d-badge .bd{position:absolute;top:-4px;right:-7px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:var(--red);color:#fff;font-style:normal;font-size:8.5px;font-weight:800;display:grid;place-items:center;border:1.5px solid var(--scr)}`,
+  when:['아이콘·메뉴에 새로 온 것의 개수를 붙일 때(알림 3, 장바구니 2)'],
+  tip:['99를 넘으면 「99+」.','0이면 숨긴다.','숫자가 중요하지 않으면 점(닷)으로 충분하다.'],
+  vs:[['dot','숫자가 있으면 배지, 점만 찍히면 닷.'],['태그 (Tag)','배지는 개수·상태를 붙이는 작은 표시, 태그는 분류 이름표. 섞어 부르는 곳도 많다.']],
+  ask:'상단 종 아이콘 오른쪽 위에 빨간 배지로 안 읽은 알림 수를 보여 줘. 0이면 숨기고 99를 넘으면 99+.'});
+
+add('feedback', {id:'dot', ko:'닷', en:'Dot indicator',
+  one:'숫자 없이 점 하나로 「새 것이 있다」만 알리는 표시',
+  demo:`<div class="scr" style="padding:0"><div class="bar"><b>메시지</b></div><div class="mrow"><i class="av"></i><div style="flex:1">${L(40,'h')}${L(80)}</div><i class="dt"></i></div><div class="mrow"><i class="av"></i><div style="flex:1">${L(50,'h')}${L(70)}</div></div><div class="tbb"><span class="ic">${SV(I.home,14)}</span><span class="ic">${SV(I.chat,14)}<i class="dt abs"></i></span><span class="ic">${SV(I.user,14)}</span></div></div>`,
+  css:`.d-dot .dt{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none;display:inline-block}.d-dot .dt.abs{position:absolute;top:-1px;right:-3px;border:1.5px solid var(--scr);box-sizing:content-box}.d-dot .tbb{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid var(--line)}`,
+  when:['새 것이 있다는 사실만 알리면 될 때(새 메시지, 업데이트)'],
+  tip:['아이콘 오른쪽 위 작은 점. 눌러서 보면 사라진다.','색만으로 알리니, 화면 읽기 도구용 글자(「새 메시지 있음」)를 같이 둔다.'],
+  vs:[['badge','점만 있으면 닷, 숫자가 붙으면 배지.']],
+  ask:'하단 메시지 아이콘에 안 읽은 메시지가 있으면 오른쪽 위에 빨간 점(닷)만 찍어 줘. 숫자는 안 보여 줘.'});
+
+add('feedback', {id:'skeleton', ko:'스켈레톤', en:'Skeleton', t0:'',
+  one:'내용이 오기 전, 들어갈 자리를 회색 뼈대로 먼저 그려 두는 것',
+  demo:`<div class="scr"><div class="skw"><div class="row" style="margin-bottom:8px"><i class="sk c"></i><div style="flex:1"><i class="sk" style="width:50%"></i><i class="sk" style="width:30%;margin:0"></i></div></div><i class="sk blk"></i><i class="sk" style="width:90%"></i><i class="sk" style="width:70%"></i></div><div class="real"><div class="row"><i class="av" style="width:26px;height:26px;background:var(--pri)"></i><div><b>김하나</b><div style="color:var(--muted);font-size:9.5px">3분 전</div></div></div><div class="ph0"></div><div>오늘 만든 화면을 공유해요.</div></div></div>`,
+  css:`.d-skeleton .sk{display:block;height:8px;border-radius:4px;margin:0 0 7px;background:linear-gradient(90deg,var(--g1) 25%,var(--soft) 50%,var(--g1) 75%);background-size:200% 100%;animation:shim 1.2s linear infinite}.d-skeleton .sk.c{width:26px;height:26px;border-radius:50%;flex:none;margin:0}.d-skeleton .sk.blk{height:60px;border-radius:6px}.d-skeleton .skw,.d-skeleton .real{position:absolute;inset:12px}.d-skeleton .real{opacity:0}.d-skeleton.play .skw{animation:skout .01s 1.8s forwards}.d-skeleton.play .real{animation:skin .3s 1.8s forwards}.d-skeleton .ph0{height:60px;border-radius:6px;background:var(--g2);margin:8px 0 6px}@keyframes skout{to{opacity:0}}@keyframes skin{to{opacity:1}}`,
+  hint:'뼈대가 1.8초 뒤 실제 내용으로 바뀌어요. 「다시 보기」로 처음부터.',
+  when:['내용이 오는 1~3초 동안 들어갈 자리를 미리 보여 줄 때','목록·카드·프로필처럼 모양이 정해진 화면'],
+  tip:['실제 내용과 같은 모양·크기로. 그래야 다 떴을 때 화면이 덜컥 움직이지 않는다.','10초 넘게 걸리면 진행 표시나 안내 문구로 바꾼다.'],
+  vs:[['empty-state','오는 중이면 스켈레톤, 다 왔는데 없으면 빈 상태.'],['spinner','들어갈 모양을 알면 스켈레톤, 모르거나 짧은 동작이면 스피너.']],
+  ask:'피드를 불러오는 동안 스켈레톤을 보여 줘. 실제 카드와 같은 모양(동그란 프로필, 두 줄 글, 사진 자리)으로 회색 뼈대를 그리고 살짝 반짝이게. 다 오면 부드럽게 바뀌어.'});
+
+add('screen', {id:'empty-state', ko:'빈 상태', en:'Empty state',
+  one:'목록이 비었을 때, 왜 비었는지와 다음 할 일을 알려 주는 화면',
+  demo:`<div class="scr es"><div class="eic">${SV(I.heart,20)}</div><b>아직 저장한 글이 없어요</b><p>마음에 드는 글에서 하트를 누르면 여기 모여요.</p><span class="bt pri">글 둘러보기</span></div>`,
+  css:`.d-empty-state .es{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}.d-empty-state .eic{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--muted);margin-bottom:4px}.d-empty-state p{margin:0 0 6px;color:var(--muted);max-width:180px}`,
+  when:['목록·검색 결과가 비었을 때','처음 써서 아직 아무것도 없을 때'],
+  tip:['왜 비었는지 + 다음 할 일(버튼 하나)을 같이.','검색 결과가 없으면 검색어 고치기·조건 풀기를 권한다.','「데이터가 없습니다」만 쓰면 오류처럼 보인다.'],
+  vs:[['skeleton','다 왔는데 없으면 빈 상태, 오는 중이면 스켈레톤.'],['에러 상태 (Error state)','불러오다 실패했으면 에러 상태. 「다시 시도」 버튼을 둔다.']],
+  ask:'저장한 글 목록이 비면 빈 상태 화면을 보여 줘. 가운데 하트 아이콘, "아직 저장한 글이 없어요", 한 줄 설명, 「글 둘러보기」 버튼 하나.'});
+
+add('feedback', {id:'spinner', ko:'스피너', en:'Spinner',
+  one:'얼마나 걸릴지 모를 때 빙글빙글 도는 기다림 표시',
+  demo:`<div class="scr es2"><i class="spn"></i><span>결제하는 중…</span></div>`,
+  css:`.d-spinner .es2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted)}.d-spinner .spn{width:26px;height:26px;border-radius:50%;border:3px solid var(--g1);border-top-color:var(--pri);animation:spin .8s linear infinite}`,
+  when:['얼마나 걸릴지 모르는 짧은 기다림(결제, 저장)'],
+  tip:['버튼 안에 작게 넣으면 두 번 누르기도 막는다.','오래 걸리면 진행률이 보이는 프로그레스 바, 화면 모양을 알면 스켈레톤.'],
+  vs:[['progress-bar','얼마나 남았는지 알면 프로그레스 바, 모르면 스피너.'],['skeleton','들어갈 화면 모양을 알면 스켈레톤.']],
+  ask:'결제 버튼을 누르면 버튼 글자를 스피너와 "결제하는 중…"으로 바꾸고 끝날 때까지 다시 못 누르게 해 줘.'});
+
+add('feedback', {id:'progress-bar', ko:'프로그레스 바', en:'Progress bar',
+  one:'일이 얼마나 진행됐는지 채워지는 막대',
+  demo:`<div class="scr"><b>파일 올리는 중</b><div class="row" style="justify-content:space-between;margin-top:16px"><span>회의록_12월.pdf</span><b><span data-count="64">64</span>%</b></div><div class="pb"><i></i></div><div class="cap" style="text-align:left">약 20초 남음</div></div>`,
+  css:`.d-progress-bar .pb{height:6px;border-radius:3px;background:var(--g1);overflow:hidden;margin:6px 0}.d-progress-bar .pb i{display:block;height:100%;width:64%;background:var(--pri);border-radius:3px}.d-progress-bar.play .pb i{animation:pbg 1.2s cubic-bezier(.3,.7,.4,1) both}@keyframes pbg{from{width:0}}`,
+  when:['얼마나 진행됐는지 알 수 있는 작업(업로드, 설치)'],
+  tip:['%나 남은 시간을 같이 적는다.','가입처럼 단계가 있으면 「2/4 단계」 같은 단계 표시(스텝 인디케이터)가 더 낫다.'],
+  vs:[['meter','진행 중인 양이면 프로그레스 바, 저장 공간처럼 지금 차 있는 양이면 미터.'],['spinner','진행률을 모르면 스피너.']],
+  ask:'파일을 올리는 동안 파일 이름 아래 프로그레스 바와 % 숫자, 남은 시간을 보여 줘. 끝나면 초록 체크로 바뀌어.'});
+
+add('feedback', {id:'meter', ko:'미터', en:'Meter',
+  one:'정해진 한도 안에서 지금 얼마나 찼는지 보여 주는 막대',
+  demo:`<div class="scr"><b>저장 공간</b><div class="mt"><i style="width:38%;background:var(--pri)"></i><i style="width:14%;background:var(--muted)"></i><i style="width:8%;background:var(--g2)"></i></div><div class="lg"><span><i style="background:var(--pri)"></i>사진 5.7GB</span><span><i style="background:var(--muted)"></i>문서 2.1GB</span><span><i style="background:var(--g2)"></i>기타 1.2GB</span></div><div class="cap" style="text-align:left;margin-top:8px">15GB 중 9GB 사용</div></div>`,
+  css:`.d-meter .mt{display:flex;height:10px;border-radius:5px;background:var(--g1);overflow:hidden;margin:14px 0 8px;gap:2px}.d-meter .mt i{display:block;height:100%}`,
+  when:['정해진 한도 안의 현재 양(저장 공간, 데이터 사용량, 비밀번호 강도)'],
+  tip:['진행이 아니라 「지금 양」이다. 끝나기를 기다리는 게 아니다.','한도에 가까워지면 색을 바꿔 경고.'],
+  vs:[['progress-bar','미터는 지금 양, 프로그레스 바는 끝을 향해 진행 중인 양.']],
+  ask:'설정에 저장 공간 미터를 넣어 줘. 가로 막대 하나를 사진·문서·기타 색으로 나누고 아래 범례와 "15GB 중 9GB 사용". 90%가 넘으면 막대를 빨갛게.'});
+
+/* ---------- 이동 ---------- */
+add('nav', {id:'tab-bar', ko:'탭 바', en:'Tab bar',
+  one:'앱 화면 맨 아래에 늘 붙어 있는 큰 메뉴 3~5개',
+  demo:`<div class="ph" style="padding:0"><div style="padding:12px 10px">${L(50,'h')}${L(90)}${L(75)}<div class="phi"></div></div><div class="tbr"><span class="sel" data-pick>${SV(I.home,14)}<em>홈</em></span><span data-pick>${SV(I.search,14)}<em>검색</em></span><span data-pick>${SV(I.heart,14)}<em>저장</em></span><span data-pick>${SV(I.user,14)}<em>내 정보</em></span></div></div>`,
+  css:`.d-tab-bar .phi{height:40px;border-radius:6px;background:var(--g1);margin-top:6px}.d-tab-bar .tbr{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:6px 0 4px;background:var(--scr)}.d-tab-bar .tbr span{display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);cursor:pointer}.d-tab-bar .tbr em{font-style:normal;font-size:8.5px}.d-tab-bar .tbr span.sel{color:var(--ink);font-weight:800}`,
+  hint:'아래 메뉴를 눌러 보세요',
+  when:['앱의 큰 메뉴 3~5개를 화면 아래에 늘 보여 줄 때'],
+  tip:['아이콘 + 짧은 이름. 아이콘만 두면 헷갈린다.','지금 위치는 진하게. 5개를 넘기면 「더보기」로.'],
+  vs:[['tabs','앱 전체의 큰 메뉴 이동은 탭 바, 한 화면 안의 묶음 전환은 탭.'],['drawer','자주 쓰는 3~5개는 탭 바, 많고 덜 쓰는 메뉴는 드로어에 숨긴다.']],
+  ask:'앱 하단에 탭 바를 둬. 홈·검색·저장·내 정보 4개, 아이콘 아래 짧은 이름, 지금 탭은 진하게. 스크롤해도 고정.'});
+
+add('nav', {id:'sidebar', ko:'사이드바', en:'Sidebar',
+  one:'데스크톱 화면 왼쪽에 늘 펼쳐 둔 세로 메뉴',
+  demo:`<div class="scr" style="padding:0;display:flex"><div class="sb"><b style="padding:0 6px 6px;display:block">워크스페이스</b><span class="sel" data-pick>${SV(I.home,11)} 대시보드</span><span data-pick>${SV(I.inbox,11)} 받은 요청</span><span data-pick>${SV(I.cal,11)} 일정</span><span data-pick>${SV(I.user,11)} 팀</span></div><div style="flex:1;padding:12px">${L(40,'h')}<div class="row" style="gap:6px;margin:8px 0"><div class="mini"></div><div class="mini"></div><div class="mini"></div></div>${L(90)}${L(70)}</div></div>`,
+  css:`.d-sidebar .sb{width:98px;background:var(--soft);padding:10px 6px;display:flex;flex-direction:column;gap:2px}.d-sidebar .sb span{display:flex;gap:5px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;color:var(--muted)}.d-sidebar .sb span.sel{background:var(--scr);color:var(--ink);font-weight:800}.d-sidebar .mini{flex:1;height:34px;border-radius:6px;background:var(--g1)}`,
+  hint:'왼쪽 메뉴를 눌러 보세요',
+  when:['데스크톱 업무 화면에서 메뉴가 5개 넘게 많을 때','메뉴를 늘 보이게 두고 오가야 할 때(관리자 화면, 대시보드)'],
+  tip:['좁은 화면에선 아이콘만 남기거나 드로어로 바꾼다.','묶음 제목으로 나누면 많아도 찾기 쉽다.'],
+  vs:[['drawer','늘 펼쳐져 있으면 사이드바, 눌러야 나오면 드로어.'],['tab-bar','데스크톱 왼쪽은 사이드바, 휴대폰 아래는 탭 바.']],
+  ask:'관리 화면 왼쪽에 사이드바를 둬. 너비 220px, 메뉴는 대시보드·받은 요청·일정·팀, 지금 메뉴는 흰 배경과 굵은 글씨. 화면이 768px보다 좁으면 드로어로 바뀌어.'});
+
+add('nav', {id:'breadcrumb', ko:'브레드크럼', en:'Breadcrumb',
+  one:'「홈 › 가구 › 의자」처럼 지금 위치까지의 경로를 보여 주는 한 줄',
+  demo:`<div class="scr"><div class="bc"><span class="lk">홈</span><i>›</i><span class="lk">가구</span><i>›</i><span class="lk">의자</span><i>›</i><b>사무용 의자</b></div><div class="row" style="gap:10px;margin-top:12px;align-items:flex-start"><div class="img1" style="width:70px;height:70px"></div><div style="flex:1">${L(70,'h')}${L(50)}${L(80)}<span class="bt pri" style="margin-top:4px">장바구니</span></div></div></div>`,
+  css:`.d-breadcrumb .bc{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:10px}.d-breadcrumb .bc .lk{color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}.d-breadcrumb .bc i{color:var(--g2);font-style:normal}`,
+  when:['단계가 깊은 사이트에서 지금 위치를 보여 주고 위 단계로 바로 올라가게 할 때(쇼핑몰 분류, 문서함)'],
+  tip:['마지막(지금 페이지)은 링크가 아니라 굵은 글자.','단계가 2개 이하인 사이트엔 필요 없다.'],
+  vs:[['tabs','브레드크럼은 위아래 단계의 경로, 탭은 같은 높이의 묶음 전환.']],
+  ask:'상품 상세 위에 브레드크럼(홈 › 가구 › 의자 › 사무용 의자)을 둬. 앞 단계는 눌러서 이동하는 링크, 마지막은 굵은 글자.'});
+
+add('flow', {id:'pagination', ko:'페이지네이션', en:'Pagination',
+  one:'긴 목록을 쪽으로 나누고 쪽 번호로 오가는 줄',
+  demo:`<div class="scr">${L(90)}${L(85)}${L(80)}${L(88)}${L(70)}<div class="pg"><span>‹</span><span data-pick>1</span><span data-pick>2</span><span class="sel" data-pick>3</span><span data-pick>4</span><span data-pick>5</span><em>…</em><span data-pick>12</span><span>›</span></div></div>`,
+  css:`.d-pagination .pg{display:flex;justify-content:center;gap:3px;margin-top:14px}.d-pagination .pg span{min-width:20px;height:20px;padding:0 4px;display:grid;place-items:center;border-radius:5px;cursor:pointer}.d-pagination .pg span:hover{background:var(--soft)}.d-pagination .pg span.sel{background:var(--pri);color:var(--pri-ink);font-weight:800}.d-pagination .pg em{font-style:normal;color:var(--muted);padding:0 2px}`,
+  hint:'쪽 번호를 눌러 보세요',
+  when:['결과가 많아 쪽으로 나눌 때, 특히 「몇 쪽에 있었지」가 중요할 때(게시판, 검색, 관리 목록)'],
+  tip:['지금 쪽을 진하게. 처음·끝이 멀면 … 로 줄인다.','한 쪽 개수(20개씩 등)를 고르게 하면 편하다.'],
+  vs:[['무한 스크롤 (Infinite scroll)','끝까지 내리면 계속 불러오면 무한 스크롤. 피드엔 좋지만 위치를 다시 찾기 어렵고 맨 아래에 닿기 어렵다.'],['더보기 버튼 (Load more)','누를 때마다 아래로 이어 붙이면 더보기 버튼. 둘의 중간.']],
+  ask:'게시판 목록 아래에 페이지네이션을 둬. 이전·다음 화살표, 지금 쪽 앞뒤 2개씩, 처음·끝은 … 로 줄이고, 지금 쪽은 검은 배경. 한 쪽에 20개.'});
+
+add('action', {id:'fab', ko:'플로팅 버튼', en:'FAB (Floating action button)',
+  one:'화면 구석에 떠 있는 동그란 버튼. 가장 중요한 동작 하나를 맡는다',
+  demo:`<div class="ph" style="padding:0"><div class="bar"><b>메모</b></div><div class="mrow">${L(70)}</div><div class="mrow">${L(55)}</div><div class="mrow">${L(80)}</div><div class="mrow">${L(60)}</div><span class="fb" data-flash="1500">${SV(I.plus,16)}</span><div class="tst2 pop">새 메모</div></div>`,
+  css:`.d-fab .mrow .ln{margin:0}.d-fab .fb{position:absolute;right:10px;bottom:22px;width:34px;height:34px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;transition:transform .15s}.d-fab .fb:active{transform:scale(.9)}.d-fab .tst2{position:absolute;right:50px;bottom:29px;background:var(--scr);border:1px solid var(--line2);padding:3px 8px;border-radius:6px;font-weight:700}`,
+  hint:'오른쪽 아래 + 를 눌러 보세요',
+  when:['화면의 가장 중요한 동작 하나(새 글, 새 메모)를 늘 손 닿는 곳에 둘 때'],
+  tip:['한 화면에 하나만.','아래 내용을 가리지 않게 목록 끝에 여백을 둔다.','동작이 여러 개면 누를 때 작은 버튼들이 펼쳐지는 「스피드 다이얼」.'],
+  vs:[['CTA 버튼 (Call to action)','랜딩·폼 안에서 가장 눈에 띄게 둔 주 버튼이 CTA. 화면 위에 떠 있는 동그란 버튼이면 FAB.']],
+  ask:'메모 목록 오른쪽 아래에 플로팅 버튼(FAB)을 띄워 줘. 동그란 검은 버튼에 +, 누르면 새 메모 작성 화면. 스크롤해도 같은 자리.'});
+
+/* ---------- 메뉴 아이콘 ---------- */
+const iconDemo = (icon, title, right, label) => `<div class="scr" style="padding:0"><div class="bar" style="justify-content:${right ? 'space-between' : 'flex-start'}">${right ? `<b>${title}</b><span class="ib hl">${SV(icon)}</span>` : `<span class="ib hl">${SV(icon)}</span><b>${title}</b>`}</div><div class="big-ic">${SV(icon, 46)}<span>${label}</span></div></div>`;
+add('nav', {id:'hamburger', ko:'햄버거', en:'Hamburger',
+  one:'가로줄 3개(≡). 숨겨 둔 전체 메뉴(주로 드로어)를 연다',
+  demo:iconDemo(I.menu, '쇼핑', false, '가로줄 3개'),
+  when:['전체 메뉴를 드로어에 숨길 때. 왼쪽 위나 오른쪽 위'],
+  tip:['숨긴 메뉴는 덜 쓰인다. 자주 쓰는 건 탭 바로 꺼내 둔다.','가로줄 2개는 「베지 버거」, 길이가 줄어드는 3줄은 「도너」라는 별명도 있다. AI가 모를 수 있으니 모양을 같이 적는다.'],
+  vs:[['drawer','햄버거는 버튼, 누르면 나오는 패널이 드로어.'],['kebab','가로줄이면 햄버거(전체 메뉴), 세로 점이면 케밥(이 항목의 메뉴).']],
+  ask:'왼쪽 위에 햄버거 아이콘(가로줄 3개)을 두고, 누르면 왼쪽 드로어로 전체 메뉴가 나오게 해 줘.'});
+add('action', {id:'kebab', ko:'케밥', en:'Kebab',
+  one:'세로 점 3개(⋮). 이 항목에 할 수 있는 동작 메뉴를 연다',
+  demo:iconDemo(I.kebab, '3분기 보고서.pdf', true, '세로 점 3개'),
+  when:['카드·목록 한 줄·파일마다 붙는 「더보기」 메뉴'],
+  tip:['안드로이드(구글) 쪽에서 흔하다.','누르면 대부분 드롭다운 메뉴가 열린다.'],
+  vs:[['meatballs','점이 세로면 케밥, 가로면 미트볼. 하는 일은 같다.'],['dropdown-menu','케밥은 버튼, 열리는 목록이 드롭다운 메뉴.']],
+  ask:'목록의 줄마다 오른쪽 끝에 케밥 버튼(⋮, 세로 점 3개)을 두고, 누르면 수정·삭제 드롭다운 메뉴가 열리게 해 줘.'});
+add('action', {id:'meatballs', ko:'미트볼', en:'Meatballs',
+  one:'가로 점 3개(⋯). 케밥과 같은 일, 모양만 가로',
+  demo:iconDemo(I.meat, '게시물', true, '가로 점 3개'),
+  when:['iOS·웹에서 카드나 게시물 오른쪽 위 「더보기」'],
+  tip:['한 서비스 안에서는 케밥과 미트볼 중 하나로 통일한다.'],
+  vs:[['kebab','가로면 미트볼, 세로면 케밥.']],
+  ask:'게시물 카드 오른쪽 위에 미트볼 버튼(⋯, 가로 점 3개)을 두고 누르면 공유·신고 메뉴를 열어 줘.'});
+add('nav', {id:'waffle', ko:'와플 · 벤토', en:'Waffle · Bento',
+  one:'점 9개(3×3)는 와플, 네모 9개는 벤토. 다른 앱·서비스로 건너가는 메뉴',
+  demo:iconDemo(I.waffle, '내 계정', true, '점 9개 (3×3)'),
+  when:['구글 앱 목록처럼 여러 서비스를 오가는 런처'],
+  tip:['이 앱 안의 메뉴에는 쓰지 않는다.','별명이라 AI가 모를 수 있다. 「점 9개, 3×3 아이콘」처럼 모양을 같이 적는다.'],
+  vs:[['hamburger','햄버거는 이 앱의 메뉴, 와플은 다른 앱으로 가는 메뉴.'],['bento-grid','벤토 아이콘과 화면 배치의 벤토 그리드는 다른 말이다.']],
+  ask:'오른쪽 위에 와플 아이콘(점 9개, 3×3)을 두고 누르면 우리 회사 다른 서비스 6개가 격자로 뜨는 팝오버를 열어 줘.'});
+
+/* ---------- 움직임 ---------- */
+const motionDemo = (cls, label) => `<div class="scr"><div class="lab" style="margin-top:0">기준: 일정한 속도 (linear)</div><div class="trk2"><i class="ball lin"></i></div><div class="lab" style="margin-top:12px;color:var(--ink);font-weight:700">${label}</div><div class="trk2"><i class="ball ${cls}"></i></div></div>`;
+add('easing', {id:'ease-out', ko:'이즈 아웃', en:'Ease-out',
+  one:'빠르게 와서 부드럽게 멈춘다. 화면에 들어오는 것의 기본값',
+  demo:motionDemo('eo', '이즈 아웃: 빠르게 와서 천천히 멈춤'),
+  css:`.d-ease-out .eo{animation-timing-function:cubic-bezier(0,0,.2,1)}`,
+  hint:'「다시 보기」로 두 공을 비교해 보세요',
+  when:['모달·메뉴·카드가 나타날 때'],
+  tip:['들어올 때 이즈 아웃, 나갈 때 이즈 인이 무난하다.','시간은 0.2~0.3초. 길면 굼떠 보인다.','CSS 값: ease-out 또는 cubic-bezier(0, 0, 0.2, 1).'],
+  vs:[['ease-in','들어올 땐 이즈 아웃, 나갈 땐 이즈 인.'],['spring','멈출 때 살짝 튕기면 스프링.']],
+  ask:'메뉴가 열릴 때 이즈 아웃으로 0.25초 동안 위에서 내려오게 해 줘.'});
+add('easing', {id:'ease-in', ko:'이즈 인', en:'Ease-in',
+  one:'천천히 출발해 점점 빨라진다. 화면에서 나갈 때',
+  demo:motionDemo('ei', '이즈 인: 천천히 출발해 빨라짐'),
+  css:`.d-ease-in .ei{animation-timing-function:cubic-bezier(.4,0,1,1)}`,
+  hint:'「다시 보기」로 두 공을 비교해 보세요',
+  when:['닫히는 모달, 지워지는 항목처럼 사라지는 것'],
+  tip:['들어올 때 쓰면 처음이 굼떠 보인다.','나가는 건 들어오는 것보다 짧게(0.15~0.2초).'],
+  vs:[['ease-out','나갈 땐 이즈 인, 들어올 땐 이즈 아웃.']],
+  ask:'모달이 닫힐 때 이즈 인으로 0.15초 동안 살짝 작아지며 사라지게 해 줘.'});
+add('easing', {id:'spring', ko:'스프링', en:'Spring',
+  one:'목표를 살짝 지나쳤다가 튕기듯 제자리에 선다',
+  demo:motionDemo('spg', '스프링: 지나쳤다가 튕겨 돌아옴'),
+  css:`.d-spring .spg{animation:spg 1.1s cubic-bezier(.34,1.56,.64,1) both!important}.d-spring:not(.play) .spg{animation:none!important}@keyframes spg{to{left:calc(100% - 44px)}}`,
+  hint:'「다시 보기」로 아래 공이 튕기는 걸 보세요',
+  when:['좋아요·담기처럼 기분 좋은 반응','끌어 놓은 카드가 제자리로 돌아갈 때'],
+  tip:['남발하면 장난스러워 보인다. 업무 화면엔 아껴 쓴다.','여러 번 통통 튀다 멈추면 「바운스(Bounce)」.'],
+  vs:[['ease-out','튕김 없이 부드럽게 멈추면 이즈 아웃.']],
+  ask:'하트를 누르면 스프링 움직임으로 커졌다가 살짝 튕기며 제 크기로 돌아오게 해 줘.'});
+add('enter', {id:'stagger', ko:'순차 등장', en:'Stagger',
+  one:'목록 항목이 한꺼번에가 아니라 하나씩 차례로 나타난다',
+  demo:`<div class="scr" style="padding:6px 12px">${[80,60,72,50,66].map(w => `<div class="si"><i class="av"></i><div style="flex:1">${L(w,'h')}</div></div>`).join('')}</div>`,
+  css:`.d-stagger .si{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.d-stagger .si .ln{margin:0}.d-stagger.play .si{animation:fu .4s cubic-bezier(0,0,.2,1) both}`+[1,2,3,4,5].map(n => `.d-stagger.play .si:nth-child(${n}){animation-delay:${n * .12}s}`).join(''),
+  hint:'「다시 보기」로 차례로 나오는 걸 보세요',
+  when:['검색 결과·카드 목록이 처음 뜰 때'],
+  tip:['간격은 50~80ms. 항목이 많으면 앞의 몇 개만.','매번 보면 지친다. 처음 한 번만.'],
+  vs:[['fade','모두 동시에 서서히면 페이드, 하나씩 차례로면 순차 등장.']],
+  ask:'카드 목록이 처음 뜰 때 순차 등장으로 하나씩 80ms 간격, 아래에서 8px 떠오르며 나타나게 해 줘. 처음 한 번만.'});
+add('enter', {id:'fade', ko:'페이드', en:'Fade',
+  one:'투명했다가 서서히 선명해진다(나갈 땐 반대)',
+  demo:`<div class="scr tx0"><div class="fc"><div class="fci"></div>${L(70,'h')}${L(90)}</div></div>`,
+  css:`.d-fade .fc{width:150px;border:1px solid var(--line2);border-radius:9px;padding:8px}.d-fade .fci{height:60px;border-radius:6px;background:var(--g2);margin-bottom:8px}.d-fade.play .fc{animation:fd 1s .2s both}`,
+  hint:'「다시 보기」로 서서히 나타나는 걸 보세요',
+  when:['사진이 다 불러와진 뒤처럼 조용히 바꿀 때','화면 전환을 부드럽게 할 때'],
+  tip:['위치 이동 없이 가장 무난한 움직임.','위로 살짝 떠오르며 나타나면 「페이드 업」.'],
+  vs:[['slide','제자리에서 서서히면 페이드, 옆에서 밀려 들어오면 슬라이드.'],['fade-up','페이드에 위로 떠오르는 움직임을 더하면 페이드 업.']],
+  ask:'사진이 다 불러와지면 0.3초 페이드로 나타나게 해 줘.'});
+add('enter', {id:'slide', ko:'슬라이드', en:'Slide',
+  one:'옆이나 아래에서 밀려 들어온다',
+  demo:`<div class="scr" style="padding:0"><div style="padding:12px"><b>1단계</b>${L(80)}${L(60)}</div><div class="nx"><b>2단계</b><div style="margin-top:6px">${L(85)}${L(70)}</div><span class="bt pri">다음</span></div></div>`,
+  css:`.d-slide .nx{position:absolute;inset:0;background:var(--scr);padding:12px;border-left:1px solid var(--line2)}.d-slide.play .nx{animation:sld .5s .3s cubic-bezier(0,0,.2,1) both}@keyframes sld{from{transform:translateX(100%)}}`,
+  hint:'「다시 보기」로 다음 화면이 오른쪽에서 들어오는 걸 보세요',
+  when:['다음 단계 화면으로 넘어갈 때','드로어·바텀시트가 열릴 때'],
+  tip:['방향에 뜻이 있다: 앞으로 가면 오른쪽에서, 돌아가면 왼쪽에서.'],
+  vs:[['fade','밀려 들어오면 슬라이드, 제자리에서 서서히면 페이드.']],
+  ask:'가입 단계에서 「다음」을 누르면 다음 화면이 오른쪽에서 슬라이드로 들어오고, 뒤로 가면 왼쪽에서 들어오게 해 줘.'});
+
+/* ---------- 글자 등장 ---------- */
+add('texteff', {id:'typewriter', ko:'타이핑', en:'Typewriter',
+  one:'글자가 한 자씩 쳐지듯 나타난다',
+  demo:`<div class="scr tx0"><div class="big-t"><span data-type="무엇이든 물어보세요">무엇이든 물어보세요</span><i class="caret"></i></div></div>`,
+  hint:'「다시 보기」로 처음부터',
+  when:['AI 답변, 검색창 안내 문구, 첫 화면의 한 줄 소개'],
+  tip:['길면 지루하다. 한 줄, 20자 안팎.','깜빡이는 커서를 붙이면 「치는 중」 느낌이 산다.'],
+  vs:[['글자 순차 등장 (Letter stagger)','글자가 떠오르거나 흐릿하다 차례로 나타나면 글자 순차 등장. 타이핑은 커서와 함께 「쳐지는」 느낌.']],
+  ask:'첫 화면 제목 "무엇이든 물어보세요"를 타이핑 효과로 한 글자씩 60ms 간격으로 보여 주고, 끝에 깜빡이는 커서를 둬.'});
+add('texteff', {id:'count-up', ko:'카운트 업', en:'Count up',
+  one:'숫자가 0부터 목표값까지 쭉 올라간다',
+  demo:`<div class="scr tx0" style="flex-direction:column;gap:2px"><span style="color:var(--muted)">누적 가입자 (예시 숫자)</span><div class="big-t" style="font-size:30px;font-variant-numeric:tabular-nums"><span data-count="12480">12,480</span>명</div></div>`,
+  hint:'「다시 보기」로 숫자가 오르는 걸 보세요',
+  when:['실적·누적 수치를 강조하는 첫 화면이나 KPI'],
+  tip:['1~1.5초 안에 끝낸다.','실제 데이터가 아닌 숫자로 채우지 않는다.','쉼표와 단위를 같이.'],
+  vs:[['kpi-card','카운트 업은 움직임, KPI 카드는 숫자를 담는 부품. 같이 쓰기 좋다.']],
+  ask:'총자산 숫자가 화면에 보일 때 카운트 업으로 0부터 1.2초 동안 올라가게 해 줘. 쉼표 넣고, 다 오르면 멈춰.'});
+add('texteff', {id:'highlight', ko:'하이라이트', en:'Highlight',
+  one:'형광펜을 긋듯 글 일부에 색이 칠해진다',
+  demo:`<div class="scr tx0"><p class="hlp">AI에게는 <mark class="hm">이름으로 말하면</mark><br>한 번에 알아듣는다.</p></div>`,
+  css:`.d-highlight .hlp{font-size:15px;font-weight:700;text-align:center;line-height:1.7}.d-highlight .hm{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 85%/100% 45%;color:inherit}.d-highlight.play .hm{animation:hlg .8s .3s both}@keyframes hlg{from{background-size:0 45%}}`,
+  hint:'「다시 보기」로 형광펜이 그어지는 걸 보세요',
+  when:['한 문장에서 가장 중요한 말을 짚을 때(랜딩 제목, 요약)'],
+  tip:['한 화면에 한두 곳만. 다 칠하면 아무것도 안 보인다.'],
+  vs:[['밑줄 (Underline)','선만 그으면 밑줄, 글자 뒤를 색으로 칠하면 하이라이트.']],
+  ask:'제목에서 "이름으로 말하면"에만 형광펜 하이라이트가 왼쪽에서 오른쪽으로 0.8초 동안 그어지게 해 줘.'});
+add('enter', {id:'fade-up', ko:'페이드 업', en:'Fade up',
+  one:'아래에서 살짝 떠오르며 나타난다',
+  demo:`<div class="scr tx0" style="flex-direction:column;gap:2px"><div class="fu1 big-t">보고 익히는</div><div class="fu1 big-t">개발 용어 사전</div><div class="fu1" style="color:var(--muted)">눌러 보며 배운다</div></div>`,
+  css:`.d-fade-up.play .fu1{animation:fu .5s cubic-bezier(0,0,.2,1) both}.d-fade-up.play .fu1:nth-child(2){animation-delay:.14s}.d-fade-up.play .fu1:nth-child(3){animation-delay:.28s}`,
+  hint:'「다시 보기」로 처음부터',
+  when:['스크롤해서 섹션이 보일 때, 첫 화면 제목'],
+  tip:['8~16px만 움직인다. 크게 움직이면 어지럽다.','여러 줄이면 순차 등장과 함께.','「움직임 줄이기」 설정을 켠 사람에게는 끈다.'],
+  vs:[['fade','제자리에서 서서히면 페이드, 위로 떠오르면 페이드 업.'],['stagger','여러 줄을 차례로 페이드 업 시키면 순차 등장.']],
+  ask:'각 섹션이 화면에 들어올 때 페이드 업(아래에서 12px, 0.5초)으로 나타나게 해 줘. 움직임 줄이기 설정이면 끄고.'});
+
+/* ---------- 화면 배치 ---------- */
+add('section', {id:'hero', ko:'히어로 섹션', en:'Hero section',
+  one:'랜딩 페이지 맨 위, 큰 제목과 주 버튼으로 첫인상을 정하는 구역',
+  demo:`<div class="scr" style="padding:0"><div class="bar" style="justify-content:space-between"><b>로고</b><span class="row" style="gap:8px;color:var(--muted)">소개 요금 <span class="bt pri" style="height:18px">시작</span></span></div><div class="hr"><div class="big-t" style="font-size:15px">일을 반으로 줄이는 도구</div><p>한 줄 설명이 여기에 들어간다.</p><div class="row" style="justify-content:center"><span class="bt pri">무료로 시작</span><span class="bt">둘러보기</span></div><div class="hri"></div></div></div>`,
+  css:`.d-hero .hr{text-align:center;padding:12px 12px 0}.d-hero .hr p{margin:4px 0 8px;color:var(--muted)}.d-hero .hri{height:40px;border-radius:6px 6px 0 0;background:var(--g1);margin:10px 20px 0}`,
+  when:['랜딩 페이지 맨 위에서 무엇인지와 할 일을 첫눈에 보여 줄 때'],
+  tip:['큰 제목 한 줄 + 설명 한 줄 + 버튼 1~2개 + 그림.','제목은 기능이 아니라 얻는 것을 말한다.','지어낸 후기·고객 수·숫자를 넣지 않는다.'],
+  vs:[['split','히어로를 좌우로 나눠 글과 그림을 두면 스플릿 히어로.'],['CTA 버튼 (Call to action)','히어로 안의 가장 진한 버튼이 CTA.']],
+  ask:'랜딩 맨 위에 히어로 섹션을 만들어 줘. 가운데 정렬 큰 제목 한 줄, 설명 한 줄, 「무료로 시작」(진한)과 「둘러보기」(테두리) 버튼, 아래에 제품 화면 이미지. 실제가 아닌 숫자·후기는 넣지 마.'});
+add('arrange', {id:'bento-grid', ko:'벤토 그리드', en:'Bento grid',
+  one:'크기가 제각각인 칸을 도시락처럼 짜 맞춘 격자',
+  demo:`<div class="scr bento"><div class="bx a"><b>핵심 기능</b>${L(60)}${L(40)}</div><div class="bx"><b>공유</b></div><div class="bx"><b>기록</b></div><div class="bx d"><b>통계</b>${L(70)}</div></div>`,
+  css:`.d-bento-grid .bento{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:4px;background:transparent;box-shadow:none}.d-bento-grid .bx{background:var(--scr);border:1px solid var(--line2);border-radius:9px;padding:8px}.d-bento-grid .bx b{display:block;margin-bottom:6px}.d-bento-grid .bx.a{grid-row:span 2;background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}.d-bento-grid .bx.a .ln{opacity:.35;background:var(--pri-ink)}.d-bento-grid .bx.d{grid-column:span 2}`,
+  when:['기능·장점 여러 개를 크기를 달리해 한 화면에 짜 맞출 때(제품 소개, 포트폴리오)'],
+  tip:['가장 중요한 칸을 가장 크게.','칸 사이 간격과 모서리 둥글기를 모두 같게.','휴대폰에선 한 줄로 쌓인다.'],
+  vs:[['card','같은 크기 카드가 줄지으면 카드 그리드, 크기가 제각각이면 벤토.'],['waffle','네모 9개짜리 「벤토 아이콘」과는 다른 말이다.']],
+  ask:'기능 소개를 벤토 그리드로 만들어 줘. 4칸, 왼쪽 큰 칸(세로 2칸)에 핵심 기능, 오른쪽에 작은 칸 2개와 가로로 긴 칸 1개. 간격 12px, 모서리 16px.'});
+add('arrange', {id:'split', ko:'스플릿', en:'Split screen',
+  one:'화면을 좌우로 반씩 나눠 글과 그림을 나란히 두는 배치',
+  demo:`<div class="scr" style="padding:0;display:flex"><div style="flex:1;padding:12px 14px;display:flex;flex-direction:column;justify-content:center"><div class="big-t" style="font-size:13px">로그인</div><div class="field">이메일</div><div class="field">비밀번호</div><span class="bt pri">로그인</span></div><div class="spi"></div></div>`,
+  css:`.d-split .spi{flex:1;background:var(--g1)}`,
+  when:['글과 그림을 나란히 둘 때(로그인, 소개 섹션)'],
+  tip:['휴대폰에선 위아래로 쌓인다(그림을 줄이거나 숨긴다).','섹션마다 좌우를 번갈아 바꾸면 지루하지 않다.'],
+  vs:[['hero','스플릿은 나누는 방식, 히어로는 맨 위라는 자리. 「스플릿 히어로」처럼 같이 쓴다.']],
+  ask:'로그인 화면을 스플릿으로 만들어 줘. 왼쪽 절반은 로그인 폼, 오른쪽 절반은 브랜드 이미지. 768px보다 좁으면 이미지는 숨겨.'});
+
+/* ---------- 숫자 차트 ---------- */
+const chartWrap = (legend, inner) => `<div class="scr" style="padding:10px 12px">${legend}<svg viewBox="0 0 260 130" class="cht">${inner}</svg></div>`;
+const lgd = (items) => `<div class="lg" style="margin-bottom:2px">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+const grouped = () => [[60,80],[70,65],[50,95]].map(([a, b], k) => { const g = 30 + k * 80; return `<rect class="a" x="${g}" y="${115 - a}" width="24" height="${a}" rx="2"/><rect class="b" x="${g + 26}" y="${115 - b}" width="24" height="${b}" rx="2"/><text class="v" x="${g + 38}" y="${112 - b}" text-anchor="middle">${b}</text><text x="${g + 25}" y="127" text-anchor="middle">${k + 1}분기</text>`; }).join('') + '<line x1="10" y1="115" x2="250" y2="115"/>';
+const stacked = () => [[40,25,15],[45,30,20],[50,35,25]].map((s, k) => { const x = 40 + k * 75; let y = 115, out = ''; s.forEach((v, j) => { y -= v; out += `<rect class="${['b','a','c'][j]}" x="${x}" y="${y}" width="40" height="${v}"/>`; }); return out + `<text class="v" x="${x + 20}" y="${y - 4}" text-anchor="middle">${s[0] + s[1] + s[2]}</text><text x="${x + 20}" y="127" text-anchor="middle">${2024 + k}</text>`; }).join('') + '<line x1="10" y1="115" x2="250" y2="115"/>';
+const waterfall = () => { const st = [['b',35,80,'작년'],['up',5,30,'매출↑'],['dn',5,20,'원가↑'],['up',25,10,'환율'],['b',15,100,'올해']]; const tops = [35,5,5,25,15]; const xs = [15,63,111,159,207]; return st.map(([c, y, h, t], k) => `<rect class="${c}" x="${xs[k]}" y="${y}" width="36" height="${h}" rx="2"/><text class="v" x="${xs[k] + 18}" y="${y - 3}" text-anchor="middle">${c === 'up' ? '+' + h : c === 'dn' ? '−' + h : h}</text><text x="${xs[k] + 18}" y="127" text-anchor="middle">${t}</text>`).join('') + '<line class="dash" x1="51" y1="35" x2="63" y2="35"/><line class="dash" x1="99" y1="5" x2="111" y2="5"/><line class="dash" x1="147" y1="25" x2="159" y2="25"/><line class="dash" x1="195" y1="15" x2="207" y2="15"/><line x1="10" y1="115" x2="250" y2="115"/>'; };
+const spark = (pts) => `<svg viewBox="0 0 60 16" class="spk2"><polyline points="${pts}"/><circle cx="${pts.split(' ').pop().split(',')[0]}" cy="${pts.split(' ').pop().split(',')[1]}" r="1.8"/></svg>`;
+add('chart', {id:'grouped-bar', ko:'묶은 막대', en:'Grouped bar',
+  one:'항목마다 막대 두세 개를 나란히 세워 비교한다',
+  demo:chartWrap(lgd([['var(--g2)','작년'],['var(--pri)','올해']]), grouped()),
+  hint:'「다시 보기」로 막대가 자라는 걸 보세요',
+  when:['분기별 작년 vs 올해처럼 같은 항목을 두 시점·두 그룹으로 비교할 때'],
+  tip:['한 묶음에 막대 3개를 넘기지 않는다.','기준(작년)은 연하게, 주인공(올해)은 진하게.','막대는 0에서 시작한다.'],
+  vs:[['stacked-bar','나란히 세우면 묶은 막대(각 값 비교), 쌓으면 누적 막대(합계와 구성).']],
+  ask:'분기별 매출을 묶은 막대로 그려 줘. 분기마다 작년(연회색)과 올해(진한색) 막대 두 개, 올해 막대 위에 값. 실제 자료에 있는 숫자만 써.'});
+add('chart', {id:'stacked-bar', ko:'누적 막대', en:'Stacked bar',
+  one:'한 막대 안에 구성 요소를 쌓아 합계와 구성을 함께 보여 준다',
+  demo:chartWrap(lgd([['var(--pri)','A 사업부'],['var(--g2)','B'],['var(--g1)','C']]), stacked()),
+  hint:'「다시 보기」로 막대가 자라는 걸 보세요',
+  when:['사업부별 매출처럼 전체와 그 안의 몫을 같이 볼 때'],
+  tip:['맨 아래 칸만 비교하기 쉽다. 가장 중요한 걸 아래에.','구성비만 보려면 100% 누적 막대.','쌓는 칸은 4개 이하.'],
+  vs:[['grouped-bar','각 값을 비교하면 묶은 막대, 합계와 구성을 같이 보면 누적 막대.'],['waterfall','구성을 쌓으면 누적 막대, 증감을 이어 붙이면 워터폴.']],
+  ask:'연도별 매출을 사업부 3개로 나눈 누적 막대로 그려 줘. 가장 큰 사업부를 맨 아래, 막대 위에 합계.'});
+add('chart', {id:'waterfall', ko:'워터폴', en:'Waterfall',
+  one:'시작값에 무엇이 더해지고 빠져 끝값이 됐는지 계단처럼 보여 준다',
+  demo:chartWrap(lgd([['var(--ok)','늘린 요인'],['var(--red)','줄인 요인']]), waterfall()),
+  hint:'「다시 보기」로 막대가 자라는 걸 보세요',
+  when:['왜 늘었나/줄었나: 작년 이익 → 요인별 증감 → 올해 이익'],
+  tip:['늘린 요인 초록, 줄인 요인 빨강, 시작·끝은 진한색.','칸 사이를 점선으로 이으면 흐름이 읽힌다.','요인을 지어내지 않는다. 자료에 있는 항목만.'],
+  vs:[['stacked-bar','구성을 쌓으면 누적 막대, 증감을 이어 붙이면 워터폴.']],
+  ask:'작년 영업이익에서 올해 영업이익까지를 워터폴로 그려 줘. 요인은 자료에 있는 것만, 증가 초록·감소 빨강·처음과 끝은 진한색, 칸 사이 점선.'});
+add('chart', {id:'sparkline', ko:'스파크라인', en:'Sparkline',
+  one:'축·눈금 없이 표나 카드 안에 넣는 아주 작은 추세선',
+  demo:`<div class="scr" style="padding:8px 10px"><table class="tb"><thead><tr><th>항목</th><th class="n">값</th><th>최근 30일</th></tr></thead><tbody><tr><td>항목 A</td><td class="n">1,204</td><td>${spark('0,12 10,10 20,11 30,7 40,8 50,4 60,3')}</td></tr><tr><td>항목 B</td><td class="n">860</td><td>${spark('0,4 10,6 20,5 30,9 40,8 50,11 60,12')}</td></tr><tr><td>항목 C</td><td class="n">2,450</td><td>${spark('0,8 10,9 20,6 30,8 40,7 50,8 60,6')}</td></tr></tbody></table></div>`,
+  css:`.d-sparkline .spk2{width:60px;height:16px;display:block}.d-sparkline .spk2 polyline{fill:none;stroke:var(--ink);stroke-width:1.3}.d-sparkline .spk2 circle{fill:var(--ink)}`,
+  when:['표의 줄마다, KPI 카드 아래에 흐름만 슬쩍 보여 줄 때'],
+  tip:['정확한 값이 아니라 방향을 본다.','마지막 점만 찍으면 지금 위치가 보인다.'],
+  vs:[['kpi-card','KPI 카드 아래 흔히 붙는다.']],
+  ask:'표의 줄마다 오른쪽에 최근 30일 스파크라인을 넣어 줘. 축·눈금 없이 선만, 마지막 점에 작은 동그라미.'});
+
+/* ================= AI 코딩 용어 ================= */
+const slotDemo = (rows) => `<div class="scr fs">${rows.map(([a, b]) => `<div class="slot"><em>${a}</em>${b}</div>`).join('')}</div>`;
+const slotCss = (id) => `.d-${id} .fs{display:flex;flex-direction:column;gap:5px;justify-content:center}.d-${id}.play .slot{animation:fu .35s both}` + [1,2,3,4,5].map(n => `.d-${id}.play .slot:nth-child(${n}){animation-delay:${n * .12}s}`).join('');
+add('prompt', {id:'five-slots', ko:'요청문 5칸', en:'이름 · 위치 · 계기 · 동작 · 예외',
+  one:'화면 부품 하나를 시킬 때 빠뜨리지 않을 다섯 칸',
+  demo:slotDemo([['이름','토스트'],['위치','화면 아래 가운데'],['계기','저장 버튼을 누르면'],['동작','2초 떴다 사라짐'],['예외','실패하면 빨간 배너']]),
+  css:slotCss('five-slots'),
+  when:['부품 하나를 정확히 시키고 싶을 때. 이름만 말하면 나머지를 AI가 지어낸다'],
+  tip:['예외(실패·빈 값·불러오는 중)를 가장 빼먹기 쉽다.','실제가 아닌 숫자·후기·고객사는 넣지 말라고 같이 적는다.'],
+  vs:[['request-template','5칸은 화면 부품 하나, 요청 템플릿은 기능 전체를 시킬 때.']],
+  ask:'토스트를 화면 아래 가운데에 띄워 줘. 저장 버튼을 누르면 "저장했어요"가 2초 떴다 사라지고, 저장에 실패하면 토스트 대신 위에 빨간 배너로 이유를 보여 줘.'});
+add('prompt', {id:'request-template', ko:'요청 템플릿', en:'Request template',
+  one:'기능 하나를 시킬 때 결과·제약·참고·확인 방법을 한 번에 적는 틀',
+  demo:slotDemo([['무엇','로그인 화면'],['동작','성공·실패 때 각각'],['제약','키는 서버 환경변수로'],['참고','비슷한 기존 파일'],['끝나면','바꾼 파일·확인 방법']]),
+  css:slotCss('request-template'),
+  when:['새 기능을 시작할 때','결과가 매번 엉뚱할 때'],
+  tip:['작게 쪼개 하나씩 시킨다. 큰 작업 직전에는 커밋.','잘 모르겠으면 먼저 「나를 인터뷰해서 SPEC.md 를 써 줘」.','AI가 잘하는 일: 프로토타입, 목록·생성·수정·삭제, 익숙한 화면 부품, 테스트. 약한 일: 여러 화면에 걸친 상태, 성능, 보안, 재현 안 되는 버그.','공식 문서: 「로그인 버그 고쳐줘」 대신 증상·볼 위치·고쳐진 모습(재현 테스트)을 적는다.'],
+  vs:[['five-slots','기능 전체는 요청 템플릿, 부품 하나는 5칸.']],
+  ask:'[무엇을] 만들어줘.\n원하는 동작:\n- [사용자가 무엇을 하면 무엇이 일어나는지 1~3줄]\n- [실패했을 때 어떻게 되는지]\n제약:\n- 기술: [예: Next.js, TypeScript]\n- [건드리면 안 되는 파일이나 지켜야 할 규칙]\n- 비밀값은 서버 환경변수로만, 프론트에 노출 금지\n참고:\n- [비슷한 기존 파일 경로] 와 같은 구조·이름 규칙으로\n끝나면:\n- 바꾼 파일 목록과 내가 직접 확인할 테스트 방법'});
+
+add('aitool', {id:'context-window', ko:'컨텍스트 윈도우', en:'Context window',
+  one:'AI가 한 번에 읽고 기억하는 최대 분량(토큰 단위)',
+  demo:`<div class="scr" style="padding:10px;display:flex;gap:12px"><div class="cw"><div class="cwi">${['요청 1: 화면 만들어줘','답 1','요청 2: 색 바꿔','답 2','요청 3: 버튼 추가','답 3','요청 4: 오류 고쳐','답 4','요청 5: 표 넣어','답 5','요청 6: 정렬'].map((t, k) => `<i class="m${k % 2 ? ' a' : ''}">${t}</i>`).join('')}</div></div><div class="cwn"><b>굵은 테두리 = 창</b><p>새 대화가 아래로 쌓이면 맨 앞부분이 창 밖으로 밀려난다. 에러 없이 「갑자기 잊음」으로 보인다.</p></div></div>`,
+  css:`.d-context-window .cw{width:128px;flex:none;border:2px solid var(--pri);border-radius:8px;overflow:hidden}.d-context-window .cwi{display:flex;flex-direction:column;gap:4px;padding:6px}.d-context-window.play .cwi{animation:cwu 2.4s .4s cubic-bezier(.4,0,.2,1) both}@keyframes cwu{to{transform:translateY(-88px)}}.d-context-window .cwn p{margin:4px 0 0;color:var(--muted);line-height:1.5}`,
+  hint:'「다시 보기」로 앞 대화가 밀려나는 걸 보세요',
+  when:['대화가 길어지며 AI가 앞에서 정한 것을 잊는 것 같을 때 떠올린다'],
+  tip:['넘치면 앞부분이 조용히 밀려나거나 요약된다.','한국어는 같은 내용도 토큰을 더 쓴다.','중요한 결정은 대화가 아니라 파일(SPEC.md, CLAUDE.md)에 둔다.','공식 문서 기준(2026-12): 요즘 모델 대부분은 100만 토큰에 자동 압축이라 넘치는 일은 드물다. 그래도 일이 바뀌면 /clear 가 답이 좋고 싸다.'],
+  vs:[['compact','창이 차면 압축으로 자리를 비운다.'],['subagent','서브에이전트는 따로 창을 쓰니 메인 창이 덜 찬다.']],
+  ask:'지금까지 정한 것(목표, 결정, 바꾼 파일)을 SPEC.md 에 정리해 줘. 다음 대화는 이 파일부터 읽고 시작할게.'});
+add('aitool', {id:'compact', ko:'컨텍스트 압축', en:'/compact',
+  one:'긴 대화를 요약본으로 바꿔 창의 자리를 비운다',
+  demo:`<div class="scr" style="display:flex;align-items:center;gap:8px"><div class="cpl">${['요청 1','답 1 (긴 코드)','요청 2','답 2','요청 3','답 3'].map((t, k) => `<i class="m${k % 2 ? ' a' : ''}">${t}</i>`).join('')}</div><div class="arr">→</div><div class="cpr"><b>요약</b><div>• 목표: 로그인 화면</div><div>• 결정: 이메일 로그인만</div><div class="lost">• 파일 경로</div><div class="lost">• 결정한 이유</div></div></div>`,
+  css:`.d-compact .cpl{display:flex;flex-direction:column;gap:3px;width:96px}.d-compact .cpr{flex:1;border:2px solid var(--pri);border-radius:8px;padding:8px;font-size:9.5px;display:flex;flex-direction:column;gap:2px}.d-compact .lost{color:var(--red);text-decoration:line-through}.d-compact.play .cpl{animation:cps 1s .3s both}@keyframes cps{to{opacity:.35;transform:scale(.92)}}.d-compact.play .cpr{animation:fu .5s 1.1s both}`,
+  hint:'빨간 줄: 요약하면서 사라지기 쉬운 것',
+  when:['일이 안 끝났는데 대화가 길어졌을 때'],
+  tip:['남길 것을 같이 적는다: 「/compact 인증 결정은 그대로 남겨」.','요약은 손실 압축이라 파일 경로·결정 근거부터 사라진다. 압축 뒤 확인 문장을 쓴다.','주제가 바뀌었으면 압축 말고 /clear.'],
+  vs:[['/clear','이어서 할 일이면 /compact, 새 일이면 /clear(대화 비우기).'],['context-window','압축은 창이 찼을 때 자리를 비우는 방법.']],
+  ask:'방금 대화가 압축됐어. 이어서 하기 전에 확인하자.\n- 이 작업의 목표와 지금까지의 결정을 정리해줘\n- 수정을 마친 파일과 아직 안 건드린 파일을 나눠줘\n- 기억이 흐릿한 부분은 추측하지 말고 그렇다고 말해줘'});
+add('aitool', {id:'rewind', ko:'체크포인트 · 되감기', en:'/rewind (Esc 두 번)',
+  one:'AI가 고친 파일과 대화를 이전 시점으로 되돌린다',
+  demo:`<div class="scr"><b>체크포인트</b><div class="tl"><span data-pick data-v="1"><i></i>요청 1</span><span data-pick data-v="2"><i></i>요청 2</span><span data-pick data-v="3"><i></i>요청 3</span><span class="sel" data-pick data-v="4"><i></i>지금</span></div><div class="rwn">점을 누르면 그 시점으로 되감긴다. <b>AI가 고친 파일만</b> 돌아가고, 내가 직접 고친 것과 명령으로 바뀐 것은 남는다.</div></div>`,
+  css:`.d-rewind .tl{display:flex;justify-content:space-between;position:relative;margin:18px 4px 14px}.d-rewind .tl:before{content:"";position:absolute;left:10px;right:10px;top:5px;height:2px;background:var(--g2)}.d-rewind .tl span{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:9.5px;transition:.2s}.d-rewind .tl i{width:12px;height:12px;border-radius:50%;background:var(--scr);border:2px solid var(--pri)}.d-rewind .tl span.sel i{background:var(--pri)}.d-rewind .rwn{color:var(--muted);font-size:9.5px;line-height:1.5}.d-rewind[data-v="1"] .tl span:nth-child(n+2),.d-rewind[data-v="2"] .tl span:nth-child(n+3),.d-rewind[data-v="3"] .tl span:nth-child(n+4){opacity:.3}`,
+  hint:'점을 눌러 되감아 보세요',
+  when:['같은 문제를 두 번 고치다 실패했을 때. 세 번째부터는 실패 잔해 위에 덧칠이 된다'],
+  tip:['되감기 전에 「시도한 것·실패 이유」를 정리시켜 두면 같은 실수를 안 한다.','오래 남지 않으니 커밋을 대신하지 못한다.'],
+  vs:[['commit','되감기는 AI 세션 안의 임시 되돌리기, 커밋은 오래 남는 기록.']],
+  ask:'방향이 막혔어. 되돌리기 전에 정리하자.\n- 시도한 방법을 순서대로, 각각 왜 실패했는지와 어디까지 맞았는지\n- 지금 코드에 남은 임시 수정·미완성 부분 목록\n- 다시 시작한다면 나은 접근 하나와 이유'});
+add('aitool', {id:'slash', ko:'슬래시 커맨드', en:'Slash command',
+  one:'/ 로 부르는 도구 명령. AI 해석 없이 늘 같은 동작을 한다',
+  demo:`<div class="scr term"><div style="font-size:12px">&gt; <span data-type="/">/</span><i class="caret"></i></div><div class="sug"><div class="sel"><b>/clear</b> 대화를 비우고 새로 시작</div><div><b>/compact</b> 대화를 요약해 자리 비우기</div><div><b>/rewind</b> 이전 시점으로 되감기</div><div><b>/help</b> 명령 목록 보기</div></div></div>`,
+  css:`.d-slash .sug{margin-top:8px;border:1px solid #333;border-radius:6px;overflow:hidden;font-size:10px}.d-slash .sug div{padding:5px 8px;color:#aaa}.d-slash .sug b{color:#fff;margin-right:6px}.d-slash .sug .sel{background:#2a2a30}.d-slash.play .sug{animation:fd .3s .4s both}`,
+  when:['대화 정리(/clear, /compact, /rewind)처럼 확실히 같은 동작이 필요할 때'],
+  tip:['손에 익힐 셋: /clear · /compact · /rewind. 나머지는 /help.','자주 하는 긴 지시는 마크다운 파일로 나만의 커맨드를 만든다.','AI가 대신 쳐 주지 못한다. 사람이 친다.'],
+  vs:[['memory-file','커맨드는 부를 때만, 메모리 파일은 매 대화 자동으로 읽힌다.']],
+  ask:'내가 자주 하는 "변경 사항 검토" 지시를 .claude/commands/review.md 커스텀 커맨드로 만들어 줘. /review 로 부르면 바뀐 파일을 스타일은 빼고 정확성만 검토하게.'});
+add('aitool', {id:'subagent', ko:'서브에이전트', en:'Subagent',
+  one:'메인 AI가 따로 띄워 일을 나눠 맡기는 작은 AI',
+  demo:`<div class="scr sa"><div class="mn">메인 AI</div><div class="br"><div class="sb2">조사 A</div><div class="sb2">조사 B</div><div class="sb2">검토자<br><small>작성 과정 안 봄</small></div></div><div class="cap">각자 따로 일하고, 결과 요약만 메인으로 돌아온다</div></div>`,
+  css:`.d-subagent .sa{display:flex;flex-direction:column;align-items:center;gap:10px;justify-content:center}.d-subagent .mn{background:var(--pri);color:var(--pri-ink);border-radius:8px;padding:6px 14px;font-weight:800}.d-subagent .br{display:flex;gap:6px}.d-subagent .sb2{border:1px solid var(--line2);border-radius:7px;padding:6px 8px;font-size:9.5px;background:var(--scr);text-align:center}.d-subagent .sb2 small{color:var(--muted);font-size:8.5px}.d-subagent.play .sb2{animation:fu .4s both}.d-subagent.play .sb2:nth-child(2){animation-delay:.12s}.d-subagent.play .sb2:nth-child(3){animation-delay:.24s}`,
+  when:['서로 상관없는 조사를 동시에(병렬) 돌릴 때','출력이 긴 일을 메인 대화와 떼어 놓을 때','작성 과정을 안 본 눈으로 검토시킬 때'],
+  tip:['같은 일을 넘긴다고 답이 좋아지지 않는다(공식 문서).','검토시킬 땐 「스타일은 빼고 정확성만」. 이 말을 빼면 늘 무언가를 찾아내 쓸데없는 층이 는다.'],
+  vs:[['context-window','서브에이전트는 따로 창을 쓰니 메인 창이 덜 찬다.']],
+  ask:'서브에이전트로 이 변경을 SPEC.md 와 대조해 빠진 요구사항과 테스트 없는 예외를 찾아줘. 정확성에 영향 있는 것만, 스타일은 빼고.'});
+
+add('aitool', {id:'memory-file', ko:'에이전트 메모리 파일', en:'CLAUDE.md · AGENTS.md',
+  one:'매 대화 시작에 AI가 자동으로 먼저 읽는 지시서',
+  demo:`<div class="scr" style="display:flex;gap:10px;align-items:center"><div class="fl"><div class="fh">${SV(I.file,11)} CLAUDE.md</div><div class="fb2">## 확인 명령<br>npm run test<br>## 건드리지 말 것<br>migrations/<br>## 실패한 방법<br>…</div></div><div class="arr">→</div><div style="flex:1;display:flex;flex-direction:column;gap:4px"><i class="m">새 대화 시작</i><b class="auto">자동으로 먼저 읽음</b></div></div>`,
+  css:`.d-memory-file .auto{font-size:9.5px;color:var(--ok)}.d-memory-file.play .auto{animation:fu .4s .6s both}`,
+  when:['같은 지적을 두 번 했을 때 한 줄 더한다'],
+  tip:['적을 것: 실행·확인 명령, 건드리면 안 되는 곳, 저장소에 없는 결정, 예전에 실패한 방법.','뺄 것: 코드를 읽으면 아는 것(폴더 구조 등).','공식 권장 200줄 아래. IMPORTANT·대문자 강조를 쌓지 않는다.','꼭 막아야 하는 것은 문서 말고 훅·권한 설정으로. 비밀값은 절대 적지 않는다.'],
+  vs:[['hook','메모리 파일은 AI가 판단해 따르는 것(보장 없음), 훅은 도구가 매번 강제하는 것.'],['slash','메모리 파일은 매번 자동, 커맨드는 부를 때만.']],
+  ask:'이번에 두 번 지적한 "테스트 없이 커밋하지 말 것"을 CLAUDE.md 에 한 줄로 추가해 줘. 비슷한 줄이 이미 있으면 고쳐 쓰고, 200줄을 넘기지 마.'});
+add('aitool', {id:'permission', ko:'권한 모드', en:'Permission mode',
+  one:'AI가 무엇을 묻지 않고 실행할지 정하는 설정',
+  demo:`<div class="scr"><b>권한 모드</b><div class="seg0" style="margin:8px 0;display:flex"><span data-pick data-v="1" style="flex:1;text-align:center">물어보기</span><span class="sel" data-pick data-v="2" style="flex:1;text-align:center">수정 자동</span><span data-pick data-v="3" style="flex:1;text-align:center">계획</span><span data-pick data-v="4" style="flex:1;text-align:center">전체 허용</span></div><div class="pm p1">파일 수정·명령 실행마다 묻는다. 처음 쓰는 저장소에.</div><div class="pm p2">파일 수정은 묻지 않고, 명령 실행은 묻는다. 평소 기본.</div><div class="pm p3">고치지 않고 계획만 세운다. 파일 열 개짜리 큰 작업 전에.</div><div class="pm p4">아무것도 묻지 않는다. 망가져도 되는 격리 환경에서만.</div></div>`,
+  css:`.d-permission .pm{display:none;color:var(--muted);line-height:1.6;font-size:10.5px}.d-permission:not([data-v]) .p2,.d-permission[data-v="1"] .p1,.d-permission[data-v="2"] .p2,.d-permission[data-v="3"] .p3,.d-permission[data-v="4"] .p4{display:block}.d-permission[data-v="4"] .p4{color:var(--red);font-weight:700}`,
+  hint:'네 가지 모드를 눌러 비교해 보세요',
+  when:['작업 크기와 위험에 맞춰 바꾼다'],
+  tip:['넓게 열기보다 안전한 읽기 명령(상태 확인, 로그, 테스트)만 골라 허용한다.','MCP 도구의 쓰기 권한은 따로 본다.','자동 승인이어도 결과 검토는 사람 몫.'],
+  vs:[['hook','권한 모드는 「물을지」, 훅·금지 규칙은 「무조건 막을지」.']],
+  ask:'이 저장소에서 git status, git diff, npm run test 는 묻지 않고 실행하도록 허용 목록에 넣어 줘. 나머지 명령은 지금처럼 묻게 둬.'});
+add('aitool', {id:'hook', ko:'훅 · 금지 규칙', en:'Hook · Deny rule',
+  one:'정해진 순간에 도구가 매번 실행하거나 막는 규칙. AI의 판단에 맡기지 않는다',
+  demo:`<div class="scr" style="display:flex;gap:8px"><div class="col0"><b>메모리 파일 · 프롬프트 · 스킬</b><div class="pl2">AI가 판단해 따름</div><p>대부분 따르지만 보장은 없다</p></div><div class="col0 hard"><b>훅 · 금지(deny) 규칙</b><div class="pl2">도구가 매번 강제</div><p>예외 없이 실행하거나 막는다</p></div></div>`,
+  css:`.d-hook .col0{flex:1;border:1px solid var(--line2);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--scr)}.d-hook .col0 p{color:var(--muted);font-size:9.5px}.d-hook .pl2{align-self:flex-start;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--soft)}.d-hook .col0.hard{border:2px solid var(--pri)}.d-hook .col0.hard .pl2{background:var(--pri);color:var(--pri-ink)}`,
+  when:['메모리 파일에 적어도 계속 안 지켜지는 규칙','「절대 하면 안 되는 것」(비밀값 커밋, 특정 폴더 수정)'],
+  tip:['메모리 파일에 IMPORTANT·대문자를 쌓는 대신 훅이나 deny 로 옮긴다(공식 문서).','훅 예: 파일 저장 뒤 자동 검사, 대화가 끝날 때 기록 남기기.'],
+  vs:[['memory-file','메모리 파일은 판단해 따르는 것, 훅은 매번 강제.'],['permission','권한 모드는 물을지 말지, 훅·deny 는 무조건.']],
+  ask:'"migrations 폴더는 절대 수정 금지"를 CLAUDE.md 문장 대신 settings.json 의 deny 규칙으로 막아 줘.'});
+add('aitool', {id:'mcp', ko:'MCP', en:'Model Context Protocol',
+  one:'AI가 파일·DB·외부 서비스에 붙는 공용 규격',
+  demo:`<div class="scr mcp"><svg class="ln2" viewBox="0 0 272 162" preserveAspectRatio="none"><path d="M136 81 L52 30 M136 81 L220 30 M136 81 L52 132 M136 81 L220 132"/></svg><div class="hub">${SV(I.cpu,16)}<b>AI</b></div><div class="nd n1">${SV(I.file,12)} 파일</div><div class="nd n2">${SV(I.db,12)} DB</div><div class="nd n3">${SV(I.chat,12)} 메신저</div><div class="nd n4">${SV(I.globe,12)} 브라우저</div></div>`,
+  css:`.d-mcp .mcp{padding:0}.d-mcp .ln2{position:absolute;inset:0;width:100%;height:100%}.d-mcp .ln2 path{stroke:var(--g2);stroke-width:1.5;stroke-dasharray:4 3;fill:none}.d-mcp.play .ln2 path{animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-14}}.d-mcp .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:14px;background:var(--pri);color:var(--pri-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.d-mcp .nd{position:absolute;display:flex;gap:4px;align-items:center;background:var(--scr);border:1px solid var(--line2);border-radius:7px;padding:4px 8px;font-weight:700;transform:translate(-50%,-50%);white-space:nowrap}.d-mcp .n1{left:52px;top:30px}.d-mcp .n2{left:220px;top:30px}.d-mcp .n3{left:52px;top:132px}.d-mcp .n4{left:220px;top:132px}`,
+  when:['복사·붙여넣기로 자료를 오가는 일이 잦을 때'],
+  tip:['필요한 것만 켠다. 도구 목록과 읽어 온 내용이 창을 차지한다.','붙이기 전에 쓰기(수정·삭제) 도구가 있는지 목록부터 본다.','접속 정보는 환경변수로.','회사 시스템에 붙일 땐 사내 보안 정책부터 확인한다.'],
+  vs:[['harness','MCP는 외부와 잇는 규격, 하네스는 도구 위에 얹는 일하는 방식 묶음.']],
+  ask:'이 MCP 서버가 제공하는 도구 목록을 읽기와 쓰기(수정·삭제)로 나눠 보여 줘. 쓰기 도구는 쓰기 전에 매번 나에게 물어.'});
+add('aitool', {id:'harness', ko:'하네스', en:'Harness',
+  one:'AI 코딩 도구 위에 얹는 확장 층(플러그인·커맨드 묶음)',
+  demo:`<div class="scr hs"><div class="ly l3"><b>하네스</b>확장 층 · 기능형(브라우저·문서 조회) / 절차형(계획→구현→리뷰)</div><div class="ly l2"><b>도구</b>Claude Code · Codex 같은 AI 코딩 도구</div><div class="ly l1"><b>모델</b>글을 읽고 쓰는 AI 자체</div></div>`,
+  css:`.d-harness .hs{display:flex;flex-direction:column;justify-content:center;gap:6px}.d-harness .ly{border-radius:8px;padding:7px 10px;font-size:9.5px;color:var(--muted)}.d-harness .ly b{display:block;color:var(--ink);font-size:11px}.d-harness .l1{background:var(--g1)}.d-harness .l2{background:var(--soft);border:1px solid var(--line2)}.d-harness .l3{border:2px dashed var(--pri)}.d-harness.play .l3{animation:fu .5s .2s both}`,
+  when:['구체적인 불편을 겪은 뒤에. 불편이 없으면 아무것도 깔지 않는다'],
+  tip:['기능이 비면 기능형 하나만, 무엇을 시킬지 헤매면 절차형.','느리면 하네스보다 대화 관리와 모델부터 본다.','개인이 만든 것은 깃허브 최근 수정일부터 본다.','여러 개가 같은 메모리 파일에 규칙을 써서 서로 부딪치기 쉽다.'],
+  vs:[['mcp','MCP는 외부 연결 규격, 하네스는 그 위의 일하는 방식 묶음.'],['slash','하네스를 깔기 전에 커스텀 커맨드 하나로 되는지 먼저 본다.']],
+  ask:'지금 내가 매번 손으로 하는 일(예: 변경 검토)을 정리해서, 하네스를 까는 대신 커스텀 커맨드 하나로 해결되는지 먼저 판단해 줘.'});
+add('dev', {id:'env', ko:'환경변수', en:'.env',
+  one:'비밀값·환경마다 다른 값을 코드 밖 파일에 두는 것',
+  demo:`<div class="scr" style="display:flex;gap:8px;flex-wrap:wrap;align-content:center"><div class="fl" style="flex:1"><div class="fh">${SV(I.lock,11)} .env.local</div><div class="fb2">API_KEY=sk-••••<br>DB_URL=••••</div><div class="ftg no">커밋 안 함 (.gitignore)</div></div><div class="fl" style="flex:1"><div class="fh">${SV(I.file,11)} .env.example</div><div class="fb2">API_KEY=<br>DB_URL=</div><div class="ftg ok">키 이름만, 커밋함</div></div><div class="wn">⚠ NEXT_PUBLIC_ · VITE_ 가 붙은 값은 브라우저에 그대로 보인다</div></div>`,
+  css:`.d-env .ftg{font-size:9px;font-weight:800;padding:4px 8px;border-top:1px solid var(--line)}.d-env .ftg.no{color:var(--red)}.d-env .ftg.ok{color:var(--ok)}.d-env .wn{width:100%;background:var(--warn);border-radius:6px;padding:5px 8px;font-size:9.5px;font-weight:700}`,
+  when:['API 키, DB 주소처럼 코드에 직접 쓰면 안 되는 값'],
+  tip:['배포 플랫폼에는 따로 등록해야 한다(「로컬은 되는데 배포가 안 됨」의 1순위 이유).','한 번 커밋된 키는 지워도 기록에 남는다. 재발급한다.'],
+  vs:[['commit','커밋 전에 .env 파일이 빠졌는지 확인.'],['cors','프록시로 옮기면 API 키도 서버 환경변수에만 둘 수 있다.']],
+  ask:'API 키를 코드에서 빼서 .env.local 로 옮기고 .gitignore 에 넣어 줘. 키 이름만 적은 .env.example 도 만들고, 브라우저에 노출되는 접두사(NEXT_PUBLIC_ 등)가 붙은 비밀값이 있는지 찾아 줘.'});
+add('dev', {id:'commit', ko:'깃 커밋', en:'Git commit',
+  one:'파일 전체 상태를 한 시점으로 찍어 두는 기록',
+  demo:`<div class="scr"><div class="gl"><span class="loc">내 컴퓨터</span><div class="dts"><i></i><i></i><i></i><i class="nw"></i></div><span class="bt pri" data-on>커밋</span></div><div class="push"><span>↑ 푸시</span><div class="cloud">${SV(I.globe,12)} 깃허브 (인터넷)</div></div><div class="cap" style="text-align:left;margin-top:12px">커밋 = 시점 찍기(내 컴퓨터 안) · 푸시 = 인터넷에 올리기</div></div>`,
+  css:`.d-commit .gl{display:flex;align-items:center;gap:8px;margin-top:12px}.d-commit .loc{font-size:9.5px;color:var(--muted);width:46px}.d-commit .dts{flex:1;display:flex;align-items:center;gap:16px;position:relative}.d-commit .dts:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--g2)}.d-commit .dts i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--pri)}.d-commit .dts .nw{opacity:0;transform:scale(.3);transition:.35s cubic-bezier(.34,1.56,.64,1);background:var(--ok)}.d-commit.on .nw{opacity:1;transform:none}.d-commit .push{display:flex;align-items:center;gap:8px;margin-top:18px;color:var(--muted)}.d-commit .cloud{display:flex;gap:4px;align-items:center;border:1px dashed var(--g2);border-radius:7px;padding:5px 8px}`,
+  hint:'「커밋」을 눌러 보세요',
+  when:['AI에게 큰 작업을 시키기 직전. 가장 값진 습관'],
+  tip:['커밋은 내 컴퓨터 안의 일, 인터넷에 올리는 건 푸시.','커밋 전에 비밀값 파일이 빠졌는지 확인시킨다.'],
+  vs:[['rewind','되감기는 AI 세션의 임시 되돌리기, 커밋은 오래 남는 기록.'],['푸시 (Push)','커밋을 깃허브 같은 원격 저장소에 올리는 것.']],
+  ask:'큰 작업 시작하기 전에 지금 상태를 커밋해 줘. 메시지는 "작업 전 저장". .env 같은 비밀값 파일이 들어가지 않았는지 먼저 확인하고.'});
+
+add('dev', {id:'script', ko:'스크립트', en:'.ps1 · .sh · .py',
+  one:'명령을 순서대로 적어 둔 파일. 같은 입력이면 늘 같은 결과',
+  demo:`<div class="scr term"><div class="sc"><div>&gt; ./정리.ps1</div><div class="o">[1/3] 새 파일 모으기 ... 8개</div><div class="o">[2/3] 이미 처리한 12개 건너뜀</div><div class="o">[3/3] 기록 남김 → log.txt</div><div class="o ok2">끝. AI를 부르지 않아 비용 없음</div></div></div>`,
+  css:`.d-script .sc{font-size:10px;line-height:1.9}.d-script .ok2{color:#7ddc9f}.d-script.play .o{animation:fd .3s both}`+[2,3,4,5].map(n => `.d-script.play .o:nth-child(${n}){animation-delay:${(n - 1) * .45}s}`).join(''),
+  hint:'「다시 보기」로 한 줄씩 실행되는 걸 보세요',
+  when:['정해진 절차를 반복할 때. AI에게 매번 시키지 말고 스크립트를 한 번 짜게 해서 돌린다'],
+  tip:['모델을 부르지 않아 같은 입력에 같은 결과, 비용도 없다.','처음부터 「이미 처리한 건 건너뛰기」와 실행 기록을 넣는다.'],
+  vs:[['cron','스크립트는 「무엇을」, 크론(작업 스케줄러)은 「언제」.']],
+  ask:'매주 하는 이 정리 작업을 PowerShell 스크립트로 만들어 줘. 이미 처리한 파일은 건너뛰고, 실행할 때마다 log.txt 에 처리 개수와 오류를 남겨.'});
+add('dev', {id:'cron', ko:'크론 · 예약 실행', en:'Cron · Task Scheduler',
+  one:'정해진 시각에 명령을 자동으로 돌리는 예약. Windows에서는 작업 스케줄러',
+  demo:`<div class="scr tx0" style="flex-direction:column;gap:10px"><div class="cr"><span><b>0</b><em>분</em></span><span><b>9</b><em>시</em></span><span><b>*</b><em>일</em></span><span><b>*</b><em>월</em></span><span><b>1</b><em>요일</em></span><span class="cmd"><b>명령</b><em>무엇을</em></span></div><div style="font-weight:800">= 매주 월요일 오전 9시 0분에 실행</div></div>`,
+  css:`.d-cron .cr{display:flex;gap:6px}.d-cron .cr span{display:flex;flex-direction:column;align-items:center;gap:3px}.d-cron .cr b{font:700 18px/1 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:6px;padding:6px 8px;min-width:28px;text-align:center}.d-cron .cr .cmd b{font-size:11px;padding:9px 8px}.d-cron .cr em{font-style:normal;font-size:9px;color:var(--muted)}`,
+  when:['매일·매주 같은 시각에 스크립트를 돌릴 때'],
+  tip:['컴퓨터가 켜져 있어야 돈다.','예약은 조용히 실패한다. 기록 파일과 실패 알림을 붙인다.','경로는 전체 경로로.','AI 예약 실행은 매번 다시 판단해 사용량이 든다. 판단이 필요한 일에만.'],
+  vs:[['script','크론은 「언제」, 스크립트는 「무엇을」.']],
+  ask:'정리.ps1 을 매주 월요일 오전 9시에 돌도록 Windows 작업 스케줄러에 등록하는 방법을 알려 줘. 실패하면 log.txt 에 남게.'});
+
+add('err', {id:'cors', ko:'CORS', en:'Cross-Origin Resource Sharing',
+  one:'브라우저가 다른 출처(도메인)의 API 응답을 막는 보안 정책',
+  demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:6px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">브라우저가 직접 호출</span><span data-pick data-v="b" style="flex:1;text-align:center">내 서버를 거쳐 호출</span></div><div class="flow"><div class="nd2">${SV(I.globe,12)} 브라우저</div><div class="ar2 a1"><em class="x">✕ 막힘</em><em class="y">✓</em></div><div class="nd2 srv">내 서버</div><div class="ar2 a2"><em class="y2">✓</em></div><div class="nd2">남의 API</div></div><div class="cap fa">막는 건 브라우저, 고치는 곳은 서버</div><div class="cap fb3">내 서버가 대신 부르면 막히지 않고 API 키도 숨겨진다</div></div>`,
+  css:`.d-cors .flow{display:flex;align-items:center;gap:4px;justify-content:center;height:72px}.d-cors .nd2{display:flex;gap:4px;align-items:center;border:1px solid var(--line2);border-radius:7px;padding:6px 8px;font-weight:700;white-space:nowrap;background:var(--scr)}.d-cors .ar2{position:relative;width:40px;height:2px;background:var(--g2);flex:none}.d-cors .ar2 em{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:9.5px;color:var(--ok);white-space:nowrap}.d-cors .ar2 em.x{color:var(--red)}.d-cors .a1 .y,.d-cors[data-v=b] .a1 .x{display:none}.d-cors[data-v=b] .a1 .y{display:inline}.d-cors .srv,.d-cors .a2,.d-cors .fb3,.d-cors[data-v=b] .fa{display:none}.d-cors[data-v=b] .srv{display:flex}.d-cors[data-v=b] .a2,.d-cors[data-v=b] .fb3{display:block}.d-cors[data-v=a] .srv,.d-cors[data-v=a] .a2{display:none}`,
+  hint:'위 버튼으로 두 방식을 바꿔 보세요',
+  when:['「Postman에선 되는데 브라우저에서만 안 됨」이 보이면 CORS다'],
+  tip:['막는 건 브라우저, 고치는 곳은 서버. 「CORS 고쳐줘」만 하면 프론트를 헛고친다.','남의 API면 내 서버(API 라우트)가 대신 호출하는 프록시로 간다. 키도 숨겨진다.','아무 출처나 허용(*)한 채 배포하지 않는다.'],
+  vs:[['env','프록시로 옮기면 API 키를 서버 환경변수에만 둘 수 있다.']],
+  ask:'브라우저에서 외부 API를 부를 때 CORS 오류가 나. 프론트는 고치지 말고, 우리 서버에 API 라우트를 만들어 거기서 대신 호출하게 바꿔 줘. 키는 서버 환경변수로.'});
+
+// ===== 화면 그리기 =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const BY = Object.fromEntries(TERMS.map(t => [t.id, t]));
+const CBY = Object.fromEntries(CATS.map(c => [c.id, c]));
+const GBY = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+const ORDER = CATS.flatMap(c => TERMS.filter(t => t.cat === c.id));
+const inCat = id => TERMS.filter(t => t.cat === id);
+const inGroup = g => TERMS.filter(t => CBY[t.cat].g === g);
+const CHEV = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+document.head.insertAdjacentHTML('beforeend', '<style>' + TERMS.map(t => t.css || '').join('\n') + '</style>');
+
+const stage = (t, thumb) => `<div class="st d-${t.id}${thumb ? ' thumb ' + (t.t0 ?? 'on play') : ''}">${t.demo}</div>`;
+const tile = t => `<a class="tile" href="#/${t.id}" data-s="${esc((t.ko + ' ' + t.en + ' ' + t.one + ' ' + CBY[t.cat].name).toLowerCase())}"><div class="pv" aria-hidden="true">${stage(t, true)}</div><div class="tt"><b>${t.ko}</b><span>${t.en}</span><em class="no">No.${String(ORDER.indexOf(t) + 1).padStart(3, '0')}</em></div><p>${t.one}</p></a>`;
+
+// 왼쪽 메뉴: 홈 › 전체 › 큰 분류(접기) › 작은 분류 › 용어
+const OPEN = new Set(['comp']);
+let CUR = {view:'home', cat:null, term:null};
+function side(){
+  const curG = CUR.cat ? CBY[CUR.cat].g : null;
+  if (curG) OPEN.add(curG);
+  let h = `<a class="top1${CUR.view === 'home' ? ' cur' : ''}" href="#">홈</a><a class="top1${CUR.view === 'all' ? ' cur' : ''}" href="#all">전체<small>${TERMS.length}</small></a><hr>`;
+  for (const g of GROUPS) {
+    const open = OPEN.has(g.id);
+    h += `<button type="button" class="gp${open ? ' open' : ''}" data-g="${g.id}" aria-expanded="${open}"><i>${CHEV}</i>${g.name}<small>${inGroup(g.id).length}</small></button><div class="sub${open ? '' : ' closed'}">`;
+    for (const c of CATS.filter(c => c.g === g.id)) {
+      h += `<a class="c1${CUR.cat === c.id ? ' cur' : ''}" href="#c/${c.id}">${c.name}<small>${inCat(c.id).length}</small></a>`;
+      if (CUR.cat === c.id) h += `<div class="terms">${inCat(c.id).map(t => `<a class="t1${CUR.term === t.id ? ' cur' : ''}" href="#/${t.id}">${t.ko}</a>`).join('')}</div>`;
+    }
+    h += '</div>';
+  }
+  $('#side').innerHTML = h;
+  const cur = $('#side .t1.cur') || $('#side .c1.cur');
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({block:'nearest'});
+}
+
+function sectionHtml(c){
+  const ts = inCat(c.id);
+  return `<section class="cat" id="c-${c.id}"><div class="ch"><h3><a href="#c/${c.id}">${c.name}</a></h3><em>${c.en}</em><span>${ts.length}</span></div><p class="cd2">${c.desc}</p><div class="grid">${ts.map(tile).join('')}</div></section>`;
+}
+
+function home(all){
+  let h = all ? `<div class="hero"><h1>전체 습작</h1><p>용어마다 예시 화면을 직접 눌러 보고, 언제 쓰는지와 헷갈리는 용어, AI에게 그대로 붙여 넣을 문장을 함께 본다.</p>` : `<div class="hero"><div class="eyebrow">Vibe coding sketchbook · 서태오</div><h1>바이브코딩 <span class="mk">습작서</span></h1><p class="lede">바이브코딩을 하다 이름을 몰라 막힌 화면과 말들을, 하나씩 직접 만들어 보며 적어 둔 공책이에요.</p><p>예시를 눌러 보고, 헷갈리는 용어와 견주고, AI에게 그대로 붙여 넣을 문장을 가져가세요.</p>`;
+  h += `<div class="meta">습작 ${TERMS.length}편 · 마지막 정리 2026-12-14 · ${GROUPS.map(g => g.name + ' ' + inGroup(g.id).length).join(' · ')}</div></div>`;
+  if (!all) h += `<div class="formula"><b>AI에게 화면을 시킬 때</b><span>이름</span><em>+</em><span>위치</span><em>+</em><span>계기</span><em>+</em><span>동작</span><em>+</em><span>예외</span><a href="#/five-slots">예시 보기 →</a></div>`;
+  for (const g of GROUPS) {
+    h += `<h2 class="gh">${g.name}<em>${g.en}</em></h2>`;
+    for (const c of CATS.filter(c => c.g === g.id)) h += sectionHtml(c);
+  }
+  h += `<div class="empty hide" id="empty">찾는 용어가 없어요. 영어 이름이나 비슷한 말로 찾아보세요.</div>` + FOOT;
+  $('#main').innerHTML = h;
+  CUR = {view: all ? 'all' : 'home', cat:null, term:null};
+  side(); filter();
+}
+
+function catPage(c){
+  const g = GBY[c.g];
+  $('#main').innerHTML = `<div class="hero"><nav class="crumb"><a href="#">홈</a> › ${g.name}</nav><h1>${c.name}<span class="h1en">${c.en}</span></h1><p>${c.desc}</p><div class="meta">${inCat(c.id).length}개</div></div><div class="grid" style="margin-top:22px">${inCat(c.id).map(tile).join('')}</div>` + FOOT;
+  CUR = {view:'cat', cat:c.id, term:null};
+  side(); scrollTo({top:0});
+}
+
+const FOOT = `<footer class="ft2">분류는 UI·UX Dex(컴포넌트·레이아웃·패턴·모션)와 AI Creator Lab 바이브 코딩 가이드(AI 도구·개발·에러)를 따랐다. 뜻과 구분은 두 사이트, 저장한 인스타그램 게시물(@uxwoodytips 등), Claude Code 공식 문서(best practices)를 참고해 다시 썼다. 외부 사이트 주장은 따로 검증하지 않았고, 출처끼리 엇갈리는 곳(토스트·스낵바 등)은 본문에 적었다. 예시 화면의 이름·숫자는 모두 지어낸 보기다. 인터넷 연결 없이 열린다.<div class="sign">서태오의 바이브코딩 습작서<span>계속 고쳐 쓰는 중 · 2026</span></div></footer>`;
+
+function vsItem([k, txt]){
+  const t = BY[k];
+  return t ? `<a class="vs" href="#/${t.id}"><b>${t.ko}<small>${t.en}</small></b><span>${txt}</span></a>` : `<div class="vs"><b>${k}</b><span>${txt}</span></div>`;
+}
+
+function detail(t){
+  const c = CBY[t.cat], g = GBY[c.g];
+  const i = ORDER.indexOf(t), prev = ORDER[i - 1], next = ORDER[i + 1];
+  $('#main').innerHTML = `<article class="det">
+<nav class="crumb"><a href="#">홈</a> › ${g.name} › <a href="#c/${c.id}">${c.name}</a></nav>
+<h1>${t.ko}<span>${t.en}</span></h1>
+<p class="lead">${t.one}</p>
+<h4 class="sh">직접 해 보기</h4>
+<div class="big">${btnFor(t)}<div class="bigin">${stage(t)}</div>${t.hint ? `<div class="hint">${t.hint}</div>` : ''}</div>
+<div class="info"><div><h4>언제 쓰나요</h4><ul>${t.when.map(x => `<li>${x}</li>`).join('')}</ul>${t.tip ? `<h4>알아 둘 것</h4><ul>${t.tip.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
+<div>${t.vs && t.vs.length ? `<h4>헷갈릴 수 있는 용어</h4>${t.vs.map(vsItem).join('')}<div class="vgap"></div>` : ''}<h4>AI에게 이렇게 말하세요</h4><div class="ask"><div class="bar2"><span>그대로 붙여 넣는 문장</span><button type="button" data-copy="${encodeURIComponent(t.ask)}">복사</button></div><pre>${esc(t.ask)}</pre></div></div></div>
+<nav class="pn2">${prev ? `<a href="#/${prev.id}"><small>이전</small>← ${prev.ko}</a>` : '<span></span>'}${next ? `<a href="#/${next.id}" style="text-align:right"><small>다음</small>${next.ko} →</a>` : ''}</nav>
+</article>`;
+  CUR = {view:'term', cat:c.id, term:t.id};
+  side(); scrollTo({top:0}); play();
+}
+
+function kind(t){
+  const all = t.demo + (t.css || '');
+  if (/\.play\b/.test(t.css || '') || /data-(type|count)=|class="cht"|class="ball/.test(t.demo)) return 'anim';
+  if (/data-(on|off|tg|tog|all|pick|set|step|cyc|flash)\b|type="range"/.test(t.demo)) return 'inter';
+  return 'static';
+}
+function btnFor(t){
+  const k = kind(t);
+  if (k === 'anim') return '<button class="replay" type="button">↻ 다시 보기</button>';
+  if (k === 'inter') return '<button class="replay reset hide" type="button">↺ 처음 상태로</button>';
+  return '';
+}
+function play(){
+  const box = $('.bigin'); if (!box) return;
+  const t = BY[CUR.term];
+  box.innerHTML = stage(t);
+  const st = box.firstElementChild;
+  requestAnimationFrame(() => requestAnimationFrame(() => { st.classList.add('play'); hooks(st); }));
+  const rs = $('.replay.reset'); if (rs) rs.classList.add('hide');
+}
+
+function hooks(st){
+  st.querySelectorAll('[data-type]').forEach(el => {
+    const s = el.dataset.type; let k = 0; el.textContent = '';
+    clearInterval(el._t); el._t = setInterval(() => { el.textContent = s.slice(0, ++k); if (k >= s.length) clearInterval(el._t); }, 110);
+  });
+  st.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, t0 = performance.now(), d = 1200;
+    const f = n => { const p = Math.min(1, (n - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e).toLocaleString('ko-KR'); if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+}
+
+function filter(){
+  const q = $('#q').value.trim().toLowerCase();
+  if (!$('#empty')) return;
+  let any = false;
+  document.querySelectorAll('section.cat').forEach(s => {
+    let n = 0;
+    s.querySelectorAll('.tile').forEach(a => { const hit = !q || a.dataset.s.includes(q); a.classList.toggle('hide', !hit); if (hit) n++; });
+    s.classList.toggle('hide', n === 0); if (n) any = true;
+  });
+  document.querySelectorAll('h2.gh').forEach(h => { let el = h.nextElementSibling, vis = false; while (el && el.matches('section.cat')) { if (!el.classList.contains('hide')) vis = true; el = el.nextElementSibling; } h.classList.toggle('hide', !vis); });
+  const f = $('.formula'); if (f) f.classList.toggle('hide', !!q);
+  $('#empty').classList.toggle('hide', any);
+}
+
+function route(){
+  const h = location.hash;
+  if (h.startsWith('#/') && BY[h.slice(2)]) return detail(BY[h.slice(2)]);
+  if (h.startsWith('#c/') && CBY[h.slice(3)]) return catPage(CBY[h.slice(3)]);
+  home(h === '#all'); scrollTo({top:0});
+}
+
+// ===== 예시 화면 조작 =====
+document.addEventListener('click', e => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { copy(decodeURIComponent(cp.dataset.copy)); return; }
+  const gp = e.target.closest('.gp');
+  if (gp) { const id = gp.dataset.g; OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id); if (CUR.cat && CBY[CUR.cat].g === id && !OPEN.has(id)) { const keep = CUR.cat; CUR.cat = null; side(); CUR.cat = keep; } else side(); return; }
+  if (e.target.closest('.replay')) { play(); return; }
+  const st = e.target.closest('.st');
+  if (!st || st.classList.contains('thumb')) return;
+  const a = e.target.closest('[data-on],[data-off],[data-tg],[data-tog],[data-all],[data-pick],[data-set],[data-step],[data-cyc],[data-flash]');
+  if (!a || !st.contains(a)) return;
+  const d = a.dataset;
+  const rs0 = $('.replay.reset'); if (rs0) rs0.classList.remove('hide');
+  if ('on' in d) st.classList.add('on');
+  if ('off' in d) st.classList.remove('on', 'did');
+  if ('tg' in d) st.classList.toggle('on');
+  if ('tog' in d) a.classList.toggle('sel');
+  if ('all' in d) { const v = !a.classList.contains('sel'); a.classList.toggle('sel', v); st.querySelectorAll('[data-tog]').forEach(x => x.classList.toggle('sel', v)); }
+  if ('pick' in d) { [...a.parentElement.children].forEach(x => x.classList.toggle('sel', x === a)); if (d.v) st.dataset.v = d.v; }
+  if ('set' in d) { st.querySelector('.val').textContent = a.textContent; st.classList.remove('on'); }
+  if ('step' in d) { const n = st.querySelector('.num'); n.textContent = Math.max(1, Math.min(10, +n.textContent + +d.step)); }
+  if ('cyc' in d) { const n = st.querySelectorAll('.sl').length; st.dataset.i = ((+(st.dataset.i || 0)) + +d.cyc + n) % n; }
+  if ('flash' in d) { st.classList.add('on', 'did'); clearTimeout(st._f); st._f = setTimeout(() => st.classList.remove('on'), +d.flash); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { if (!$('#empty') || CUR.view === 'cat') { location.hash = '#all'; } filter(); return; }
+  if (e.target.matches('.st .rng')) { e.target.closest('.st').querySelector('.num').textContent = e.target.value; const rs1 = $('.replay.reset'); if (rs1) rs1.classList.remove('hide'); }
+});
+document.addEventListener('keydown', e => {
+  const inQ = document.activeElement === $('#q');
+  if (e.key === '/' && !inQ) { e.preventDefault(); $('#q').focus(); }
+  else if (e.key === 'Escape') { if (inQ && $('#q').value) { $('#q').value = ''; filter(); } else if (location.hash.startsWith('#/')) location.hash = '#c/' + CUR.cat; }
+  else if (!inQ && CUR.view === 'term' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const i = ORDER.indexOf(BY[CUR.term]); const t = ORDER[i + (e.key === 'ArrowLeft' ? -1 : 1)]; if (t) location.hash = '#/' + t.id;
+  }
+});
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); } catch (err) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  const el = $('#toast'); el.textContent = '복사했어요'; el.classList.add('on'); clearTimeout(copy.t); copy.t = setTimeout(() => el.classList.remove('on'), 1600);
+}
+window.addEventListener('hashchange', route);
+route();
+
+</script>
+</body></html>
