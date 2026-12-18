@@ -1087,6 +1087,26 @@ add('dev', {id:'cron', ko:'크론 · 예약 실행', en:'Cron · Task Scheduler'
   vs:[['script','크론은 「언제」, 스크립트는 「무엇을」.']],
   ask:'정리.ps1 을 매주 월요일 오전 9시에 돌도록 Windows 작업 스케줄러에 등록하는 방법을 알려 줘. 실패하면 log.txt 에 남게.'});
 
+// 2026-12-18 추가: 바이브코딩_요령.md 8장(배포와 공개 범위)
+add('dev', {id:'visibility', ko:'공개 범위', en:'Site visibility',
+  one:'배포한 주소를 누가 열 수 있는지 정하는 것. 주소가 있어도 아무나 못 열게 할 수 있다',
+  demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:8px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">공개</span><span data-pick data-v="b" style="flex:1;text-align:center">나만 보기</span></div><div class="url">${SV(I.globe,11)} my-notes.pages.dev</div><div class="who"><div><span>나</span><em class="y">✓ 열림</em><em class="n me">✓ 인증 후 열림</em></div><div><span>주소를 받은 친구</span><em class="y">✓ 열림</em><em class="n">✕ 막힘</em></div><div><span>검색해서 온 사람</span><em class="y">✓ 열림</em><em class="n">✕ 막힘</em></div></div><div class="cap fa">주소만 알면 누구나 연다</div><div class="cap fb3">주소는 그대로 있어도 허락한 이메일만 들어온다</div></div>`,
+  css:`.d-visibility .url{display:flex;gap:5px;align-items:center;background:var(--soft);border-radius:6px;padding:5px 8px;font-weight:700;font-size:10px}.d-visibility .who{margin-top:4px}.d-visibility .who>div{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid var(--line);font-size:10px}.d-visibility .who em{font-style:normal;font-weight:800;color:var(--ok)}.d-visibility .who em.n{display:none;color:var(--red)}.d-visibility .who em.me{color:var(--ok)}.d-visibility[data-v=b] .who em.y{display:none}.d-visibility[data-v=b] .who em.n{display:inline}.d-visibility .fb3,.d-visibility[data-v=b] .fa{display:none}.d-visibility[data-v=b] .fb3{display:block}.d-visibility .cap{margin-top:7px}`,
+  hint:'위 버튼으로 「공개」와 「나만 보기」를 바꿔 보세요',
+  when:['공부 노트·시안처럼 배포는 하되 남에게 보이고 싶지 않을 때'],
+  tip:['깃허브 무료 계정의 GitHub Pages는 저장소부터 공개여야 하고, 비공개 게시는 Enterprise Cloud 조직만 된다.','비공개로 바꾸거나 다른 호스팅으로 옮기면 주소가 바뀐다. 이미 나눠 준 링크는 끊긴다.','올린 직후엔 예전 화면이 보일 수 있다. 깃허브는 반영에 최대 10분 걸린다고 안내한다.'],
+  vs:[['access','공개 범위는 「누가 볼지」, 접근 제어는 그걸 지키는 문지기.'],['검색 숨김 (noindex)','검색에 안 뜨게 할 뿐, 주소를 아는 사람은 다 연다.']],
+  ask:'이 사이트를 나만 볼 수 있게 바꾸고 싶어. 지금 호스팅이 비공개 게시를 지원하는지 공식 문서로 먼저 확인해 줘. 안 되면 옮길 곳, 바뀌는 주소, 드는 비용을 알려 주고, 공개 사이트를 내리기 전에는 꼭 나한테 물어.'});
+add('dev', {id:'access', ko:'접근 제어 · 인증번호 로그인', en:'Access control · One-time PIN',
+  one:'사이트 앞에 문지기를 세워, 허락한 이메일만 인증번호로 들어오게 하는 것',
+  demo:`<div class="scr"><div class="gate"><b>${SV(I.lock,11)} 허락된 사람만 볼 수 있어요</b><div class="field">me@example.com</div><span class="bt pri s1" data-on>인증번호 받기</span><div class="s2"><div class="pin"><i>4</i><i>8</i><i>1</i><i>2</i><i>0</i><i>7</i></div><span class="bt pri">들어가기</span></div></div><div class="cap" style="text-align:left;margin-top:8px">허락 목록에 없는 이메일이면 메일이 아예 오지 않는다</div></div>`,
+  css:`.d-access .gate{border:1px solid var(--line2);border-radius:8px;padding:8px 10px;background:var(--scr)}.d-access .gate b{display:flex;gap:4px;align-items:center;font-size:10.5px}.d-access .s2{display:none}.d-access.on .s1{display:none}.d-access.on .s2{display:flex;gap:8px;align-items:center;animation:fd .3s both}.d-access .pin{display:flex;gap:3px}.d-access .pin i{font-style:normal;width:16px;height:20px;border-radius:4px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:10px}`,
+  hint:'「인증번호 받기」를 눌러 보세요',
+  when:['배포 주소는 두되 나(또는 정한 사람)만 보게 하고 싶을 때','호스팅이 비공개 게시를 지원하지 않을 때 그 앞에 세운다'],
+  tip:['Cloudflare Pages는 「Enable access policy」를 켜도 미리보기 주소만 막힌다. 실제 주소(이름.pages.dev)와 연결한 도메인은 따로 막는다.','인증번호는 10분 안에 한 번만 쓸 수 있다. 새로 받으면 이전 번호는 무효.','메일 보안 프로그램이 링크를 먼저 열면 「이미 사용됨」이 뜬다. 새 번호를 받는다.'],
+  vs:[['visibility','공개 범위는 「누가 볼지」 정하는 것, 접근 제어는 그걸 지키는 문지기.'],['비밀번호 화면 (JavaScript)','페이지 안에서 자바스크립트로 비밀번호를 묻는 건 소스를 보면 뚫린다. 서버 앞단에서 막아야 진짜 비공개.'],['env','.env 는 코드 속 비밀값을 숨기고, 접근 제어는 사이트 전체를 막는다.']],
+  ask:'이 사이트 앞에 Cloudflare Access를 세워서 내 이메일 하나만 인증번호로 들어오게 해 줘. 미리보기 주소뿐 아니라 실제 주소(.pages.dev)와 연결한 도메인까지 막혔는지, 허락 안 된 이메일로 열어서 확인해 줘.'});
+
 add('err', {id:'cors', ko:'CORS', en:'Cross-Origin Resource Sharing',
   one:'브라우저가 다른 출처(도메인)의 API 응답을 막는 보안 정책',
   demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:6px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">브라우저가 직접 호출</span><span data-pick data-v="b" style="flex:1;text-align:center">내 서버를 거쳐 호출</span></div><div class="flow"><div class="nd2">${SV(I.globe,12)} 브라우저</div><div class="ar2 a1"><em class="x">✕ 막힘</em><em class="y">✓</em></div><div class="nd2 srv">내 서버</div><div class="ar2 a2"><em class="y2">✓</em></div><div class="nd2">남의 API</div></div><div class="cap fa">막는 건 브라우저, 고치는 곳은 서버</div><div class="cap fb3">내 서버가 대신 부르면 막히지 않고 API 키도 숨겨진다</div></div>`,
@@ -1140,7 +1160,7 @@ function sectionHtml(c){
 
 function home(all){
   let h = all ? `<div class="hero"><h1>전체 습작</h1><p>용어마다 예시 화면을 직접 눌러 보고, 언제 쓰는지와 헷갈리는 용어, AI에게 그대로 붙여 넣을 문장을 함께 본다.</p>` : `<div class="hero"><div class="eyebrow">Vibe coding sketchbook · 서태오</div><h1>바이브코딩 <span class="mk">습작서</span></h1><p class="lede">바이브코딩을 하다 이름을 몰라 막힌 화면과 말들을, 하나씩 직접 만들어 보며 적어 둔 공책이에요.</p><p>예시를 눌러 보고, 헷갈리는 용어와 견주고, AI에게 그대로 붙여 넣을 문장을 가져가세요.</p>`;
-  h += `<div class="meta">습작 ${TERMS.length}편 · 마지막 정리 2026-12-14 · ${GROUPS.map(g => g.name + ' ' + inGroup(g.id).length).join(' · ')}</div></div>`;
+  h += `<div class="meta">습작 ${TERMS.length}편 · 마지막 정리 2026-12-18 · ${GROUPS.map(g => g.name + ' ' + inGroup(g.id).length).join(' · ')}</div></div>`;
   if (!all) h += `<div class="formula"><b>AI에게 화면을 시킬 때</b><span>이름</span><em>+</em><span>위치</span><em>+</em><span>계기</span><em>+</em><span>동작</span><em>+</em><span>예외</span><a href="#/five-slots">예시 보기 →</a></div>`;
   for (const g of GROUPS) {
     h += `<h2 class="gh">${g.name}<em>${g.en}</em></h2>`;
