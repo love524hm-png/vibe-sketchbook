@@ -493,6 +493,26 @@ add('overlay', {id:'popover', ko:'팝오버', en:'Popover',
   vs:[['tooltip','팝오버는 눌러서 열고 안에서 무언가를 누를 수 있다. 툴팁은 보기만.'],['dropdown-menu','항목을 고르면 바로 닫히는 동작 목록이면 드롭다운 메뉴.']],
   ask:'필터 버튼을 누르면 버튼 바로 아래에 팝오버로 상태 체크박스 두 개와 적용 버튼을 보여 줘. 바깥을 누르면 닫혀.'});
 
+// 2026-12-20 추가: AI_이름사전.md 6-14(링크를 미리 보는 창)
+add('overlay', {id:'hover-card', ko:'호버 카드', en:'Hover card',
+  one:'링크나 이름에 마우스를 올리면 옆에 뜨는 미리보기 카드. 눌러서 가 보기 전에 미리 본다',
+  demo:`<div class="scr">${L(30,'h')}<div class="cm"><span class="nm" data-tg>@서태오</span> 님이 댓글을 남겼어요</div>${L(88)}${L(72)}${L(80)}${L(64)}</div><div class="hc pop"><div class="row" style="gap:7px"><i class="av"></i><div><b>서태오</b><div class="bio">바이브 코딩 습작 중</div></div></div><div class="row" style="justify-content:space-between;margin-top:8px"><span class="mt">습작 77편</span><span class="lk">프로필 보기 →</span></div></div>`,
+  css:`.d-hover-card .cm{margin:2px 0 9px;font-size:10.5px}.d-hover-card .nm{font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.d-hover-card .hc{position:absolute;top:56px;left:28px;width:170px;background:var(--scr);border:1px solid var(--line2);border-radius:10px;padding:9px 10px;box-shadow:0 10px 28px rgba(0,0,0,.18);transform:translateY(4px);transition-delay:.3s}.d-hover-card.on .hc,.d-hover-card:has(.nm:hover) .hc,.d-hover-card .hc:hover{opacity:1;pointer-events:auto;transform:none;transition-delay:.45s}.d-hover-card.on .hc{transition-delay:0s}.d-hover-card .av{display:block;width:26px;height:26px;border-radius:50%;background:var(--g2)}.d-hover-card .bio,.d-hover-card .mt{color:var(--muted);font-size:9.5px}.d-hover-card .lk{font-weight:800;font-size:9.5px}`,
+  hint:'「@서태오」에 마우스를 올려 보세요. 휴대폰은 눌러서 봐요.',
+  when:['글 속 사람 이름·문서 링크를 누르기 전에 무엇인지 미리 보여 줄 때(깃허브·슬랙의 프로필 카드)'],
+  tip:['열 때 0.5초쯤, 닫을 때 0.3초쯤 기다린다. 빨리 지나가는 마우스에 마구 뜨지 않게.','마우스를 올려야 뜨니 휴대폰·화면 낭독기 사용자는 못 볼 수 있다. 꼭 필요한 정보는 링크 너머 페이지에도 둔다.','카드 위로 마우스를 옮겨도 유지되고 Esc로 닫혀야 한다(WCAG 1.4.13).'],
+  vs:[['tooltip','툴팁은 글 한 줄이고 안에 누를 것이 없다. 호버 카드는 사진·소개·링크가 든 큰 카드.'],['popover','팝오버는 눌러서 연다. 호버 카드는 올리기만 해도 뜨고, 누르면 링크로 간다.'],['peek','호버 카드는 요약 몇 줄, 피크는 그 페이지 자체를 크게 띄운다.']],
+  ask:'댓글의 작성자 이름 링크에 마우스를 올리거나 초점이 가면 0.5초 뒤 호버 카드를 띄워 줘. 아바타·이름·소개 한 줄·「프로필 보기」 링크를 담고, 카드 위로 마우스를 옮겨도 유지, 둘 다 벗어나면 0.3초 뒤 닫기, Esc로 바로 닫기. 이름 링크 자체는 프로필 페이지로 가게.'});
+add('overlay', {id:'peek', ko:'피크 · 링크 미리보기 창', en:'Peek · Link preview',
+  one:'링크를 지금 페이지 위 큰 창으로 미리 열어 보고, 닫으면 보던 자리로 돌아오는 것',
+  demo:`<div class="scr"><b>오늘의 읽을거리</b><div class="ar0" data-on>${SV(I.file,11)}<u>바이브 코딩 첫걸음</u></div>${L(86)}${L(70)}<div class="ar0 o2">${SV(I.file,11)}<u>화면 이름 익히는 법</u></div>${L(78)}${L(60)}</div><div class="scrim" data-off></div><div class="pk pop"><div class="pkh"><span class="pku">${SV(I.globe,10)} example.com/vibe</span><span class="bt pkt">탭으로 열기</span><span class="ib" data-off>${SV(I.x,12)}</span></div><div class="pkb"><b>바이브 코딩 첫걸음</b>${L(92)}${L(84)}${L(88)}${L(60)}</div></div>`,
+  css:`.d-peek .ar0{display:flex;gap:5px;align-items:center;margin:8px 0 6px;font-weight:700;cursor:pointer}.d-peek .ar0 u{text-underline-offset:2px}.d-peek .o2{cursor:default}.d-peek .scrim{background:rgba(0,0,0,.22)}.d-peek .pk{position:absolute;inset:20px 24px 10px;background:var(--scr);border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.28);overflow:hidden;transform:scale(.9);transform-origin:30% 25%}.d-peek.on .pk{transform:none}.d-peek .pkh{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--soft);border-bottom:1px solid var(--line)}.d-peek .pku{flex:1;min-width:0;display:flex;gap:4px;align-items:center;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden}.d-peek .pkt{flex:none;height:20px;padding:0 7px;font-size:9.5px}.d-peek .pkb{padding:10px 12px}.d-peek .pkb b{display:block;margin-bottom:8px}`,
+  hint:'「바이브 코딩 첫걸음」을 눌러 보세요. ✕나 바깥을 누르면 보던 화면으로 돌아와요.',
+  when:['목록·메신저에서 링크를 잠깐 확인하고 하던 일로 돌아오고 싶을 때','새 탭을 쌓지 않고 내용만 훑어볼 때'],
+  tip:['Aside 브라우저는 링크를 Shift+클릭하면 피크로 연다(2026-12-18 변경 기록). 맥의 포스 터치 트랙패드는 세게 눌러도 된다.','계속 볼 페이지면 「탭으로 열기」로 옮긴다. 다른 앱에서 연 링크를 작은 창으로 띄우는 「미니 창(Mini Aside)」도 같은 생각이고, 적던 글은 그대로 따라간다.','이름은 제품마다 다르다. 「피크」는 Aside가 쓰는 이름이고, UI·UX Dex에는 따로 항목이 없다(2026-12-20 확인).'],
+  vs:[['hover-card','호버 카드는 올리면 뜨는 요약 카드, 피크는 페이지 자체를 띄운다.'],['modal','모달은 답을 받아야 닫히는 질문 창, 피크는 보기만 하는 미리보기 창.'],['라이트박스 (Lightbox)','사진을 크게 보는 창이면 라이트박스.']],
+  ask:'목록의 링크를 Shift+클릭하면 새 탭 대신 지금 페이지 위 미리보기 창(피크)으로 열어 줘. 위쪽에 주소·「탭으로 열기」·닫기(✕)를 두고, 바깥을 누르거나 Esc를 누르면 닫혀서 보던 스크롤 위치 그대로 돌아오게.'});
+
 /* ---------- 고르는 것 ---------- */
 add('overlay', {id:'dropdown-menu', ko:'드롭다운 메뉴', en:'Dropdown menu',
   one:'버튼을 누르면 아래로 펼쳐지는 동작 목록. 하나를 누르면 실행하고 닫힌다',
@@ -1040,7 +1060,7 @@ add('aitool', {id:'mcp', ko:'MCP', en:'Model Context Protocol',
   demo:`<div class="scr mcp"><svg class="ln2" viewBox="0 0 272 162" preserveAspectRatio="none"><path d="M136 81 L52 30 M136 81 L220 30 M136 81 L52 132 M136 81 L220 132"/></svg><div class="hub">${SV(I.cpu,16)}<b>AI</b></div><div class="nd n1">${SV(I.file,12)} 파일</div><div class="nd n2">${SV(I.db,12)} DB</div><div class="nd n3">${SV(I.chat,12)} 메신저</div><div class="nd n4">${SV(I.globe,12)} 브라우저</div></div>`,
   css:`.d-mcp .mcp{padding:0}.d-mcp .ln2{position:absolute;inset:0;width:100%;height:100%}.d-mcp .ln2 path{stroke:var(--g2);stroke-width:1.5;stroke-dasharray:4 3;fill:none}.d-mcp.play .ln2 path{animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-14}}.d-mcp .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:14px;background:var(--pri);color:var(--pri-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.d-mcp .nd{position:absolute;display:flex;gap:4px;align-items:center;background:var(--scr);border:1px solid var(--line2);border-radius:7px;padding:4px 8px;font-weight:700;transform:translate(-50%,-50%);white-space:nowrap}.d-mcp .n1{left:52px;top:30px}.d-mcp .n2{left:220px;top:30px}.d-mcp .n3{left:52px;top:132px}.d-mcp .n4{left:220px;top:132px}`,
   when:['복사·붙여넣기로 자료를 오가는 일이 잦을 때'],
-  tip:['필요한 것만 켠다. 도구 목록과 읽어 온 내용이 창을 차지한다.','붙이기 전에 쓰기(수정·삭제) 도구가 있는지 목록부터 본다.','접속 정보는 환경변수로.','회사 시스템에 붙일 땐 사내 보안 정책부터 확인한다.'],
+  tip:['필요한 것만 켠다. 도구 목록과 읽어 온 내용이 창을 차지한다.','붙이기 전에 쓰기(수정·삭제) 도구가 있는지 목록부터 본다.','접속 정보는 환경변수로.','회사 시스템에 붙일 땐 사내 보안 정책부터 확인한다.','거꾸로 내 메모리를 다른 에이전트에 읽기 전용으로 내줄 수도 있다(예: Aside `aside mcp --memory`, 2026-12-18 변경 기록).'],
   vs:[['harness','MCP는 외부와 잇는 규격, 하네스는 도구 위에 얹는 일하는 방식 묶음.']],
   ask:'이 MCP 서버가 제공하는 도구 목록을 읽기와 쓰기(수정·삭제)로 나눠 보여 줘. 쓰기 도구는 쓰기 전에 매번 나에게 물어.'});
 add('aitool', {id:'harness', ko:'하네스', en:'Harness',
@@ -1160,7 +1180,7 @@ function sectionHtml(c){
 
 function home(all){
   let h = all ? `<div class="hero"><h1>전체 습작</h1><p>용어마다 예시 화면을 직접 눌러 보고, 언제 쓰는지와 헷갈리는 용어, AI에게 그대로 붙여 넣을 문장을 함께 본다.</p>` : `<div class="hero"><div class="eyebrow">Vibe coding sketchbook · 서태오</div><h1>바이브코딩 <span class="mk">습작서</span></h1><p class="lede">바이브코딩을 하다 이름을 몰라 막힌 화면과 말들을, 하나씩 직접 만들어 보며 적어 둔 공책이에요.</p><p>예시를 눌러 보고, 헷갈리는 용어와 견주고, AI에게 그대로 붙여 넣을 문장을 가져가세요.</p>`;
-  h += `<div class="meta">습작 ${TERMS.length}편 · 마지막 정리 2026-12-18 · ${GROUPS.map(g => g.name + ' ' + inGroup(g.id).length).join(' · ')}</div></div>`;
+  h += `<div class="meta">습작 ${TERMS.length}편 · 마지막 정리 2026-12-20 · ${GROUPS.map(g => g.name + ' ' + inGroup(g.id).length).join(' · ')}</div></div>`;
   if (!all) h += `<div class="formula"><b>AI에게 화면을 시킬 때</b><span>이름</span><em>+</em><span>위치</span><em>+</em><span>계기</span><em>+</em><span>동작</span><em>+</em><span>예외</span><a href="#/five-slots">예시 보기 →</a></div>`;
   for (const g of GROUPS) {
     h += `<h2 class="gh">${g.name}<em>${g.en}</em></h2>`;
