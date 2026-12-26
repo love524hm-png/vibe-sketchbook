@@ -966,6 +966,60 @@ add('chart', {id:'sparkline', ko:'스파크라인', en:'Sparkline',
   vs:[['kpi-card','KPI 카드 아래 흔히 붙는다.']],
   ask:'표의 줄마다 오른쪽에 최근 30일 스파크라인을 넣어 줘. 축·눈금 없이 선만, 마지막 점에 작은 동그라미.'});
 
+// 대시보드 조작 부품 5개: @ux_superplanning 「대시보드 그래프 실무 용어 7가지」(2026-12-18, 슬라이드 9장 읽음). 2026-12-26 추가.
+const CH_XP = [40,52,47,68,63,80,74];
+add('chart', {id:'crosshair', ko:'크로스헤어', en:'Crosshair',
+  one:'마우스가 가리키는 지점에 가로·세로 기준선과 값이 함께 뜨는 것',
+  demo:`<div class="scr" style="padding:10px 12px"><b style="font-size:10.5px">일별 매출 (예시)</b><svg viewBox="0 0 260 125" class="xc"><line class="gd" x1="10" y1="110" x2="250" y2="110"/><polyline class="ln3" points="${CH_XP.map((v, i) => `${20 + i * 36},${110 - v}`).join(' ')}"/>${CH_XP.map((v, i) => { const x = 20 + i * 36, y = 110 - v, lx = Math.min(x + 5, 190), ly = Math.max(y - 24, 2); return `<g class="xh x${i + 1}"><line x1="${x}" y1="8" x2="${x}" y2="110"/><line x1="10" y1="${y}" x2="250" y2="${y}"/><circle cx="${x}" cy="${y}" r="3.5"/><rect class="lb" x="${lx}" y="${ly}" width="58" height="17" rx="4"/><text x="${lx + 29}" y="${ly + 12}" text-anchor="middle">12/${i + 1} · ${v}만</text></g>`; }).join('')}${CH_XP.map((v, i) => `<rect class="hz h${i + 1}" data-pick data-v="${i + 1}" x="${2 + i * 36}" y="0" width="36" height="120"/>`).join('')}</svg></div>`,
+  css:`.d-crosshair .xc{width:100%;display:block}.d-crosshair .gd{stroke:var(--g2)}.d-crosshair .ln3{fill:none;stroke:var(--ink);stroke-width:1.8}.d-crosshair .xh{opacity:0;transition:opacity .15s;pointer-events:none}.d-crosshair .xh line{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}.d-crosshair .xh circle{fill:var(--scr);stroke:var(--ink);stroke-width:2}.d-crosshair .lb{fill:var(--pri)}.d-crosshair .xh text{fill:var(--pri-ink);font-size:9px;font-weight:700}.d-crosshair .hz{fill:transparent;cursor:crosshair}` + CH_XP.map((v, i) => `.d-crosshair[data-v="${i + 1}"] .x${i + 1}{opacity:1}`).join('') + `.d-crosshair:has(.hz:hover) .xh{opacity:0}` + CH_XP.map((v, i) => `.d-crosshair:has(.h${i + 1}:hover) .x${i + 1}{opacity:1}`).join(''),
+  hint:'그래프 위에 마우스를 올리거나 눌러 보세요',
+  when:['날짜별 선 그래프에서 「그날 값이 정확히 얼마인지」 바로 읽게 할 때'],
+  tip:['툴팁만 띄우면 어느 날짜인지 눈으로 따라가야 한다. 세로선이 같이 있으면 x축 날짜와 바로 맞춰진다.','휴대폰은 마우스가 없으니 누르거나 끌 때 뜨게 해 달라고 같이 적는다.'],
+  vs:[['tooltip','툴팁은 값 상자만, 크로스헤어는 기준선까지 그린다. 둘을 같이 쓰는 경우가 많다.']],
+  ask:'일별 매출 선 그래프에 크로스헤어를 넣어 줘. 마우스를 올린 날짜에 세로 점선, 그 값 높이에 가로 점선, 점 위에 「날짜 · 값」 라벨. 휴대폰에서는 누르면 뜨게.'});
+const CH_LT = [['매출','0,95 40,88 80,92 120,70 160,74 200,52 250,40'],['방문','0,70 40,74 80,60 120,64 160,50 200,56 250,44'],['전환','0,108 40,102 80,104 120,96 160,98 200,90 250,86']];
+add('chart', {id:'legend-toggle', ko:'레전드 토글', en:'Legend toggle',
+  one:'범례를 누르면 그 선이 숨었다 다시 나타나는 것',
+  demo:`<div class="scr" style="padding:10px 12px"><div class="lgt">${CH_LT.map(([n], k) => `<span class="k${k + 1}" data-tog><i class="m${k + 1}"></i>${n}</span>`).join('')}</div><svg viewBox="0 0 260 120" class="lc">${[30, 60, 90].map(y => `<line class="gd" x1="0" y1="${y}" x2="260" y2="${y}"/>`).join('')}${CH_LT.map(([n, p], k) => `<polyline class="s${k + 1}" points="${p}"/>`).join('')}</svg></div>`,
+  css:`.d-legend-toggle .lgt{display:flex;gap:6px;margin-bottom:4px}.d-legend-toggle .lgt span{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:99px;padding:3px 9px;font-weight:700;cursor:pointer;font-size:10px}.d-legend-toggle .lgt i{width:14px;height:0;border-top:2px solid var(--ink)}.d-legend-toggle .lgt .m2{border-top-color:var(--g2)}.d-legend-toggle .lgt .m3{border-top-style:dashed}.d-legend-toggle .lgt span.sel{color:var(--muted);background:var(--soft);text-decoration:line-through}.d-legend-toggle .lgt span.sel i{opacity:.3}.d-legend-toggle .lc{width:100%;display:block}.d-legend-toggle .gd{stroke:var(--g1)}.d-legend-toggle polyline{fill:none;stroke-width:2;transition:opacity .2s}.d-legend-toggle .s1{stroke:var(--ink)}.d-legend-toggle .s2{stroke:var(--g2)}.d-legend-toggle .s3{stroke:var(--ink);stroke-dasharray:4 3;stroke-width:1.5}` + [1, 2, 3].map(n => `.d-legend-toggle:has(.k${n}.sel) .s${n}{opacity:.06}`).join(''),
+  hint:'범례 칩을 눌러 선을 끄고 켜 보세요',
+  when:['선이 세 개 이상 겹쳐 한눈에 비교가 어려운 그래프'],
+  tip:['꺼진 칩은 회색·취소선처럼 「꺼졌다」가 보여야 한다. 그냥 사라지면 고장으로 안다.','모두 끄면 빈 그래프가 된다. 마지막 하나는 못 끄게 하거나 「전체 보기」를 둔다.'],
+  vs:[['범례 (Legend)','범례는 이름표, 레전드 토글은 그 이름표를 스위치로 쓴다.'],['chip','모양은 필터 칩과 같다. 누르면 데이터가 숨는다는 점이 다르다.']],
+  ask:'채널별 지표 선 그래프의 범례를 레전드 토글로 바꿔 줘. 칩을 누르면 그 선이 숨고 칩은 회색·취소선, 다시 누르면 돌아오게. 마지막 하나는 끌 수 없게.'});
+const CH_BZ = [30,34,31,38,36,42,40,45,43,50,47,52,49,56,60,55,58,63,61,66,62,68,71,67,72,75,70,78,80,77];
+const chBz = (arr, w, h, lo, hi) => arr.map((v, i) => `${(i * w / (arr.length - 1)).toFixed(1)},${(h - 4 - (v - lo) / (hi - lo) * (h - 8)).toFixed(1)}`).join(' ');
+const chSeg = k => { const s = CH_BZ.slice(k * 10, k * 10 + 10); return chBz(s, 260, 80, Math.min(...s) - 3, Math.max(...s) + 3); };
+add('chart', {id:'brush-zoom', ko:'브러시 앤 줌', en:'Brush & zoom',
+  one:'아래 작은 전체 그래프에서 구간을 고르면 위 그래프가 그 구간만 크게 보여 준다',
+  demo:`<div class="scr" style="padding:10px 12px"><div class="bzh"><b>기간별 매출 (예시)</b><span class="rg r0">1~30일</span><span class="rg ra">1~10일</span><span class="rg rb">11~20일</span><span class="rg rc">21~30일</span><span class="bt" data-pick data-v="0">전체 보기</span></div><svg viewBox="0 0 260 80" class="bm"><polyline class="z0" points="${chBz(CH_BZ, 260, 80, 25, 85)}"/><polyline class="za" points="${chSeg(0)}"/><polyline class="zb" points="${chSeg(1)}"/><polyline class="zc" points="${chSeg(2)}"/></svg><svg viewBox="0 0 260 26" class="bn"><rect class="bg" x="0" y="0" width="260" height="26" rx="4"/><polyline points="${chBz(CH_BZ, 260, 26, 25, 85)}"/><rect class="br" x="0" y="1" width="86" height="24" rx="3"/>${['a', 'b', 'c'].map((v, k) => `<rect class="hit" data-pick data-v="${v}" x="${k * 87}" y="0" width="86" height="26"/>`).join('')}</svg></div>`,
+  css:`.d-brush-zoom .bzh{display:flex;align-items:center;gap:6px;font-size:10.5px}.d-brush-zoom .bzh .bt{margin-left:auto;height:20px;font-size:9.5px}.d-brush-zoom .rg{color:var(--muted);font-size:9.5px;display:none}.d-brush-zoom .r0{display:inline}.d-brush-zoom .bm{width:100%;display:block;margin:6px 0}.d-brush-zoom .bm polyline{fill:none;stroke:var(--ink);stroke-width:1.8;display:none}.d-brush-zoom .bm .z0{display:inline}.d-brush-zoom .bn{width:100%;display:block}.d-brush-zoom .bn .bg{fill:var(--soft)}.d-brush-zoom .bn polyline{fill:none;stroke:var(--g2);stroke-width:1.2}.d-brush-zoom .br{fill:var(--mark);fill-opacity:.45;stroke:var(--ink);stroke-width:1.2;opacity:0;transition:transform .25s,opacity .2s}.d-brush-zoom .hit{fill:transparent;cursor:pointer}` + ['a', 'b', 'c'].map((v, k) => `.d-brush-zoom[data-v=${v}] .br{opacity:1;transform:translateX(${k * 87}px)}.d-brush-zoom[data-v=${v}] .bm .z0,.d-brush-zoom[data-v=${v}] .r0{display:none}.d-brush-zoom[data-v=${v}] .bm .z${v}{display:inline}.d-brush-zoom[data-v=${v}] .r${v}{display:inline}`).join(''),
+  hint:'아래 작은 그래프에서 구간을 눌러 보세요 (실제로는 끌어서 고른다)',
+  when:['몇 달·몇 년치 긴 시간축에서 특정 기간만 자세히 보고 싶을 때'],
+  tip:['아래 미니 차트는 전체를 늘 보여 줘서 지금 어디를 보는지 잃지 않게 한다.','확대하면 세로축 범위가 바뀐다. 기울기가 커 보여도 실제 변화는 작을 수 있으니 축 숫자를 같이 본다.','「전체 보기」로 돌아가는 버튼을 꼭 둔다.'],
+  vs:[['drill-down','드릴다운은 한 단계 아래 데이터로 들어가고(월 → 일), 브러시는 같은 데이터의 구간만 넓혀 본다.'],['pagination','페이지를 넘기는 대신 구간을 끌어 고른다.']],
+  ask:'기간별 매출 그래프 아래에 전체 기간 미니 차트를 두고 브러시 앤 줌을 넣어 줘. 미니 차트에서 끌어 고른 구간만 위 그래프에 크게, 「전체 보기」 버튼으로 복귀.'});
+const CH_DM = [['7월',52],['8월',60],['9월',57],['10월',64],['11월',70],['12월',92]];
+const CH_DD = [30,42,38,55,47,61,72,50,66,58];
+add('chart', {id:'drill-down', ko:'드릴다운', en:'Drill-down',
+  one:'요약 막대를 누르면 그 안의 더 자세한 차트로 들어가는 것',
+  demo:`<div class="scr"><div class="bc"><span class="b1">월별 매출 (예시)</span><span class="b2"><span class="bk" data-off>월별</span> › 12월 일별</span></div><div class="bs m">${CH_DM.map(([n, v], k) => `<div class="c${k === 5 ? ' hot' : ''}"${k === 5 ? ' data-on' : ''}><i style="height:${Math.round(v * .85)}%"></i><em>${n}</em></div>`).join('')}</div><div class="bs d">${CH_DD.map((v, k) => `<div class="c"><i style="height:${Math.round(v * .85)}%"></i><em>${k + 1}</em></div>`).join('')}</div></div>`,
+  css:`.d-drill-down .bc{font-weight:800;font-size:10.5px;margin-bottom:6px;height:16px}.d-drill-down .b2,.d-drill-down.on .b1{display:none}.d-drill-down.on .b2{display:inline}.d-drill-down .bk{color:var(--muted);text-decoration:underline;cursor:pointer}.d-drill-down .bs{display:flex;align-items:flex-end;gap:6px;height:112px}.d-drill-down .bs.d,.d-drill-down.on .bs.m{display:none}.d-drill-down.on .bs.d{display:flex}.d-drill-down .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.d-drill-down .c i{display:block;width:100%;background:var(--g2);border-radius:3px 3px 0 0}.d-drill-down .c em{font-style:normal;font-size:9px;color:var(--muted)}.d-drill-down .hot{cursor:pointer}.d-drill-down .hot i{background:var(--pri)}.d-drill-down .hot:hover i{opacity:.8}.d-drill-down.on .bs.d .c{animation:fu .3s both}`,
+  hint:'진한 12월 막대를 눌러 보세요',
+  when:['요약 숫자에서 「왜 이렇게 됐지?」를 바로 따라 들어가게 할 때 (월 → 일, 전체 → 지역 → 매장)'],
+  tip:['들어간 뒤엔 위에 지금 위치(월별 › 12월)와 돌아가는 길을 보여 준다.','누를 수 있는 막대는 손가락 커서·진한 색처럼 「눌린다」는 표시가 있어야 한다.'],
+  vs:[['breadcrumb','드릴다운 뒤 돌아가는 길로 브레드크럼을 같이 쓴다.'],['brush-zoom','브러시는 같은 단위에서 구간만 넓힌다. 드릴다운은 단위가 바뀐다(월 → 일).']],
+  ask:'월별 매출 막대를 누르면 그 달의 일별 막대로 드릴다운되게 해 줘. 위에 「월별 › 12월」 경로를 보여 주고 「월별」을 누르면 돌아오게.'});
+add('chart', {id:'delta', ko:'델타 인디케이터', en:'Delta indicator',
+  one:'숫자 옆에 ▲▼와 증감률, 그리고 무엇과 비교했는지를 붙이는 표시',
+  demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:10px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">숫자만</span><span data-pick data-v="b" style="flex:1;text-align:center">델타 + 비교 기간</span></div><div class="kg">${[['매출','2,340만','▲ 12%','up'],['방문자','18,240','▲ 3.1%','up'],['전환율','3.2%','▼ 0.4%p','dn']].map(([n, v, d, c]) => `<div class="kq"><span>${n}</span><b>${v}</b><em class="${c}">${d}</em><small>지난주 대비</small></div>`).join('')}</div><div class="cap fa">좋아진 건지 나빠진 건지 알 수 없다</div><div class="cap fb3">무엇과 비교했는지까지 붙어야 숫자가 읽힌다</div></div>`,
+  css:`.d-delta .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.d-delta .kq{border:1px solid var(--line2);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px;min-height:76px}.d-delta .kq span{color:var(--muted);font-size:9.5px}.d-delta .kq b{font-size:15px;font-variant-numeric:tabular-nums}.d-delta .kq em{font-style:normal;font-weight:800;font-size:10px}.d-delta .up{color:var(--ok)}.d-delta .dn{color:var(--red)}.d-delta .kq small{font-size:8.5px;color:var(--muted)}.d-delta .kq em,.d-delta .kq small,.d-delta .fb3,.d-delta[data-v=b] .fa{display:none}.d-delta[data-v=b] .kq em,.d-delta[data-v=b] .kq small,.d-delta[data-v=b] .fb3{display:block}.d-delta .cap{margin-top:8px}`,
+  hint:'위 버튼으로 두 화면을 바꿔 보세요',
+  when:['KPI 카드·표에서 「지금 숫자가 좋은 건지 나쁜 건지」를 바로 알게 할 때'],
+  tip:['비교 기간(지난주 대비, 전년 같은 달 대비)이 없으면 화살표는 뜻이 없다. 원문 표현은 「비교 기간이 없으면 숫자는 거짓말이 된다」.','줄어야 좋은 지표(반품률·이탈률)는 ▼가 초록이다. 색은 방향이 아니라 좋고 나쁨에 맞춘다.','비율끼리의 차이는 %가 아니라 %p로 적는다.'],
+  vs:[['kpi-card','KPI 카드 안에 들어가는 부품이다.'],['sparkline','델타는 비교 한 번, 스파크라인은 기간 전체 흐름.']],
+  ask:'KPI 카드마다 숫자 옆에 델타 인디케이터(▲▼와 증감률)와 비교 기간(「지난주 대비」)을 붙여 줘. 줄어야 좋은 지표는 ▼를 초록으로.'});
+
 /* ================= AI 코딩 용어 ================= */
 const slotDemo = (rows) => `<div class="scr fs">${rows.map(([a, b]) => `<div class="slot"><em>${a}</em>${b}</div>`).join('')}</div>`;
 const slotCss = (id) => `.d-${id} .fs{display:flex;flex-direction:column;gap:5px;justify-content:center}.d-${id}.play .slot{animation:fu .35s both}` + [1,2,3,4,5].map(n => `.d-${id}.play .slot:nth-child(${n}){animation-delay:${n * .12}s}`).join('');
@@ -1071,6 +1125,25 @@ add('aitool', {id:'harness', ko:'하네스', en:'Harness',
   tip:['기능이 비면 기능형 하나만, 무엇을 시킬지 헤매면 절차형.','느리면 하네스보다 대화 관리와 모델부터 본다.','개인이 만든 것은 깃허브 최근 수정일부터 본다.','여러 개가 같은 메모리 파일에 규칙을 써서 서로 부딪치기 쉽다.'],
   vs:[['mcp','MCP는 외부 연결 규격, 하네스는 그 위의 일하는 방식 묶음.'],['slash','하네스를 깔기 전에 커스텀 커맨드 하나로 되는지 먼저 본다.']],
   ask:'지금 내가 매번 손으로 하는 일(예: 변경 검토)을 정리해서, 하네스를 까는 대신 커스텀 커맨드 하나로 해결되는지 먼저 판단해 줘.'});
+// 샌드박스 · 완료 조건: 유튜브 12편(2026-11-15 이후) + Claude Code·Codex 공식 문서 + 보리스 체르니 X 글(2026-12-23). 2026-12-26 추가.
+add('aitool', {id:'sandbox', ko:'샌드박스', en:'Sandbox',
+  one:'AI가 실행하는 명령이 닿을 수 있는 폴더·인터넷 범위를 정해 두는 울타리',
+  demo:`<div class="scr"><div class="sbh"><b>샌드박스 <small class="s0">꺼짐</small><small class="s1">켜짐</small></b><span class="tg2" data-tg><i></i></span></div>${[['프로젝트 폴더 안 파일 고치기','ok','✓ 됨','ok','✓ 됨'],['프로젝트 밖 파일 지우기','wa','⚠ 닿음','no','✕ 막힘'],['허락 안 한 인터넷 주소','wa','⚠ 닿음','no','✕ 막힘 (새 주소는 물어봄)'],['.env · 인증 파일 읽기','wa','⚠ 읽힘','wa','⚠ 읽힘 (따로 막아야)']].map(([n, c0, t0, c1, t1]) => `<div class="ro"><span>${n}</span><em class="o0 ${c0}">${t0}</em><em class="o1 ${c1}">${t1}</em></div>`).join('')}<div class="cap">켜도 읽기는 대부분 열려 있다. 읽지 못하게 할 파일은 따로 정한다</div></div>`,
+  css:`.d-sandbox .sbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.d-sandbox .sbh small{font-size:9px;color:var(--muted);margin-left:4px}.d-sandbox .s1,.d-sandbox.on .s0{display:none}.d-sandbox.on .s1{display:inline}.d-sandbox .tg2{width:30px;height:17px;border-radius:99px;background:var(--g2);position:relative;cursor:pointer;transition:.2s}.d-sandbox .tg2 i{position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:.2s}.d-sandbox.on .tg2{background:var(--pri)}.d-sandbox.on .tg2 i{left:15px;background:var(--pri-ink)}.d-sandbox .ro{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--line);font-size:10px}.d-sandbox .ro em{font-style:normal;font-weight:800;font-size:9.5px;white-space:nowrap}.d-sandbox .o1,.d-sandbox.on .o0{display:none}.d-sandbox.on .o1{display:inline}.d-sandbox .ok{color:var(--ok)}.d-sandbox .no{color:var(--red)}.d-sandbox .wa{background:var(--warn);border-radius:4px;padding:1px 4px}.d-sandbox .cap{margin-top:6px;text-align:left}`,
+  hint:'오른쪽 위 스위치로 샌드박스를 켜 보세요',
+  when:['AI에게 명령 실행을 자동으로 맡기기 전에, 사고가 나도 프로젝트 폴더 밖으로 번지지 않게 할 때'],
+  tip:['Claude Code는 /sandbox 로 켠다. Windows는 WSL2가 있어야 한다(공식 문서 확인).','켜도 읽기는 대부분 열려 있다. 공식 문서는 인증 정보를 포함해 대부분의 파일을 읽을 수 있다고 쓴다. .env 같은 파일은 읽기 금지로 따로 정한다. 「켜기만 하면 .env가 막힌다」는 유튜브 설명과 엇갈린다.','Codex는 읽기 전용 · 작업 폴더만 쓰기 · 제한 해제의 3단계이고, 작업 폴더를 쓸 수 있어도 .git 과 설정 폴더는 읽기만 된다(공식 문서 확인).'],
+  vs:[['permission','권한 모드는 「실행 전에 물어볼지」, 샌드박스는 「실행해도 어디까지 닿을지」.'],['hook','훅은 정해 둔 명령을 막는 규칙, 샌드박스는 운영체제 수준의 울타리.']],
+  ask:'샌드박스를 켜고, 프로젝트 폴더 밖 쓰기와 허락 안 한 인터넷 주소를 막아 줘. .env 와 인증 파일처럼 읽으면 안 되는 파일은 읽기 금지 목록에 따로 넣어 줘.'});
+add('aitool', {id:'verify-loop', ko:'완료 조건 · 스스로 확인', en:'Verification · Stop hook · /goal',
+  one:'「어디까지 되면 끝인지」를 먼저 정하고, 통과할 때까지 AI가 못 끝내게 하는 것',
+  demo:`<div class="scr"><b>완료 조건 (예시)</b><div class="vl">${['로그인 버튼을 누르면 내 이름이 뜬다','틀린 비밀번호면 오류 문구가 뜬다','휴대폰 폭에서 버튼이 안 잘린다'].map((t, k) => `<div class="vt t${k + 1}" data-tog><i></i>${t}</div>`).join('')}</div><div class="vf"><span class="bt dn0">끝내기</span><em class="m0">멈춤 훅: 통과 못 한 조건이 있어 계속 고친다</em><em class="m1">✓ 모든 조건 통과. 이제 끝낸다</em></div></div>`,
+  css:`.d-verify-loop .vl{display:flex;flex-direction:column;gap:4px;margin:6px 0}.d-verify-loop .vt{display:flex;align-items:center;gap:7px;padding:4px 8px;border:1px solid var(--line2);border-radius:6px;cursor:pointer;font-size:10px}.d-verify-loop .vt i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--g2);flex:none}.d-verify-loop .vt.sel i{background:var(--ok);border-color:var(--ok)}.d-verify-loop .vf{display:flex;align-items:center;gap:8px}.d-verify-loop .dn0{opacity:.35;cursor:not-allowed}.d-verify-loop .vf em{font-style:normal;font-size:9.5px;font-weight:700}.d-verify-loop .m0{color:var(--red)}.d-verify-loop .m1{color:var(--ok);display:none}.d-verify-loop:has(.t1.sel):has(.t2.sel):has(.t3.sel) .dn0{opacity:1;background:var(--pri);color:var(--pri-ink);cursor:default}.d-verify-loop:has(.t1.sel):has(.t2.sel):has(.t3.sel) .m0{display:none}.d-verify-loop:has(.t1.sel):has(.t2.sel):has(.t3.sel) .m1{display:inline}`,
+  hint:'조건을 하나씩 눌러 통과시켜 보세요',
+  when:['AI가 「다 됐어요」 하고 멈췄는데 열어 보면 안 될 때. 큰 일을 맡기고 자리를 비울 때'],
+  tip:['코드보다 「이게 되면 끝」인 확인 테스트를 먼저 만들게 하고, 무엇을 확인하는지 쉬운 말로 설명하게 한다.','대화가 길어지면 AI가 테스트를 잊는다. 끝내려 할 때마다 테스트를 돌리고 실패하면 못 끝내게 하는 멈춤 훅(Stop hook)을 건다(공식 문서 확인).','Claude Code의 /goal 은 완료 조건을 정하면 채울 때까지 계속 일하게 하는 내장 기능이다(공식 문서 확인).','Claude Code를 만든 보리스 체르니의 12가지 팁(2026-12-23 X 글)에도 「Claude가 스스로 확인할 방법을 줘라」가 있다. 웹이면 브라우저로 버튼을 직접 눌러 보게 한다.'],
+  vs:[['hook','멈춤 훅은 훅의 한 종류. 작업을 끝내려는 순간에 걸린다.'],['harness','완료 조건과 검사 장치를 묶어 두면 하네스의 일부가 된다.']],
+  ask:'코드 짜기 전에 「이게 되면 끝」인 확인 테스트부터 만들어 줘. 무엇을 확인하는지 쉬운 말로 알려 주고, 끝내기 전에 매번 돌려서 하나라도 실패하면 끝내지 말고 계속 고쳐 줘.'});
 add('dev', {id:'env', ko:'환경변수', en:'.env',
   one:'비밀값·환경마다 다른 값을 코드 밖 파일에 두는 것',
   demo:`<div class="scr" style="display:flex;gap:8px;flex-wrap:wrap;align-content:center"><div class="fl" style="flex:1"><div class="fh">${SV(I.lock,11)} .env.local</div><div class="fb2">API_KEY=sk-••••<br>DB_URL=••••</div><div class="ftg no">커밋 안 함 (.gitignore)</div></div><div class="fl" style="flex:1"><div class="fh">${SV(I.file,11)} .env.example</div><div class="fb2">API_KEY=<br>DB_URL=</div><div class="ftg ok">키 이름만, 커밋함</div></div><div class="wn">⚠ NEXT_PUBLIC_ · VITE_ 가 붙은 값은 브라우저에 그대로 보인다</div></div>`,
@@ -1127,6 +1200,25 @@ add('dev', {id:'access', ko:'접근 제어 · 인증번호 로그인', en:'Acces
   vs:[['visibility','공개 범위는 「누가 볼지」 정하는 것, 접근 제어는 그걸 지키는 문지기.'],['비밀번호 화면 (JavaScript)','페이지 안에서 자바스크립트로 비밀번호를 묻는 건 소스를 보면 뚫린다. 서버 앞단에서 막아야 진짜 비공개.'],['env','.env 는 코드 속 비밀값을 숨기고, 접근 제어는 사이트 전체를 막는다.']],
   ask:'이 사이트 앞에 Cloudflare Access를 세워서 내 이메일 하나만 인증번호로 들어오게 해 줘. 미리보기 주소뿐 아니라 실제 주소(.pages.dev)와 연결한 도메인까지 막혔는지, 허락 안 된 이메일로 열어서 확인해 줘.'});
 
+// 프로젝트 폴더 지도: @_choosit(2026-12-23) 직접 지워 본 실험. RLS: 유튜브 + 수파베이스 공식 문서. 2026-12-26 추가.
+add('dev', {id:'project-files', ko:'프로젝트 폴더 지도', en:'Project files',
+  one:'AI가 만든 폴더에서 지우면 안 되는 것, 그냥 둘 것, 지워도 다시 생기는 것',
+  demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:6px"><span class="sel" data-pick data-v="0" style="flex:1;text-align:center">전체</span><span data-pick data-v="r" style="flex:1;text-align:center">지우면 안 됨</span><span data-pick data-v="y" style="flex:1;text-align:center">그냥 두기</span><span data-pick data-v="g" style="flex:1;text-align:center">지워도 됨</span></div><div class="fg">${[['.env','API 키 보관함','r'],['package.json','부품 목록','r'],['.gitignore','깃에 안 올릴 목록','r'],['index.html','앱의 대문','r'],['src/','내 앱 코드 전부','r'],['.git/','저장 기록','r'],['package-lock.json','부품 버전 기록','y'],['README.md','설명서','g'],['dist/','배포용 결과물','g'],['node_modules/','내려받은 부품','g']].map(([n, d, k]) => `<div class="fr ${k}"><i></i><b>${n}</b><span>${d}</span></div>`).join('')}</div></div>`,
+  css:`.d-project-files .seg0>span{font-size:9.5px;padding:3px 4px}.d-project-files .fg{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.d-project-files .fr{display:flex;align-items:center;gap:5px;padding:2px 6px;border-radius:5px;background:var(--soft);transition:opacity .2s;min-width:0}.d-project-files .fr i{width:7px;height:7px;border-radius:50%;flex:none}.d-project-files .r i{background:var(--red)}.d-project-files .y i{background:var(--mark);box-shadow:0 0 0 1px var(--g2)}.d-project-files .g i{background:var(--ok)}.d-project-files .fr b{font-family:ui-monospace,monospace;font-size:9.5px;white-space:nowrap}.d-project-files .fr span{font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}` + ['r', 'y', 'g'].map(k => `.d-project-files[data-v=${k}] .fr:not(.${k}){opacity:.18}`).join(''),
+  hint:'위 버튼으로 종류별로 걸러 보세요',
+  when:['AI가 만든 프로젝트 폴더에서 무엇을 지워도 되는지 모를 때, 용량을 줄이고 싶을 때'],
+  tip:['가장 조심할 건 .env. 다른 파일은 깃에 저장해 두면 되돌릴 수 있지만 .env는 원래 깃에 안 올려서 거기에도 없다. 키는 다른 곳에 한 번 더 적어 둔다.','용량이 모자라면 node_modules부터. 지워도 npm install 로 다시 받는다(게시물 실험: 43MB, 7초).','React + Vite 로 만든 앱 기준이다. Next.js 면 dist 대신 .next 가 보인다.','출처는 @_choosit 게시물(2026-12-23)의 직접 지워 본 실험. Aside가 따로 지워 보지는 않았다.'],
+  vs:[['env','.env 안에 무엇을 두는지는 환경변수 카드.'],['commit','.git 폴더가 커밋 기록 자체다. 지우면 되돌릴 길이 없어진다.']],
+  ask:'이 프로젝트 폴더의 파일·폴더를 「지우면 안 됨 / 그냥 두기 / 지워도 다시 생김」 세 칸으로 나눠 표로 정리해 줘. 각각 무슨 역할인지 한 줄씩, 다시 생기는 것은 어떤 명령으로 되살리는지도.'});
+add('dev', {id:'rls', ko:'행 수준 보안', en:'RLS (Row Level Security)',
+  one:'DB 표의 줄마다 「누가 이 줄을 읽고 쓸 수 있나」를 정하는 자물쇠',
+  demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:8px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">RLS 꺼짐</span><span data-pick data-v="b" style="flex:1;text-align:center">RLS 켜짐 + 정책</span></div><div class="who">${SV(I.user, 11)} 민지로 로그인해서 <b>memos</b> 표 읽기</div><table class="tb"><thead><tr><th>작성자</th><th>메모</th></tr></thead><tbody><tr><td>민지</td><td>장보기 목록</td></tr><tr class="ot"><td>준호</td><td>비밀번호 힌트</td></tr><tr class="ot"><td>서연</td><td>병원 예약 12/30</td></tr></tbody></table><div class="cap fa">남의 줄까지 다 보인다</div><div class="cap fb3">정책: 작성자 = 로그인한 사람</div></div>`,
+  css:`.d-rls .who{font-size:9.5px;color:var(--muted);display:flex;gap:4px;align-items:center;margin-bottom:4px}.d-rls .ot td{color:var(--red)}.d-rls[data-v=b] .ot{display:none}.d-rls .fb3,.d-rls[data-v=b] .fa{display:none}.d-rls[data-v=b] .fb3{display:block}.d-rls .cap{margin-top:4px;text-align:left}.d-rls .tb th,.d-rls .tb td{padding-top:1px;padding-bottom:1px}.d-rls .seg0{margin-bottom:5px!important}`,
+  hint:'위 버튼으로 RLS를 켜 보세요',
+  when:['수파베이스처럼 브라우저가 DB에 바로 접근하는 구조로 회원·메모·주문을 저장할 때'],
+  tip:['수파베이스 공식 문서: 공개된 스키마의 표에 RLS가 없으면 누구나 읽고 쓸 수 있으니 모든 표에 켜라(확인).','켜기만 하고 정책(누가 어떤 줄을)이 없으면 아무도 못 읽는다. 정책까지 같이 만든다.','공개 전에 「다른 계정으로 로그인해서 내 데이터를 읽을 수 있는지 직접 뚫어 봐」라고 시킨다.','유튜브에서 나온 「러버블로 만든 사이트 24,000곳 노출」 수치는 미확인.'],
+  vs:[['access','접근 제어는 사이트 문 앞, RLS는 DB 표의 줄마다 거는 자물쇠.'],['env','브라우저에 들어가는 공개 키(anon)는 보여도 되는 키라, RLS가 마지막 방어선이다.']],
+  ask:'수파베이스의 모든 표에 RLS를 켜고, 표마다 「작성자 = 로그인한 사람」만 읽고 쓸 수 있는 정책을 만들어 줘. 그다음 다른 계정으로 로그인해 남의 데이터를 읽어 보는 테스트로 막혔는지 확인해 줘.'});
 add('err', {id:'cors', ko:'CORS', en:'Cross-Origin Resource Sharing',
   one:'브라우저가 다른 출처(도메인)의 API 응답을 막는 보안 정책',
   demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:6px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">브라우저가 직접 호출</span><span data-pick data-v="b" style="flex:1;text-align:center">내 서버를 거쳐 호출</span></div><div class="flow"><div class="nd2">${SV(I.globe,12)} 브라우저</div><div class="ar2 a1"><em class="x">✕ 막힘</em><em class="y">✓</em></div><div class="nd2 srv">내 서버</div><div class="ar2 a2"><em class="y2">✓</em></div><div class="nd2">남의 API</div></div><div class="cap fa">막는 건 브라우저, 고치는 곳은 서버</div><div class="cap fb3">내 서버가 대신 부르면 막히지 않고 API 키도 숨겨진다</div></div>`,
@@ -1136,6 +1228,17 @@ add('err', {id:'cors', ko:'CORS', en:'Cross-Origin Resource Sharing',
   tip:['막는 건 브라우저, 고치는 곳은 서버. 「CORS 고쳐줘」만 하면 프론트를 헛고친다.','남의 API면 내 서버(API 라우트)가 대신 호출하는 프록시로 간다. 키도 숨겨진다.','아무 출처나 허용(*)한 채 배포하지 않는다.'],
   vs:[['env','프록시로 옮기면 API 키를 서버 환경변수에만 둘 수 있다.']],
   ask:'브라우저에서 외부 API를 부를 때 CORS 오류가 나. 프론트는 고치지 말고, 우리 서버에 API 라우트를 만들어 거기서 대신 호출하게 바꿔 줘. 키는 서버 환경변수로.'});
+
+// 리다이렉트 URI: 유튜브(AITOZ 2026-11-23) + 카카오 개발자 문서 문제 해결. 2026-12-26 추가.
+add('err', {id:'redirect-uri', ko:'리다이렉트 URI', en:'Redirect URI',
+  one:'소셜 로그인이 끝난 뒤 돌아올 주소. 콘솔에 등록한 값과 한 글자라도 다르면 실패한다',
+  demo:`<div class="scr"><div class="ru"><span>콘솔에 등록한 주소</span><code>https://myapp.example/auth/callback</code></div><div class="seg0" style="display:flex;margin:8px 0"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">똑같이 보냄</span><span data-pick data-v="b" style="flex:1;text-align:center">끝에 / 하나</span><span data-pick data-v="c" style="flex:1;text-align:center">로그인 꺼 둠</span></div><div class="ru"><span>앱이 보낸 주소</span><code class="sa">https://myapp.example/auth/callback</code><code class="sb">https://myapp.example/auth/callback<mark>/</mark></code><code class="sc0">https://myapp.example/auth/callback</code></div><div class="rs"><b class="ra">✓ 로그인 성공, 앱으로 돌아옴</b><b class="rb">✕ KOE006 · 등록되지 않은 리다이렉트 URI</b><b class="rc">✕ KOE004 · 카카오 로그인 사용 설정이 꺼짐</b></div></div>`,
+  css:`.d-redirect-uri .ru span{display:block;font-size:9px;color:var(--muted);margin-bottom:2px}.d-redirect-uri code{display:block;font-family:ui-monospace,monospace;font-size:9.5px;background:var(--soft);border-radius:5px;padding:4px 6px;white-space:nowrap;overflow:hidden}.d-redirect-uri mark{background:var(--mark);color:var(--ink)}.d-redirect-uri .seg0>span{font-size:9.5px;padding:3px 4px}.d-redirect-uri .rs{margin-top:8px;font-size:10px}.d-redirect-uri .ra{color:var(--ok)}.d-redirect-uri .rb,.d-redirect-uri .rc{color:var(--red)}.d-redirect-uri .sb,.d-redirect-uri .sc0,.d-redirect-uri .rb,.d-redirect-uri .rc,.d-redirect-uri[data-v=b] .sa,.d-redirect-uri[data-v=b] .ra,.d-redirect-uri[data-v=c] .sa,.d-redirect-uri[data-v=c] .ra{display:none}.d-redirect-uri[data-v=b] .sb,.d-redirect-uri[data-v=b] .rb,.d-redirect-uri[data-v=c] .sc0,.d-redirect-uri[data-v=c] .rc{display:block}`,
+  hint:'가운데 버튼으로 세 경우를 바꿔 보세요',
+  when:['카카오·구글 소셜 로그인이 「로컬은 되는데 배포하면 안 됨」, 또는 오류 코드만 뜨고 멈출 때'],
+  tip:['등록한 주소와 한 글자라도 다르면 실패한다. http/https, 끝의 /, 포트 번호, 로컬 주소와 배포 주소를 따로 등록했는지 본다.','카카오는 주소 불일치가 KOE006, 「카카오 로그인 사용」을 안 켜면 KOE004다(카카오 개발자 문서 확인).','막히면 코드보다 콘솔 설정부터 본다.'],
+  vs:[['cors','둘 다 「주소가 안 맞아서」 막히지만, CORS는 브라우저가 막고 리다이렉트 URI는 로그인 제공자가 막는다.'],['env','로컬·배포 주소가 다르면 리다이렉트 주소도 환경변수로 나눈다.']],
+  ask:'카카오 로그인이 KOE006으로 실패해. 코드는 고치지 말고, 앱이 실제로 보내는 redirect_uri 값과 카카오 콘솔에 등록할 값을 로컬·배포 각각 한 글자씩 비교해서 표로 보여 줘.'});
 
 // ===== 화면 그리기 =====
 const $ = s => document.querySelector(s);
