@@ -1202,23 +1202,23 @@ add('dev', {id:'access', ko:'접근 제어 · 인증번호 로그인', en:'Acces
 
 // 프로젝트 폴더 지도: @_choosit(2026-12-23) 직접 지워 본 실험. RLS: 유튜브 + 수파베이스 공식 문서. 2026-12-26 추가.
 add('dev', {id:'project-files', ko:'프로젝트 폴더 지도', en:'Project files',
-  one:'AI가 만든 폴더에서 지우면 안 되는 것, 그냥 둘 것, 지워도 다시 생기는 것',
-  demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:6px"><span class="sel" data-pick data-v="0" style="flex:1;text-align:center">전체</span><span data-pick data-v="r" style="flex:1;text-align:center">지우면 안 됨</span><span data-pick data-v="y" style="flex:1;text-align:center">그냥 두기</span><span data-pick data-v="g" style="flex:1;text-align:center">지워도 됨</span></div><div class="fg">${[['.env','API 키 보관함','r'],['package.json','부품 목록','r'],['.gitignore','깃에 안 올릴 목록','r'],['index.html','앱의 대문','r'],['src/','내 앱 코드 전부','r'],['.git/','저장 기록','r'],['package-lock.json','부품 버전 기록','y'],['README.md','설명서','g'],['dist/','배포용 결과물','g'],['node_modules/','내려받은 부품','g']].map(([n, d, k]) => `<div class="fr ${k}"><i></i><b>${n}</b><span>${d}</span></div>`).join('')}</div></div>`,
+  one:'AI가 만든 폴더에서 원본과 설정, 보관할 문서, 조건을 갖추면 다시 만들 수 있는 결과물',
+  demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:6px"><span class="sel" data-pick data-v="0" style="flex:1;text-align:center">전체</span><span data-pick data-v="r" style="flex:1;text-align:center">지우면 안 됨</span><span data-pick data-v="y" style="flex:1;text-align:center">그냥 두기</span><span data-pick data-v="g" style="flex:1;text-align:center">재생성 후보</span></div><div class="fg">${[['.env','API 키 보관함','r'],['package.json','부품 목록','r'],['.gitignore','깃에 안 올릴 목록','r'],['index.html','앱의 대문','r'],['src/','내 앱 코드 전부','r'],['.git/','저장 기록','r'],['package-lock.json','부품 버전 기록','y'],['README.md','설명서','y'],['dist/','배포용 결과물','g'],['node_modules/','내려받은 부품','g']].map(([n, d, k]) => `<div class="fr ${k}"><i></i><b>${n}</b><span>${d}</span></div>`).join('')}</div></div>`,
   css:`.d-project-files .seg0>span{font-size:9.5px;padding:3px 4px}.d-project-files .fg{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}.d-project-files .fr{display:flex;align-items:center;gap:5px;padding:2px 6px;border-radius:5px;background:var(--soft);transition:opacity .2s;min-width:0}.d-project-files .fr i{width:7px;height:7px;border-radius:50%;flex:none}.d-project-files .r i{background:var(--red)}.d-project-files .y i{background:var(--mark);box-shadow:0 0 0 1px var(--g2)}.d-project-files .g i{background:var(--ok)}.d-project-files .fr b{font-family:ui-monospace,monospace;font-size:9.5px;white-space:nowrap}.d-project-files .fr span{font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}` + ['r', 'y', 'g'].map(k => `.d-project-files[data-v=${k}] .fr:not(.${k}){opacity:.18}`).join(''),
   hint:'위 버튼으로 종류별로 걸러 보세요',
   when:['AI가 만든 프로젝트 폴더에서 무엇을 지워도 되는지 모를 때, 용량을 줄이고 싶을 때'],
-  tip:['가장 조심할 건 .env. 다른 파일은 깃에 저장해 두면 되돌릴 수 있지만 .env는 원래 깃에 안 올려서 거기에도 없다. 키는 다른 곳에 한 번 더 적어 둔다.','용량이 모자라면 node_modules부터. 지워도 npm install 로 다시 받는다(게시물 실험: 43MB, 7초).','React + Vite 로 만든 앱 기준이다. Next.js 면 dist 대신 .next 가 보인다.','출처는 @_choosit 게시물(2026-12-23)의 직접 지워 본 실험. Aside가 따로 지워 보지는 않았다.'],
+  tip:['가장 조심할 건 .env. 다른 파일은 깃에 저장해 두면 되돌릴 수 있지만 .env는 원래 깃에 안 올려서 거기에도 없다. 비밀값은 일반 메모에 복사하지 말고 승인된 비밀 관리 도구로 관리한다.','README.md는 직접 쓴 설명서라 자동 복구되지 않는다. dist와 node_modules도 원본, 잠금 파일, 설치 환경, 빌드 방법을 확인해야 재생성할 수 있다.','React + Vite 로 만든 앱 기준이다. Next.js 면 dist 대신 .next 가 보인다.','출처는 @_choosit 게시물(2026-12-23)의 직접 지워 본 실험. Aside가 따로 지워 보지는 않았다.'],
   vs:[['env','.env 안에 무엇을 두는지는 환경변수 카드.'],['commit','.git 폴더가 커밋 기록 자체다. 지우면 되돌릴 길이 없어진다.']],
-  ask:'이 프로젝트 폴더의 파일·폴더를 「지우면 안 됨 / 그냥 두기 / 지워도 다시 생김」 세 칸으로 나눠 표로 정리해 줘. 각각 무슨 역할인지 한 줄씩, 다시 생기는 것은 어떤 명령으로 되살리는지도.'});
+  ask:'이 프로젝트 폴더의 파일·폴더를 「원본·설정 / 보관할 문서 / 재생성 후보」 세 칸으로 나눠 표로 정리해 줘. 역할과 복구에 필요한 원본·명령을 적어 줘. 파일은 지우지 마.'});
 add('dev', {id:'rls', ko:'행 수준 보안', en:'RLS (Row Level Security)',
   one:'DB 표의 줄마다 「누가 이 줄을 읽고 쓸 수 있나」를 정하는 자물쇠',
   demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:8px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">RLS 꺼짐</span><span data-pick data-v="b" style="flex:1;text-align:center">RLS 켜짐 + 정책</span></div><div class="who">${SV(I.user, 11)} 민지로 로그인해서 <b>memos</b> 표 읽기</div><table class="tb"><thead><tr><th>작성자</th><th>메모</th></tr></thead><tbody><tr><td>민지</td><td>장보기 목록</td></tr><tr class="ot"><td>준호</td><td>비밀번호 힌트</td></tr><tr class="ot"><td>서연</td><td>병원 예약 12/30</td></tr></tbody></table><div class="cap fa">남의 줄까지 다 보인다</div><div class="cap fb3">정책: 작성자 = 로그인한 사람</div></div>`,
   css:`.d-rls .who{font-size:9.5px;color:var(--muted);display:flex;gap:4px;align-items:center;margin-bottom:4px}.d-rls .ot td{color:var(--red)}.d-rls[data-v=b] .ot{display:none}.d-rls .fb3,.d-rls[data-v=b] .fa{display:none}.d-rls[data-v=b] .fb3{display:block}.d-rls .cap{margin-top:4px;text-align:left}.d-rls .tb th,.d-rls .tb td{padding-top:1px;padding-bottom:1px}.d-rls .seg0{margin-bottom:5px!important}`,
   hint:'위 버튼으로 RLS를 켜 보세요',
   when:['수파베이스처럼 브라우저가 DB에 바로 접근하는 구조로 회원·메모·주문을 저장할 때'],
-  tip:['수파베이스 공식 문서: 공개된 스키마의 표에 RLS가 없으면 누구나 읽고 쓸 수 있으니 모든 표에 켜라(확인).','켜기만 하고 정책(누가 어떤 줄을)이 없으면 아무도 못 읽는다. 정책까지 같이 만든다.','공개 전에 「다른 계정으로 로그인해서 내 데이터를 읽을 수 있는지 직접 뚫어 봐」라고 시킨다.','유튜브에서 나온 「러버블로 만든 사이트 24,000곳 노출」 수치는 미확인.'],
+  tip:['노출된 스키마에서 읽기 권한이 있는 역할은 RLS가 없으면 다른 사람의 행까지 볼 수 있다. 예시는 조회 권한이 있는 경우다.','RLS 적용 대상 역할은 허용 정책이 없으면 기본적으로 접근이 거부된다. 소유자나 우회 권한이 있는 역할로만 시험하지 않는다.','시험 환경에서 만든 계정 둘과 가상 메모만 써서 각자 자기 글만 보이는지 확인한다.','유튜브에서 나온 「러버블로 만든 사이트 24,000곳 노출」 수치는 미확인.'],
   vs:[['access','접근 제어는 사이트 문 앞, RLS는 DB 표의 줄마다 거는 자물쇠.'],['env','브라우저에 들어가는 공개 키(anon)는 보여도 되는 키라, RLS가 마지막 방어선이다.']],
-  ask:'수파베이스의 모든 표에 RLS를 켜고, 표마다 「작성자 = 로그인한 사람」만 읽고 쓸 수 있는 정책을 만들어 줘. 그다음 다른 계정으로 로그인해 남의 데이터를 읽어 보는 테스트로 막혔는지 확인해 줘.'});
+  ask:'시험용 메모 표에 작성자 본인만 읽고 쓰는 정책을 설계해 줘. 가상 계정 두 개로 각자 자기 글만 보이는지 검증해 줘. 운영 데이터는 건드리지 마.'});
 add('err', {id:'cors', ko:'CORS', en:'Cross-Origin Resource Sharing',
   one:'브라우저가 다른 출처(도메인)의 API 응답을 막는 보안 정책',
   demo:`<div class="scr"><div class="seg0" style="display:flex;margin-bottom:6px"><span class="sel" data-pick data-v="a" style="flex:1;text-align:center">브라우저가 직접 호출</span><span data-pick data-v="b" style="flex:1;text-align:center">내 서버를 거쳐 호출</span></div><div class="flow"><div class="nd2">${SV(I.globe,12)} 브라우저</div><div class="ar2 a1"><em class="x">✕ 막힘</em><em class="y">✓</em></div><div class="nd2 srv">내 서버</div><div class="ar2 a2"><em class="y2">✓</em></div><div class="nd2">남의 API</div></div><div class="cap fa">막는 건 브라우저, 고치는 곳은 서버</div><div class="cap fb3">내 서버가 대신 부르면 막히지 않고 API 키도 숨겨진다</div></div>`,
@@ -1240,6 +1240,156 @@ add('err', {id:'redirect-uri', ko:'리다이렉트 URI', en:'Redirect URI',
   vs:[['cors','둘 다 「주소가 안 맞아서」 막히지만, CORS는 브라우저가 막고 리다이렉트 URI는 로그인 제공자가 막는다.'],['env','로컬·배포 주소가 다르면 리다이렉트 주소도 환경변수로 나눈다.']],
   ask:'카카오 로그인이 KOE006으로 실패해. 코드는 고치지 말고, 앱이 실제로 보내는 redirect_uri 값과 카카오 콘솔에 등록할 값을 로컬·배포 각각 한 글자씩 비교해서 표로 보여 줘.'});
 
+
+// 2026-12-30: 상세 화면에서만 실제 버튼을 써서 목록의 링크 안에 버튼이 들어가지 않게 한다.
+const lessons = {
+  signup:['인스타 · 회원가입 설계','https://www.instagram.com/p/DhaVRi6H8A9/'],
+  states:['인스타 · 화면 상태','https://www.instagram.com/p/DhKsVkmH9ld/'],
+  chat:['인스타 · 채팅 설계','https://www.instagram.com/p/DhSNveGH-ph/'],
+  tabs:['인스타 · 하단 탭 바','https://www.instagram.com/p/DhIMDGNn8BD/'],
+  ux:['인스타 · UX 용어','https://www.instagram.com/p/DhXwX2Fn8KY/'],
+  detail:['인스타 · 화면 개선','https://www.instagram.com/p/DhVJM_5H8qR/'],
+  auto:['인스타 · 자동화 조건','https://www.instagram.com/p/DhjLP38GfVL/'],
+  plan:['피튜브 · 이번에 만들 범위 18:26','https://www.youtube.com/watch?v=gFXJ5odbAbY&t=1106s'],
+  sdd:['빵형 · 명세 주도 개발 02:40','https://www.youtube.com/watch?v=xYesZWP3HWo&t=160s'],
+  test:['AI 치트키 · 다시 생긴 버그 07:55','https://www.youtube.com/watch?v=YZZH8KLdKUw&t=475s'],
+  sample:['eBear IT · 샘플 검산 02:46','https://www.youtube.com/watch?v=J6Rfogmy0Ns&t=166s'],
+  form:['W3C · 입력 오류 안내','https://www.w3.org/WAI/tutorials/forms/notifications/'],
+  auth:['OWASP · 로그인 실패 문구','https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet'],
+  contrast:['W3C · 최소 명도 대비','https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html'],
+  optimistic:['React · 실패 시 되돌리기','https://react.dev/reference/react/useOptimistic'],
+  cls:['web.dev · 이미지 자리 확보','https://web.dev/articles/optimize-cls'],
+  spec:['GitHub · 명세부터 시작하기','https://github.github.com/spec-kit/quickstart.html'],
+  mutation:['Stryker · 테스트 검사법','https://stryker-mutator.io/docs/'],
+  check:['Playwright · 사용자에게 보이는 결과','https://playwright.dev/docs/best-practices'],
+  key:['Stripe · 중복 처리 방지 예시','https://docs.stripe.com/error-low-level?locale=en-US']
+};
+function lab(choices, thumb = false){
+  const tabs = choices.map(([name],i) => thumb ? '<span>'+name+'</span>' : '<button type="button" data-pick data-v="'+i+'" aria-pressed="'+(i===0)+'">'+name+'</button>').join('');
+  const panels = choices.map(([,body],i) => '<div class="case'+i+'">'+body+'</div>').join('');
+  return '<div class="scr lesson"><div class="modes">'+tabs+'</div><div class="cases" aria-live="polite">'+panels+'</div></div>';
+}
+const note = (top,main,tail) => '<small>'+top+'</small><strong>'+main+'</strong><div>'+tail+'</div>';
+const lessonStyle =   '.lesson{display:flex;flex-direction:column;gap:8px}.lesson .modes{display:flex;gap:3px;padding:3px;border-radius:8px;background:var(--soft)}'+
+  '.lesson .modes>*{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:10.5px;font-weight:700;padding:5px 0;line-height:1.35;border-radius:5px;cursor:pointer}'+
+  '.lesson .modes button:focus-visible{outline:2px solid var(--ink)}.lesson .modes [aria-pressed=true],.lesson .modes span:first-child{background:var(--scr);box-shadow:0 1px 3px var(--line2)}'+
+  '.lesson .cases{flex:1;display:grid}.lesson .cases>div{display:none;flex-direction:column;justify-content:center;gap:6px;line-height:1.42;font-size:11px;word-break:keep-all}'+
+  '.st:not([data-v]) .lesson .case0,.st[data-v="0"] .lesson .case0,.st[data-v="1"] .lesson .case1,.st[data-v="2"] .lesson .case2{display:flex}'+
+  '.lesson small{font-size:10px;font-weight:600}.lesson strong{font-size:16px;line-height:1.3;letter-spacing:-.03em}.lesson mark{background:var(--mark);color:var(--ink);padding:1px 3px;border-radius:3px}'+
+  '.lesson .sample{border:1px solid var(--line2);padding:6px 9px;border-radius:7px}.lesson .bubble{background:var(--pri);color:var(--pri-ink);padding:6px 10px;align-self:flex-end;border-radius:10px 10px 2px 10px}'+
+  ''+
+  '.sources{margin:22px 0;display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;line-height:1.6}.sources a{text-decoration:underline;text-underline-offset:3px}';
+const sourcesFor = t => !t.refs ? '' : '<div class="sources"><b>더 읽기</b>'+t.refs.map(k=>'<a target="_blank" rel="noreferrer" href="'+lessons[k][1]+'">'+lessons[k][0]+'</a>').join('')+'</div>';
+
+add('screen', {id:'guest-mode', ko:'게스트 모드', en:'Guest mode',
+  one:'가입하기 전에 핵심 기능을 써 보고, 계정이 필요할 때만 로그인한다',refs:['signup','auth'],
+  choices:[['가입부터',note('독서 노트 · 첫 화면','먼저 가입해 주세요','책을 적어 볼 수 있을지 아직 모른다.')],['먼저 써 보기',note('게스트 · 이 기기에서만','오늘 읽은 책 1권','<mark>감상 한 줄</mark> 결말이 마음에 남았다.')],['다른 기기에서',note('내 기록 이어 보기','로그인이 필요해요','방금 쓴 한 줄은 그대로 두고 계정에 연결한다.')]],
+  hint:'「먼저 써 보기」 다음에 「다른 기기에서」를 눌러 보세요',
+  when:['도구를 써 보기도 전에 회원가입부터 하라는 화면에서 사용자가 떠날 때'],
+  tip:['먼저 써도 되는 기능과 인증이 필요한 기능을 나눈다. 개인 기록 조회는 인증 전에는 열지 않는다.','가입을 취소해도 작성 중인 글을 잃지 않게 한다. 임시 기록이 어디에 얼마나 남는지도 알려 준다.'],
+  vs:[['access','게스트 모드는 체험 범위, 접근 제어는 실제 접근을 허용할지 정하는 장치다.']],
+  ask:'독서 노트는 가입 없이 한 줄을 써 보게 해 줘. 다른 기기에 동기화할 때만 로그인을 요청하고, 로그인을 취소해도 방금 쓴 글은 남겨 줘.'});
+add('input', {id:'inline-validation', ko:'입력칸 옆 오류 안내', en:'Inline validation',
+  one:'입력값 검증에 실패한 칸 가까이에 무엇을 어떻게 고칠지 알려 준다',refs:['signup','detail','form','auth'],
+  choices:[['입력 중','<b>이메일</b><div class="sample">book@</div><small>예: book@example.com</small>'],['다음 칸으로','<b>이메일</b><div class="sample">book@</div><div><mark>형식 오류</mark> @ 뒤에 도메인을 적어 주세요.</div>'],['수정 후','<b>이메일</b><div class="sample">book@example.com</div><small>형식이 맞아요. 실제 계정 확인은 별도예요.</small>']],
+  hint:'입력을 마치고 다음 칸으로 넘어갔을 때를 비교해 보세요',
+  when:['입력 도중부터 빨간 경고가 뜨거나, 제출 뒤 어느 칸이 틀렸는지 모를 때'],
+  tip:['필수 형식은 먼저 안내한다. 오류는 색에만 맡기지 않고 해당 입력칸과 설명을 연결한다.','주소 형식 오류는 구체적으로, 로그인 실패는 계정 존재 여부를 드러내지 않게 안내한다.'],
+  vs:[['toast','잠깐 뜨는 토스트와 달리 고칠 때까지 해당 칸에 남긴다.']],
+  ask:'이메일 칸 아래에 형식 예시를 두고, 입력 후 칸을 벗어나거나 제출했을 때 틀린 부분과 고칠 방법을 글로 알려 줘. 고치면 경고를 지워 줘.'});
+add('action', {id:'disabled-state', ko:'비활성 상태', en:'Disabled state',
+  one:'지금은 누를 수 없는 버튼 옆에 이유와 다음 행동을 함께 보여 준다',refs:['states','detail'],
+  choices:[['동의 전','<b>필수 약관 0 / 1</b><div class="sample" style="background:var(--soft)">가입하기 · 비활성</div>필수 약관에 동의하면 가입할 수 있어요.'],['동의 후','<b>필수 약관 1 / 1</b><div class="bubble">가입하기</div>선택 약관에 동의하지 않아도 돼요.'],['처리 중','<b>가입 요청 1건</b><div class="sample">가입 처리 중…</div>같은 요청을 또 보내지 않도록 잠시 잠근다.']],
+  hint:'동의 전후와 요청을 보낸 직후를 비교해 보세요',
+  when:['다음 단계로 못 가는 이유가 보이지 않거나 저장을 두 번 누르게 될 때'],
+  tip:['비활성 버튼에 마우스를 올려야만 이유를 알 수 있게 만들지 않는다.','처리 실패 시에는 재시도할 수 있도록 잠금을 푼다.'],
+  vs:[['idempotency','버튼을 잠가도 네트워크가 재전송할 수 있다. 중복 처리는 서버에서도 막는다.']],
+  ask:'필수 약관 미동의 시 가입 버튼 옆에 이유를 보여 줘. 요청 중에는 처리 중으로 바꾸고, 실패하면 입력값을 유지한 채 다시 누를 수 있게 해 줘.'});
+add('feedback', {id:'optimistic-ui', ko:'낙관적 업데이트', en:'Optimistic UI',
+  one:'서버 답을 기다리지 않고 화면부터 바꾼 뒤, 실패하면 원래대로 돌린다',refs:['states','optimistic'],
+  choices:[['누르기 전',note('읽고 싶은 책','찜 12명','아직 내가 찜하지 않은 책')],['누른 직후',note('화면 13명 · 서버 확인 중','찜 <mark>13명</mark>','내가 누른 결과가 바로 보인다.')],['저장 실패',note('서버에서 거절됨','다시 12명','찜하지 못했어요. 다시 시도해 주세요.')]],
+  hint:'「누른 직후」에서 「저장 실패」로 바꿔 보세요',
+  when:['찜처럼 자주 누르고 쉽게 되돌릴 수 있는 동작에 빠른 반응을 주고 싶을 때'],
+  tip:['결제나 예약 확정처럼 결과가 중요하면 응답 전에는 처리 중으로 표시한다.','응답이 끊겨 성공 여부를 모르면 서버 상태부터 다시 확인한다.'],
+  vs:[['spinner','스피너는 기다리는 중임을, 낙관적 업데이트는 예상 결과를 먼저 보여 준다.']],
+  ask:'찜을 누르면 숫자부터 올려 줘. 서버가 거절하면 이전 숫자로 되돌리고 이유와 재시도 방법을 알려 줘. 응답이 끊겼다면 실제 저장 여부부터 확인해 줘.'});
+add('feedback', {id:'chat-retry', ko:'전송 실패와 재시도', en:'Message retry',
+  one:'전송에 실패한 말풍선을 남겨 두고 그 메시지만 다시 보낸다',refs:['chat','auto'],
+  choices:[['전송 실패','<div class="bubble">토요일 두 시 어때?</div><small style="text-align:right">전송 실패 · 원문 보관 중</small>'],['다시 보내기','<div class="bubble">토요일 두 시 어때?</div><small style="text-align:right">다시 보내는 중 · 같은 메시지 1건</small>'],['응답 도착','<div class="bubble">토요일 두 시 어때?</div><small style="text-align:right">전송됨 · 읽음 여부는 아직 모름</small>']],
+  hint:'다시 보내도 말풍선이 한 개만 남는지 보세요',
+  when:['연결이 끊긴 뒤 긴 글을 다시 쓰게 되거나 같은 메시지가 두 번 올라갈 때'],
+  tip:['원문과 메시지 번호를 보존한다. 다른 메시지까지 일괄 전송하지 않는다.','서버가 받았다는 뜻과 상대가 읽었다는 뜻을 나눈다.'],
+  vs:[['idempotency','화면에는 하나만 보여도 서버에 둘이 저장될 수 있다. 같은 번호로 중복을 막는다.']],
+  ask:'전송 실패한 말풍선을 지우지 말고 아래에 다시 보내기를 붙여 줘. 같은 메시지 번호로 재시도하고 서버 확인 뒤에만 전송됨으로 바꿔 줘.'});
+const phoneBar = safe => '<div style="position:relative;height:93px;border:1px solid var(--line2);border-radius:12px;overflow:hidden"><div style="padding:10px">오늘의 기록</div><div style="position:absolute;inset:auto 0 0;text-align:center;background:var(--soft);padding:7px 0 '+(safe?22:4)+'px">홈　　 <b>내 기록</b> 　　설정</div><i style="position:absolute;left:33%;right:33%;bottom:7px;height:5px;background:var(--ink);border-radius:4px"></i></div>';
+add('nav', {id:'safe-area', ko:'안전 영역 여백', en:'Safe area padding',
+  one:'휴대폰의 홈 표시줄이나 화면 가장자리가 누를 곳을 가리지 않게 비워 둔다',refs:['tabs'],
+  choices:[['여백 없음',phoneBar(false)],['여백 확보',phoneBar(true)]],hint:'아래 검은 홈 표시줄과 「내 기록」의 간격을 비교해 보세요',
+  when:['모바일 하단 탭이나 고정 버튼이 기기 가장자리에 너무 붙을 때'],
+  tip:['기기마다 필요한 여백이 다르다. 웹에서는 환경값 safe-area-inset-bottom을 참고한다.','키보드가 버튼을 덮는 문제는 따로 시험한다. 예시는 실제 기기가 아닌 모형이다.'],
+  vs:[['tab-bar','탭 바는 메뉴이고 안전 영역은 메뉴와 기기 가장자리 사이의 공간이다.']],
+  ask:'하단 탭 바 배경은 화면 끝까지 두되 글자와 아이콘은 홈 표시줄 위로 올려 줘. 안전 영역이 없는 기기에서도 기본 여백은 남겨 줘.'});
+add('content', {id:'contrast-ratio', ko:'명도 대비', en:'Contrast ratio',
+  one:'글자와 배경의 밝기 차이를 수치로 비교한다',refs:['ux','contrast'],
+  choices:[['옅은 글자','<div class="sample" style="background:white;color:#999;font-size:14px">다음 방문일은 금요일입니다.</div><b>2.85 : 1 · 일반 본문 AA 미달</b>'],['진한 글자','<div class="sample" style="background:white;color:#555;font-size:14px">다음 방문일은 금요일입니다.</div><b>7.46 : 1 · 일반 본문 AA 충족</b>']],
+  hint:'같은 흰 배경에서 글자만 바꿔 보세요',
+  when:['날짜나 설명이 회색이라 읽기 어려울 때'],
+  tip:['WCAG 2.2 AA 기준 일반 텍스트는 4.5:1 이상, 큰 텍스트는 3:1 이상이다. 예외가 있다.','예시는 흰색 위의 두 회색이다. 다크 모드와 사진 위 문구는 실제 배경으로 따로 측정한다.'],
+  vs:[['highlight','강조는 눈길을 끄는 일, 명도 대비는 글을 배경에서 구별하는 조건이다.']],
+  ask:'본문과 설명 글자의 명도 대비를 실제 배경 기준으로 재 줘. 일반 본문은 4.5:1 이상이 되게 하고, 밝은 모드와 어두운 모드의 수정 전후 수치를 보여 줘.'});
+const photoSlot = loaded => '<div style="height:92px;display:grid;grid-template-columns:1fr 1fr;gap:9px">'+['자리 없음','자리 확보'].map((title,i)=>'<div><b>'+title+'</b><div style="margin:5px 0;height:'+(i||loaded?39:0)+'px;border-radius:5px;overflow:hidden;background:var(--soft);text-align:center;line-height:39px">'+(loaded?'책 표지':'')+'</div><div style="background:var(--pri);color:var(--pri-ink);text-align:center;padding:3px;border-radius:5px">책 보기</div></div>').join('')+'</div>';
+add('arrange', {id:'layout-shift', ko:'레이아웃 이동', en:'Layout shift · CLS',
+  one:'뒤늦게 뜬 이미지가 이미 보이던 글이나 버튼을 밀어내는 현상',refs:['detail','cls'],
+  choices:[['불러오기 전',photoSlot(false)],['이미지 도착',photoSlot(true)]],hint:'이미지가 들어올 때 왼쪽 버튼만 움직이는지 보세요',
+  when:['누르려는 순간 버튼이 아래로 밀려 엉뚱한 곳을 누르게 될 때'],
+  tip:['이미지의 가로·세로 크기나 비율로 자리를 먼저 잡는다.','CLS는 예기치 않은 이동을 평가하는 지표다. 여기서는 버튼을 눌러 원리를 비교하며 실제 점수를 재지 않는다.'],
+  vs:[['skeleton','스켈레톤은 기다리는 동안 보여 줄 모양이다. 실제 내용과 크기가 달라지면 여전히 밀린다.']],
+  ask:'이미지가 오기 전에 원본 비율로 자리를 확보해 줘. 느린 연결에서 이미지 로딩 전후의 바로 아래 버튼 위치가 같은지 확인해 줘.'});
+
+add('prompt', {id:'prd', ko:'제품 요구사항 문서', en:'PRD · Product requirements document',
+  one:'누구의 어떤 문제를 풀지, 이번에 만들 것과 미룰 것, 합격 기준을 적는다',refs:['plan','sdd','spec'],
+  choices:[['문제',note('독서 모임 운영자','누가 기록을 안 냈지?','채팅방을 위로 올리며 매주 명단을 다시 센다.')],['이번 범위',note('이번에는','제출 여부와 미제출 명단','<mark>다음에</mark> 자동 알림 · 순위 · 통계')],['합격 기준',note('회원 4명 · 2명이 기록 제출','미제출 2명','같은 사람이 글을 두 번 올려도 1명으로 센다.')]],
+  hint:'문제에서 시작해 범위와 합격 기준까지 넘겨 보세요',
+  when:['AI가 묻지 않은 기능까지 붙여 정작 필요한 일이 뒤로 밀릴 때'],
+  tip:['명세 주도 개발(SDD)은 먼저 원하는 동작을 적고 그 기준으로 설계하고 검사하는 방식이다.','작은 기능은 한 단락으로 충분하다. 아직 정하지 않은 조건은 질문으로 남긴다.'],
+  vs:[['request-template','요청 템플릿은 일을 맡길 때 쓰는 틀, PRD는 여러 번 고쳐도 기준으로 삼을 문서다.'],['regression-test','합격 기준을 다음 수정에도 돌릴 검사로 바꿀 수 있다.']],
+  ask:'아직 코드는 쓰지 마. 독서 모임 운영자가 미제출자를 확인하는 장면을 적고, 이번 범위와 제외할 일, 예시 입력과 기대 결과를 한 장짜리 PRD로 만들어 줘. 미정인 조건은 따로 물어봐.'});
+const orderTotal = (includeCanceled) => [9000,4000,6000].filter((v,i)=>includeCanceled || i!==1).reduce((a,b)=>a+b,0);
+const checkOrders = broken => note('완료 9천 · 취소 4천 · 완료 6천','합계 '+orderTotal(broken).toLocaleString('ko-KR')+'원',orderTotal(broken)===15000?'통과 · 완료 2건만 계산했다.':'<mark>실패</mark> 취소 1건까지 더했다.');
+add('dev', {id:'regression-test', ko:'회귀 테스트', en:'Regression test',
+  one:'다른 기능을 고친 뒤에도 전에 되던 일이 그대로 되는지 다시 검사한다',refs:['test','sample','check'],
+  choices:[['기존 버전',checkOrders(false)],['수정 뒤',checkOrders(true)],['다시 고침',checkOrders(false)]],
+  hint:'합계가 15,000원이어야 해요. 수정 전후에 같은 자료를 넣어 보세요',
+  when:['목록 정렬을 바꿨더니 이전에 고친 취소 금액 오류가 다시 나타났을 때'],
+  tip:['정답을 직접 셀 수 있는 작은 자료를 남긴다. 기대값은 검사할 계산식으로 만들지 않는다.','바꾸기 전 실패와 바꾼 뒤 통과를 확인한다. 원래 잘 되던 경우도 같이 돌린다.'],
+  vs:[['verify-loop','완료 조건은 이번 일의 끝을 정한다. 회귀 테스트는 다음 수정 때도 그 약속을 지키는지 본다.'],['mutation-test','회귀 테스트는 제품을, 변이 테스트는 검사가 오류를 잡는지를 확인한다.']],
+  ask:'완료 9천 원, 취소 4천 원, 완료 6천 원이면 2건 15,000원이야. 현재 오류를 재현하고 수정 전후 결과를 보여 줘. 취소 없는 예시도 같이 돌리고 다음 수정 때 재사용할 회귀 테스트로 남겨 줘.'});
+const boundary = (changed,n) => changed ? n>5 : n>=5;
+const mutantCase = n => note('규칙 · 책 5권 이상이면 배지 지급',n+'권 : 원본 '+(boundary(false,n)?'지급':'미지급')+' / 변이 '+(boundary(true,n)?'지급':'미지급'),boundary(false,n)===boundary(true,n)?'둘이 같아서 이 검사로는 오류를 놓친다.':'<mark>오류 발견</mark> 딱 5권일 때만 결과가 다르다.');
+add('dev', {id:'mutation-test', ko:'변이 테스트', en:'Mutation testing',
+  one:'시험용 코드의 조건을 살짝 바꿔 기존 검사가 그 차이를 잡는지 본다',refs:['test','mutation'],
+  choices:[['4권',mutantCase(4)],['5권',mutantCase(5)],['6권',mutantCase(6)]],hint:'「5권 이상」을 「5권 초과」로 바꾼 모형이에요. 세 값을 비교해 보세요',
+  when:['검사 결과가 늘 통과라 실제로 버그를 잡을 수 있는지 궁금할 때'],
+  tip:['정상 코드에서 먼저 통과해야 한다. 조건을 바꾼 뒤 검사가 실패하면 차이를 잡은 것이다.','시험용 복사본에서만 한다. 동작이 같은 변경도 있어 살아남은 변이가 모두 제품 오류는 아니다.'],
+  vs:[['regression-test','회귀 테스트가 안전망이라면 변이 테스트는 그 안전망의 빈틈을 찾는다.']],
+  ask:'시험용 복사본에서만 5권 이상을 5권 초과로 바꿔 기존 검사가 실패하는지 봐 줘. 못 잡으면 정확히 5권인 예시를 추가하고 원본은 통과하는지 확인해 줘.'});
+const retryCount = keys => note('서버가 받은 요청 · '+keys.join(' → '),'저장된 메모 '+new Set(keys).size+'건',keys.length===1?'저장은 됐지만 응답을 받지 못했다.':keys[0]===keys[1]?'같은 요청임을 알아보고 기존 결과를 돌려준다.':'새 요청으로 인식해 같은 글이 또 생겼다.');
+add('dev', {id:'idempotency', ko:'멱등성 · 중복 처리 방지', en:'Idempotency key',
+  one:'같은 작업을 재시도해도 저장 결과는 한 번 처리한 것과 같게 만든다',refs:['auto','key'],
+  choices:[['첫 요청',retryCount(['A'])],['새 번호로',retryCount(['A','B'])],['같은 번호로',retryCount(['A','A'])]],hint:'같은 메모를 재전송할 때 요청 번호에 따라 저장 건수가 달라져요',
+  when:['저장 직후 연결이 끊겨 서버가 요청을 받았는지 모를 때'],
+  tip:['이 예시는 서버가 같은 키와 내용을 알아보는 경우다. 번호를 붙이기만 해서는 중복이 막히지 않는다.','새 작업은 새 번호로 구분한다. 같은 키로 내용이 달라지면 거절하고 키 보관 기간도 정한다.'],
+  vs:[['disabled-state','버튼 잠금은 화면에서 연속 클릭을, 멱등성은 같은 요청의 중복 효과를 막는다.'],['chat-retry','메시지 재전송에도 같은 원리를 쓴다.']],
+  ask:'메모 저장 응답이 끊긴 경우 같은 요청 번호와 내용으로 재시도해도 한 건만 저장되게 해 줘. 동시 요청 두 건과 별개의 새 메모 한 건을 구분하는 테스트도 남겨 줘.'});
+add('dev', {id:'dry-run', ko:'모의 실행', en:'Dry run',
+  one:'자동화가 바꿀 대상만 미리 계산하고 실제 저장이나 발송은 하지 않는다',refs:['auto'],
+  choices:[['모의 실행',note('주간 요약 · 가상 예시','대상 4명 / 발송 0건','수신자와 제목만 확인했다. 메일은 나가지 않았다.')],['시험 발송',note('주간 요약 · 가상 예시','나에게만 1건','실제로 보내는 단계라 모의 실행과 다르다.')],['일시 정지',note('주간 요약 · 가상 예시','새 실행 0회','다음 예약부터 멈춘다. 이미 보낸 건 취소되지 않는다.')]],
+  hint:'세 단계 모두 화면 예시예요. 실제 메일은 보내지 않아요',
+  when:['예약을 처음 걸거나 받는 사람을 바꿔서 결과를 미리 확인하고 싶을 때'],
+  tip:['나에게만 보내도 실제 발송이다. 모의 실행에서는 외부 전송과 실제 데이터 변경을 모두 제외한다.','시작 조건, 실패 시 재시도 횟수, 중복 방지 기준, 일시 정지 방법까지 정한다.'],
+  vs:[['cron','크론은 언제 시작할지, 모의 실행은 실제 변경을 허용할지를 정한다.'],['idempotency','재시도할 때 같은 보고가 또 나가는 문제는 별개다.']],
+  ask:'가상 자료로만 주간 보고 자동화를 모의 실행해 줘. 발송과 실제 저장 없이 대상과 제외 이유만 보여 줘. 같은 주 중복 방지 기준, 재시도 상한과 중단 방법도 적어 줘.'});
+
 // ===== 화면 그리기 =====
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1250,9 +1400,9 @@ const ORDER = CATS.flatMap(c => TERMS.filter(t => t.cat === c.id));
 const inCat = id => TERMS.filter(t => t.cat === id);
 const inGroup = g => TERMS.filter(t => CBY[t.cat].g === g);
 const CHEV = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-document.head.insertAdjacentHTML('beforeend', '<style>' + TERMS.map(t => t.css || '').join('\n') + '</style>');
+document.head.insertAdjacentHTML('beforeend', '<style>' + lessonStyle + TERMS.map(t => t.css || '').join('\n') + '</style>');
 
-const stage = (t, thumb) => `<div class="st d-${t.id}${thumb ? ' thumb ' + (t.t0 ?? 'on play') : ''}">${t.demo}</div>`;
+const stage = (t, thumb) => `<div class="st d-${t.id}${thumb ? ' thumb ' + (t.t0 ?? 'on play') : ''}">${t.choices ? lab(t.choices,thumb) : t.demo}</div>`;
 const tile = t => `<a class="tile" href="#/${t.id}" data-s="${esc((t.ko + ' ' + t.en + ' ' + t.one + ' ' + CBY[t.cat].name).toLowerCase())}"><div class="pv" aria-hidden="true">${stage(t, true)}</div><div class="tt"><b>${t.ko}</b><span>${t.en}</span><em class="no">No.${String(ORDER.indexOf(t) + 1).padStart(3, '0')}</em></div><p>${t.one}</p></a>`;
 
 // 왼쪽 메뉴: 홈 › 전체 › 큰 분류(접기) › 작은 분류 › 용어
@@ -1320,13 +1470,14 @@ function detail(t){
 <div class="big" style="view-transition-name:stage">${btnFor(t)}<div class="bigin">${stage(t)}</div>${t.hint ? `<div class="hint">${t.hint}</div>` : ''}</div>
 <div class="info"><div><h4>언제 쓰나요</h4><ul>${t.when.map(x => `<li>${x}</li>`).join('')}</ul>${t.tip ? `<h4>알아 둘 것</h4><ul>${t.tip.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
 <div>${t.vs && t.vs.length ? `<h4>헷갈릴 수 있는 용어</h4>${t.vs.map(vsItem).join('')}<div class="vgap"></div>` : ''}<h4>AI에게 이렇게 말하세요</h4><div class="ask"><div class="bar2"><span>그대로 붙여 넣는 문장</span><button type="button" data-copy="${encodeURIComponent(t.ask)}">복사</button></div><pre>${esc(t.ask)}</pre></div></div></div>
-<nav class="pn2">${prev ? `<a href="#/${prev.id}"><small>이전</small>← ${prev.ko}</a>` : '<span></span>'}${next ? `<a href="#/${next.id}" style="text-align:right"><small>다음</small>${next.ko} →</a>` : ''}</nav>
+${sourcesFor(t)}<nav class="pn2">${prev ? `<a href="#/${prev.id}"><small>이전</small>← ${prev.ko}</a>` : '<span></span>'}${next ? `<a href="#/${next.id}" style="text-align:right"><small>다음</small>${next.ko} →</a>` : ''}</nav>
 </article>`;
   CUR = {view:'term', cat:c.id, term:t.id};
   side(); scrollTo({top:0}); play();
 }
 
 function kind(t){
+  if (t.choices) return 'inter';
   const all = t.demo + (t.css || '');
   if (/\.play\b/.test(t.css || '') || /data-(type|count)=|class="cht"|class="ball/.test(t.demo)) return 'anim';
   if (/data-(on|off|tg|tog|all|pick|set|step|cyc|flash)\b|type="range"/.test(t.demo)) return 'inter';
@@ -1400,7 +1551,7 @@ document.addEventListener('click', e => {
   if ('tg' in d) st.classList.toggle('on');
   if ('tog' in d) a.classList.toggle('sel');
   if ('all' in d) { const v = !a.classList.contains('sel'); a.classList.toggle('sel', v); st.querySelectorAll('[data-tog]').forEach(x => x.classList.toggle('sel', v)); }
-  if ('pick' in d) { [...a.parentElement.children].forEach(x => x.classList.toggle('sel', x === a)); if (d.v) st.dataset.v = d.v; }
+  if ('pick' in d) { [...a.parentElement.children].forEach(x => x.classList.toggle('sel', x === a)); if (d.v) st.dataset.v = d.v; if (a.hasAttribute('aria-pressed')) [...a.parentElement.children].forEach(x => x.setAttribute('aria-pressed',String(x===a))); }
   if ('set' in d) { st.querySelector('.val').textContent = a.textContent; st.classList.remove('on'); }
   if ('step' in d) { const n = st.querySelector('.num'); n.textContent = Math.max(1, Math.min(10, +n.textContent + +d.step)); }
   if ('cyc' in d) { const n = st.querySelectorAll('.sl').length; st.dataset.i = ((+(st.dataset.i || 0)) + +d.cyc + n) % n; }
